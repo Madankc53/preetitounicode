@@ -271,6 +271,26 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:14px;color:var(
     </div>
   </div>
 </div>
+<div class="wrap addcal-wrap" id="addcalw" hidden style="margin-top:14px"><button type="button" id="addcal" style="font:inherit;font-weight:700;padding:11px 16px;border-radius:10px;border:1.5px solid #c0392b;background:#fff;color:#c0392b;cursor:pointer;min-height:44px">📅 Add to calendar (.ics) · reminder the day before</button></div>
+<script>
+(function(){
+
+function icsEsc(t){return String(t).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');}
+function icsDate(iso){return iso.replace(/-/g,'');}
+function icsNext(iso){var d=new Date(iso+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10).replace(/-/g,'');}
+function icsBuild(ev,cal){
+  var stamp=new Date().toISOString().replace(/[-:]|\.\d{3}/g,''),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//converter.thenepal.io//Nepal festivals//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:'+icsEsc(cal)];
+  ev.forEach(function(e,i){L.push('BEGIN:VEVENT','UID:'+icsDate(e.start)+'-'+i+'-'+e.name.replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'@converter.thenepal.io','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+icsDate(e.start),'DTEND;VALUE=DATE:'+icsNext(e.end||e.start),'SUMMARY:'+icsEsc(e.name),'DESCRIPTION:'+icsEsc((e.desc?e.desc+'\n':'')+e.url),'URL:'+e.url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(e.name+' is tomorrow'),'TRIGGER:-P1D','END:VALARM','END:VEVENT');});
+  L.push('END:VCALENDAR');return L.join('\r\n');}
+function icsDownload(text,name){var b=new Blob([text],{type:'text/calendar;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+  var w=document.getElementById('addcalw'),b=document.getElementById('addcal'),ev=null;
+  try{[].forEach.call(document.querySelectorAll('script[type="application/ld+json"]'),function(s){var j=JSON.parse(s.textContent);(Array.isArray(j)?j:(j['@graph']||[j])).forEach(function(o){if(o&&o['@type']==='Event'&&!ev)ev=o;});});}catch(e){}
+  if(!ev||!ev.startDate)return;
+  var today=new Date(Date.now()+5.75*3600e3).toISOString().slice(0,10);if((ev.endDate||ev.startDate)<today)return;
+  w.hidden=false;
+  b.addEventListener('click',function(){icsDownload(icsBuild([{name:ev.name,start:ev.startDate,end:ev.endDate,desc:ev.description||'',url:location.href.split('#')[0]}],'Nepal festivals'),(location.pathname.split('/').pop()||'event')+'.ics');});
+})();
+</script>
 <main id="main-content" class="wrap">
 
   <section aria-labelledby="date">

@@ -363,6 +363,18 @@
 
 <main id="main-content" class="wrap">
 
+<section id="nexthol" hidden aria-live="polite" style="margin:0 0 18px;padding:16px 18px;border:1.5px solid var(--border);border-left:6px solid var(--red);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)">
+  <div style="font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--red)">Next public holiday</div>
+  <div id="nhname" style="font-size:1.25rem;font-weight:800;margin:4px 0 2px"></div>
+  <div id="nhdate" style="color:var(--ink2);font-size:1.02rem"></div>
+  <div id="nhleft" style="font-weight:800;margin-top:6px"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+    <button type="button" id="nhone" style="font:inherit;font-weight:700;padding:10px 14px;border-radius:10px;border:1.5px solid var(--red);background:#fff;color:var(--red);cursor:pointer;min-height:44px">📅 Add this to calendar</button>
+    <button type="button" id="nhall" style="font:inherit;font-weight:700;padding:10px 14px;border-radius:10px;border:1.5px solid var(--red);background:var(--red);color:#fff;cursor:pointer;min-height:44px">⬇ All 2083 holidays (.ics)</button>
+  </div>
+  <p style="margin:8px 0 0;font-size:.85rem;color:var(--ink3)">The calendar file adds a reminder the day before each holiday. Holidays with an unconfirmed date are left out.</p>
+</section>
+
   <!-- INTRO / H1 -->
   <div class="intro-box">
     <h1>Nepal Public Holidays 2083 BS — सार्वजनिक बिदा सूची २०८३ | Official MoHA List</h1>
@@ -1041,6 +1053,38 @@ function toggleFaq(btn){
 updateCounts();
 render();
 </script>
+<script>
+(function(){
+
+function icsEsc(t){return String(t).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');}
+function icsDate(iso){return iso.replace(/-/g,'');}
+function icsNext(iso){var d=new Date(iso+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10).replace(/-/g,'');}
+function icsBuild(ev,cal){
+  var stamp=new Date().toISOString().replace(/[-:]|\.\d{3}/g,''),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//converter.thenepal.io//Nepal festivals//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:'+icsEsc(cal)];
+  ev.forEach(function(e,i){L.push('BEGIN:VEVENT','UID:'+icsDate(e.start)+'-'+i+'-'+e.name.replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'@converter.thenepal.io','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+icsDate(e.start),'DTEND;VALUE=DATE:'+icsNext(e.end||e.start),'SUMMARY:'+icsEsc(e.name),'DESCRIPTION:'+icsEsc((e.desc?e.desc+'\n':'')+e.url),'URL:'+e.url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(e.name+' is tomorrow'),'TRIGGER:-P1D','END:VALARM','END:VEVENT');});
+  L.push('END:VCALENDAR');return L.join('\r\n');}
+function icsDownload(text,name){var b=new Blob([text],{type:'text/calendar;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+  function ready(){
+    if(typeof HOLIDAYS==='undefined')return;
+    var ok=HOLIDAYS.filter(function(h){return /,/.test(h.adDate)&&!/TBC/i.test(h.adDate);}).sort(function(a,b){return a.adISO<b.adISO?-1:1;});
+    var url='https://converter.thenepal.io/2083/nepal-public-holidays';
+    function item(h){return {name:h.nameEn.replace(/\s+⭐/,''),start:h.adISO,desc:(h.note||'')+(h.scope&&h.scope!=='national'&&h.scope!=='festival'&&h.scope!=='community'?' ('+h.badgeTxt+')':''),url:url};}
+    var today=new Date(Date.now()+5.75*3600e3).toISOString().slice(0,10),sec=document.getElementById('nexthol');
+    var nx=ok.filter(function(h){return h.adISO>=today&&['national','festival','community'].indexOf(h.scope)>-1;})[0];
+    if(nx){
+      var days=Math.round((new Date(nx.adISO+'T00:00:00Z')-new Date(today+'T00:00:00Z'))/864e5);
+      document.getElementById('nhname').textContent=nx.nameEn.replace(/\s+⭐/,'');document.getElementById('nhdate').textContent=nx.adDate+' · '+nx.bsMonthEn+' '+nx.bsDay+', 2083 BS';
+      document.getElementById('nhleft').textContent=days===0?'Today':days===1?'Tomorrow':'In '+days+' days';
+      document.getElementById('nhone').addEventListener('click',function(){icsDownload(icsBuild([item(nx)],'Nepal holidays 2083'),'nepal-holiday-'+nx.adISO+'.ics');});
+      sec.hidden=false;
+    }else{document.getElementById('nhone').hidden=true;}
+    document.getElementById('nhall').addEventListener('click',function(){icsDownload(icsBuild(ok.map(item),'Nepal holidays 2083'),'nepal-public-holidays-2083.ics');});
+    if(!nx){document.getElementById('nhname').textContent='All 2083 BS holidays have passed';document.getElementById('nhdate').textContent='Download the full list for your records.';sec.hidden=false;}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();
+})();
+</script>
+
 
 </body>
 </html>
