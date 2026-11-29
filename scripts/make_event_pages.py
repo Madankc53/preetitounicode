@@ -1,4 +1,5 @@
 """Generate the Bibaha Panchami 2083 and Chhath 2083 pages from the Bhai Tika page's look and countdown.
+# NOTE: after regenerating pages, run scripts/add_calendar_features.py (idempotent) to re-add the Add-to-calendar button.
 Run from repo root: python3 scripts/make_event_pages.py"""
 import re, json, html, datetime, sys
 sys.path.insert(0, 'scripts')
