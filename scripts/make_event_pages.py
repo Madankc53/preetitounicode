@@ -14,6 +14,7 @@ def faq_ld(faqs):
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub(r'<[^>]+>', '', a))}} for q, a in faqs]}
 
 def page(slug, title, desc, h1, h1ne, answer, facts, target_iso, cd_label, cd_done, sections, faqs, related, event):
+    cd_done = cd_done.replace("'", "\\'")
     url = f'{BASE}/2083/{slug}'
     ld = {"@context": "https://schema.org", "@graph": [event, faq_ld(faqs), {
         "@type": "BreadcrumbList", "itemListElement": [
@@ -108,7 +109,7 @@ def page(slug, title, desc, h1, h1ne, answer, facts, target_iso, cd_label, cd_do
   function pad(n){{return n<10?"0"+n:""+n}}
   function tick(){{
     var diff = target - Date.now();
-    if(diff <= 0){{ clock.innerHTML = '<span id="done">{cd_done}</span>'; return; }}
+    if(diff <= 0){{ var gone = diff < -86400000; clock.innerHTML = '<span id="done">' + (gone ? 'This date has passed. <a href="/2083/nepal-public-holidays">See upcoming holidays</a>' : '{cd_done}') + '</span>'; var lb = document.getElementById("cdlabel"); if(gone && lb){{ lb.textContent = "Countdown ended"; }} return; }}
     var s = Math.floor(diff/1000);
     ids[0].textContent = Math.floor(s/86400);
     ids[1].textContent = pad(Math.floor(s%86400/3600));
