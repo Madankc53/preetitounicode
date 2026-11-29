@@ -314,7 +314,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:14px;color:var(
   function pad(n){return n<10?"0"+n:""+n}
   function tick(){
     var diff = target - Date.now();
-    if(diff <= 0){ clock.innerHTML = '<span id="done">The first marriage sait of the month is today</span>'; return; }
+    if(diff <= 0){ var gone = diff < -86400000; clock.innerHTML = '<span id="done">' + (gone ? 'This date has passed. <a href="/2083/subha-sait">See all marriage sait dates</a>' : 'The first marriage sait of the month is today') + '</span>'; var lb = document.getElementById("cdlabel"); if(gone && lb){ lb.textContent = "Countdown ended"; } return; }
     var s = Math.floor(diff/1000);
     ids[0].textContent = Math.floor(s/86400);
     ids[1].textContent = pad(Math.floor(s%86400/3600));
