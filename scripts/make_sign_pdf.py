@@ -151,6 +151,6 @@ page('sign-pdf', 'Sign PDF Online: Add Your Signature to a PDF (Free, No Upload)
      'Add your signature to a PDF. Draw it or upload a photo, drag it into place and download. Your file and signature stay on your device.',
      SG_TOOL, SG_SECTIONS, SG_FAQ,
      '<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>\n<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>', SG_JS,
-     [('/compress-pdf/', 'Compress PDF'), ('/merge-pdf/', 'Merge PDF'), ('/split-pdf/', 'Split PDF'), ('/jpg-to-pdf/', 'JPG to PDF')],
+     [('/guide/sign-pdf-on-phone', 'Guide: sign a PDF on phone'), ('/compress-pdf/', 'Compress PDF'), ('/merge-pdf/', 'Merge PDF'), ('/split-pdf/', 'Split PDF')],
      'Sign PDF', 'Free browser-based tool that adds an image of your signature to a PDF without uploading the file.')
 print('sign pdf ok')

@@ -452,6 +452,20 @@ window.siteSearchDatabase = [
         keywords: ['remove pages from pdf', 'delete pdf page', 'extract pages from pdf', 'split pdf']
     },
     { 
+        title: 'Guide: Reduce PDF Size to 200 KB / 100 KB', 
+        url: '/guide/reduce-pdf-size-to-200kb-100kb', 
+        category: 'Guide', 
+        icon: '📘',
+        keywords: ['reduce pdf size', 'pdf to 200kb', 'pdf to 100kb', 'pdf to 500kb', 'compress pdf for form']
+    },
+    { 
+        title: 'Guide: Sign a PDF on Phone', 
+        url: '/guide/sign-pdf-on-phone', 
+        category: 'Guide', 
+        icon: '📘',
+        keywords: ['sign pdf on phone', 'add signature to pdf', 'pdf ma sahi', 'sign pdf without printing']
+    },
+    { 
         title: 'Free File Tools', 
         url: '/file-tools/', 
         category: 'Tools', 
