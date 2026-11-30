@@ -115,7 +115,7 @@ page('compress-pdf', 'Compress PDF: Reduce PDF Size to KB or MB (Free, No Upload
      'Compress PDF', 'PDF को साइज घटाउनुहोस्', 'File tool',
      'Make a PDF smaller for forms and email. Pick a level or set a target size in KB. Your file stays on your device.',
      CP_TOOL, CP_SECTIONS, CP_FAQ, DOC_LIBS, CP_JS,
-     [('/split-pdf/', 'Split PDF'), ('/jpg-to-pdf/', 'JPG to PDF'), ('/image-compressor/', 'Image compressor'), ('/merge-pdf/', 'Merge PDF')],
+     [('/guide/reduce-pdf-size-to-200kb-100kb', 'Guide: reduce PDF to 200 KB'), ('/split-pdf/', 'Split PDF'), ('/jpg-to-pdf/', 'JPG to PDF'), ('/image-compressor/', 'Image compressor')],
      'Compress PDF', 'Free browser-based tool that reduces PDF file size, with an optional target size in KB, without uploading the file.')
 
 # ================= PNG TO PDF =================

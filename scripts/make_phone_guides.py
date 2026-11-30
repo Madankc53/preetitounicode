@@ -279,5 +279,57 @@ G.append(dict(slug='remove-pages-from-pdf', date='2026-11-26', date_h='26 Novemb
       ('Can I do this with a password-protected PDF?', 'Not directly. Remove the password first, then add the file.')],
  related=[('/split-pdf/', 'Split PDF', 'The tool this guide uses'), ('/merge-pdf/', 'Merge PDF', 'Combine PDFs into one'), ('/pdf-to-jpg/', 'PDF to JPG', 'Turn pages into pictures'), ('/jpg-to-pdf/', 'JPG to PDF', 'Make a PDF from photos')], disc=DISC))
 
+G.append(dict(slug='reduce-pdf-size-to-200kb-100kb', date='2026-11-30', date_h='30 November 2026', title='How to Reduce PDF Size to 200 KB, 100 KB or 500 KB on Your Phone (Free)',
+ desc='Make a PDF smaller for online forms. Type the size you need, such as 200 KB or 100 KB, and download the compressed PDF. Free, no upload, works on phones.',
+ h1='How to Reduce PDF Size to 200 KB, 100 KB or 500 KB', crumb='Reduce PDF size', eyebrow='PDF', read=4,
+ tool='/compress-pdf/', tool_name='Compress PDF', cta='Open Compress PDF',
+ short='open <a href="/compress-pdf/">Compress PDF</a>, choose your PDF, type the size you need in <strong>Target size</strong> (for example <code>200</code>), then tap <strong>Compress PDF</strong> and download. Nothing is uploaded.',
+ ne_line='फारमले PDF को साइज 200 KB वा 100 KB मात्र मागेको छ? Compress PDF खोल्नुहोस्, "Target size" मा चाहिएको साइज लेख्नुहोस् र "Compress PDF" थिच्नुहोस्।',
+ jump=[('why', 'Why PDFs get large'), ('steps', 'Steps'), ('tips', 'If it is still too big'), ('mistakes', 'Mistakes'), ('faq', 'FAQ')],
+ steps=[('Open Compress PDF', 'Go to <a href="/compress-pdf/">Compress PDF</a> and choose your PDF.'), ('Enter the size limit', 'Type the allowed size in KB in <em>Target size</em>, for example <code>200</code>. Or pick Light, Balanced or Strong.'), ('Compress', 'Tap <em>Compress PDF</em>. The tool tries stronger settings until the file fits.'), ('Check and download', 'Look at the new size, then tap <em>Download PDF</em>. Open the file once to check that the text is readable.')], body='''      <h2 id="why">Why is my PDF so large?</h2>
+      <p>Scanned pages and phone photos are pictures, and pictures take space. A 5-page scan made with a phone camera can easily pass 5 MB. Portals for jobs, admissions and exams often accept only 100 KB, 200 KB or 500 KB per file.</p>
+      <h2 id="steps">How to reduce a PDF to a target size</h2>
+      ''' + steps([('Open Compress PDF', 'Go to <a href="/compress-pdf/">Compress PDF</a> and choose your PDF.'), ('Enter the size limit', 'Type the allowed size in KB in <em>Target size</em>, for example <code>200</code>. Or pick Light, Balanced or Strong.'), ('Compress', 'Tap <em>Compress PDF</em>. The tool tries stronger settings until the file fits.'), ('Check and download', 'Look at the new size, then tap <em>Download PDF</em>. Open the file once to check that the text is readable.')]) + '''
+      ''' + note('<strong>Good to know.</strong> Compressing turns each page into a compressed picture. The file gets much smaller, but you cannot select or copy the text afterwards. Keep your original file for that.', True) + '''
+      <h2 id="tips">What if the PDF is still too big?</h2>
+      ''' + ul(['Keep only the pages the form needs with <a href="/split-pdf/">Split PDF</a>, then compress.', 'Make the photos smaller before you build the PDF: <a href="/image-compressor/">Image Compressor</a>, then <a href="/jpg-to-pdf/">JPG to PDF</a> with the Small quality.', 'Scan in black and white or low colour if the form allows it.', 'Split a very long file into two PDFs only if the portal accepts more than one upload.']) + '''
+      <h2 id="mistakes">Common mistakes to avoid</h2>
+      ''' + ul(['Compressing twice. One pass with a target size is enough, and a second pass only lowers the quality.', 'Not checking readability. Zoom in on the smallest text before you upload.', 'Using the compressed file for printing or editing. Keep the original for those.', 'Compressing a PDF that is already small. The tool will tell you, and then you should upload the original.']),
+ ne_steps=['<a href="/compress-pdf/">Compress PDF</a> खोलेर PDF छान्नुहोस्।', '"Target size" मा चाहिएको साइज KB मा लेख्नुहोस्, जस्तै 200।', '"Compress PDF" थिचेर साइज हेर्नुहोस् र डाउनलोड गर्नुहोस्।', 'अपलोड गर्नु अघि फाइल खोलेर अक्षर पढ्न मिल्छ कि जाँच्नुहोस्।'],
+ ne_note='कम्प्रेस गरेपछि पेजहरू फोटो जस्तै हुन्छन्, त्यसैले अक्षर छानेर कपी गर्न मिल्दैन। मूल फाइल सुरक्षित राख्नुहोस्। फाइल इन्टरनेटमा अपलोड हुँदैन।',
+ faq=[('How do I reduce a PDF to 200 KB?', 'Open Compress PDF, choose the PDF, type 200 in Target size and tap Compress PDF. The tool tries stronger settings until the file is under 200 KB, or tells you if it cannot.'),
+      ('How do I make a PDF under 100 KB?', 'Use the same steps with 100 as the target. If the file stays too large, keep only the needed pages with Split PDF first.'),
+      ('Is my PDF uploaded?', 'No. The file is compressed in your browser, so it stays on your device.'),
+      ('Why can I not copy the text after compressing?', 'The pages are saved as compressed pictures. That is what makes the file small.'),
+      ('Why did it say my PDF is already small?', 'A mostly-text PDF can be smaller than a picture of the same pages. Compressing would make it larger, so upload the original.'),
+      ('Is there a page limit?', 'The tool compresses up to 100 pages at a time.')],
+ related=[('/compress-pdf/', 'Compress PDF', 'The tool this guide uses'), ('/split-pdf/', 'Split PDF', 'Keep only the pages you need'), ('/guide/make-pdf-from-photos-on-phone', 'Make a PDF from photos', 'Start with small files'), ('/guide/reduce-photo-size-to-50kb-100kb', 'Reduce photo size to 50 KB / 100 KB', 'For photo uploads')], disc=DISC))
+
+G.append(dict(slug='sign-pdf-on-phone', date='2026-11-30', date_h='30 November 2026', title='How to Sign a PDF on Your Phone: Add Your Signature Free (No App)',
+ desc='Sign a PDF on your phone with your finger. Draw or upload your signature, place it on the page and download. Free, no upload, no app.',
+ h1='How to Sign a PDF on Your Phone', crumb='Sign a PDF', eyebrow='PDF', read=4,
+ tool='/sign-pdf/', tool_name='Sign PDF', cta='Open Sign PDF',
+ short='open <a href="/sign-pdf/">Sign PDF</a>, choose your PDF, draw your signature with your finger, tap <strong>Place signature on this page</strong>, drag it into position and tap <strong>Sign PDF</strong>. Nothing is uploaded.',
+ ne_line='PDF फारममा सही गर्नुपर्‍यो? Sign PDF खोल्नुहोस्, औँलाले सही कोर्नुहोस्, पेजमा राख्नुहोस् र डाउनलोड गर्नुहोस्।',
+ jump=[('when', 'When you need it'), ('steps', 'Steps'), ('types', 'What kind of signature is this'), ('mistakes', 'Mistakes'), ('faq', 'FAQ')],
+ steps=[('Open Sign PDF', 'Go to <a href="/sign-pdf/">Sign PDF</a> and choose your PDF.'), ('Create your signature', 'Draw it with your finger, or upload a photo of your signature on white paper. Tap <em>Use signature</em>.'), ('Place it on the page', 'Open the page to sign, tap <em>Place signature on this page</em>, drag it to the signature line and drag the red dot to resize.'), ('Sign and download', 'Tap <em>Sign PDF</em>, then <em>Download signed PDF</em>. Repeat the placing step on other pages if needed.')], body='''      <h2 id="when">When do you need to sign a PDF?</h2>
+      <p>Offices, schools and companies often send a form as a PDF and ask you to return it signed. Printing, signing and scanning takes time. Placing an image of your own signature on the PDF takes a minute.</p>
+      <h2 id="steps">How to sign a PDF, step by step</h2>
+      ''' + steps([('Open Sign PDF', 'Go to <a href="/sign-pdf/">Sign PDF</a> and choose your PDF.'), ('Create your signature', 'Draw it with your finger, or upload a photo of your signature on white paper. Tap <em>Use signature</em>.'), ('Place it on the page', 'Open the page to sign, tap <em>Place signature on this page</em>, drag it to the signature line and drag the red dot to resize.'), ('Sign and download', 'Tap <em>Sign PDF</em>, then <em>Download signed PDF</em>. Repeat the placing step on other pages if needed.')]) + '''
+      ''' + note('<strong>Private by design.</strong> Your PDF and signature are handled in your browser. They are not uploaded or stored.', True) + '''
+      <h2 id="types">What kind of signature is this?</h2>
+      <p>The tool adds an image of your handwritten signature, like signing a printout and scanning it. It is not a certificate-based digital signature. If an office, bank or court asks for a specific kind of electronic signature, follow its instructions.</p>
+      <h2 id="mistakes">Common mistakes to avoid</h2>
+      ''' + ul(['Signing a page that is rotated. These pages are not supported, so choose another page.', 'Making the signature too big or too small. Match the size of the signature line.', 'Using a photo with a coloured or shadowed background. Use a dark pen on plain white paper in good light.', 'Forgetting to open the signed file and check it before you send it.']),
+ ne_steps=['<a href="/sign-pdf/">Sign PDF</a> खोलेर PDF छान्नुहोस्।', 'औँलाले सही कोर्नुहोस् वा सहीको फोटो अपलोड गरेर "Use signature" थिच्नुहोस्।', 'पेज छानेर "Place signature on this page" थिच्नुहोस्, सहीलाई ठाउँमा तान्नुहोस्।', '"Sign PDF" थिचेर "Download signed PDF" बाट डाउनलोड गर्नुहोस्।'],
+ ne_note='यसले PDF मा तपाईंको सहीको तस्बिर राख्छ, डिजिटल सर्टिफिकेट भएको हस्ताक्षर होइन। कार्यालयले खास किसिम मागेको छ भने उसको निर्देशन पालना गर्नुहोस्।',
+ faq=[('How do I sign a PDF on my phone without an app?', 'Open Sign PDF in your phone browser, choose the PDF, draw your signature with your finger, place it on the page and download the signed file.'),
+      ('Is my signature or PDF uploaded?', 'No. Everything happens in your browser, and nothing is sent to a server.'),
+      ('Can I sign more than one page?', 'Yes. Go to each page and tap Place signature on this page.'),
+      ('Is this a legally valid digital signature?', 'It adds an image of your signature. Whether it is accepted depends on the office or form, so follow the instructions you were given.'),
+      ('Can I use a photo of my signature?', 'Yes. Choose Upload image, use a clear photo on white paper, and the white background is removed.'),
+      ('Why can I not sign some pages?', 'Pages that are rotated inside the PDF are not supported yet. Choose another page.')],
+ related=[('/sign-pdf/', 'Sign PDF', 'The tool this guide uses'), ('/compress-pdf/', 'Compress PDF', 'Shrink the signed file'), ('/merge-pdf/', 'Merge PDF', 'Combine signed documents'), ('/split-pdf/', 'Split PDF', 'Keep only the pages you need')], disc=DISC))
+
 for g in G: guide(g)
 print('guides ok', len(G))

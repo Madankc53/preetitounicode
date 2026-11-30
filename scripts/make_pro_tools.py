@@ -657,6 +657,8 @@ HUB_SECTIONS = """  <h2>Which tool do I need?</h2>
     <li><a href="/guide/convert-pdf-to-jpg-on-phone">How to convert a PDF to JPG</a></li>
     <li><a href="/guide/merge-pdf-files-on-phone">How to merge PDF files into one</a></li>
     <li><a href="/guide/remove-pages-from-pdf">How to remove pages from a PDF</a></li>
+    <li><a href="/guide/reduce-pdf-size-to-200kb-100kb">How to reduce PDF size to 200 KB or 100 KB</a></li>
+    <li><a href="/guide/sign-pdf-on-phone">How to sign a PDF on your phone</a></li>
   </ul>
   <h2>Tips for online forms</h2>
   <ul>
