@@ -110,15 +110,60 @@ unit_body=f"""<section class="seo-extra">
 </section>
 """
 
+
+# ---------------- INCOME TAX (FY 2083/84) ----------------
+def tax(inc, ex=False):
+    cuts=[(1000000,.01),(1500000,.10),(2500000,.20),(4000000,.27),(1e18,.29)];t=0;prev=0
+    for i,(lim,r) in enumerate(cuts):
+        if inc>prev: t+=(min(inc,lim)-prev)*(0 if (i==0 and ex) else r)
+        prev=lim
+    return t
+def nr(x):
+    x=int(round(x));s=str(x)
+    if len(s)<=3:return s
+    h,t=s[:-3],s[-3:]
+    import re as _r
+    return _r.sub(r'\B(?=(\d{2})+(?!\d))',',',h)+','+t
+tax_faqs=[
+ ("What are the income tax slabs in Nepal for FY 2083/84?", "Up to Rs 10,00,000: 1%. Rs 10,00,001 to 15,00,000: 10%. Rs 15,00,001 to 25,00,000: 20%. Rs 25,00,001 to 40,00,000: 27%. Above Rs 40,00,000: 29% (27% plus a 2% additional tax). The rates apply from Shrawan 1, 2083 (17 July 2026)."),
+ ("Is there a separate slab for married couples in 2083/84?", "No. Reports on the 2083/84 budget say the separate slab for couples was removed, and one set of slabs applies to every resident individual. In 2082/83 the 1% slab ended at Rs 5,00,000 for a single person and Rs 6,00,000 for a couple."),
+ ("Who does not pay the 1% tax on the first slab?", "The 1% rate does not apply to contributors to the Social Security Fund (SSF) or an approved pension fund, to pension income, or to sole proprietorships. For them the first Rs 10,00,000 is taxed at 0%. Tick the SSF / pension box in the calculator to see this."),
+ ("How much can I deduct for retirement fund contributions?", "An approved retirement fund contribution (such as SSF or CIT) is deductible up to Rs 5,00,000 or one-third of assessable income, whichever is lower. Enter your amount under Total Deductions."),
+ ("What insurance premiums reduce my tax?", "Life insurance premium: the premium paid or Rs 40,000, whichever is lower. Health insurance with a resident insurer: premium or Rs 20,000, whichever is lower. Building insurance: premium or Rs 10,000, whichever is lower. Medical expenses give a tax credit of 15% of the cost or Rs 750, whichever is lower."),
+ (f"How much tax do I pay on a salary of Rs 1,50,000 a month?", f"That is Rs 18,00,000 a year. Tax is Rs {nr(tax(1800000))} a year (about Rs {nr(tax(1800000)/12)} a month), or Rs {nr(tax(1800000,True))} if you contribute to SSF or a pension fund. This ignores other deductions."),
+ ("Is this the final tax I must pay?", "No. It is an estimate of annual income tax using the 2083/84 slabs. Your final tax depends on your deductions, credits and income sources. Check the current rates on the Inland Revenue Department site (ird.gov.np) or with a tax professional before filing."),
+]
+tax_body=f"""<section class="seo-extra">
+<h2>Nepal income tax slabs, FY 2083/84 (2026/27)</h2>
+<p>These slabs come from the Budget 2083/84 (presented on 15 Jestha 2083) and apply from Shrawan 1, 2083 (17 July 2026). One set of slabs now applies to all resident individuals.</p>
+{table(['Taxable income (Rs)','Rate','Tax in this band'],[
+ ['Up to 10,00,000','1%','up to 10,000'],
+ ['10,00,001 – 15,00,000','10%','up to 50,000'],
+ ['15,00,001 – 25,00,000','20%','up to 2,00,000'],
+ ['25,00,001 – 40,00,000','27%','up to 4,05,000'],
+ ['Above 40,00,000','29% (27% + 2%)','no upper limit']])}
+<h2>What changed from 2082/83</h2>
+<p>In 2082/83 the 1% slab ended at Rs 5,00,000 for a single person and Rs 6,00,000 for a couple. The new slabs widen the 1% band to Rs 10,00,000 and use one table for everyone.</p>
+<h2>Examples</h2>
+{table(['Annual taxable income','Tax','With SSF / pension (0% first slab)'],[
+ [f'Rs {nr(i)}',f'Rs {nr(tax(i))}',f'Rs {nr(tax(i,True))}'] for i in (1200000,1800000,3000000,5000000)])}
+<p>Example for Rs 18,00,000: 1% of 10,00,000 = 10,000, plus 10% of 5,00,000 = 50,000, plus 20% of 3,00,000 = 60,000, total <strong>Rs {nr(tax(1800000))}</strong>.</p>
+<h2>Frequently asked questions</h2>
+{faq_html(tax_faqs)}
+<p>Slabs are as reported for the Budget 2083/84. Confirm current rates with the <a href="https://ird.gov.np/" rel="noopener">Inland Revenue Department</a> before you file. Related: <a href="/emi-calculator/">EMI calculator</a> · <a href="/currency/">Currency converter</a></p>
+</section>
+"""
+
 JOBS=[("land-converter/index.html","Land Converter","/land-converter/",land_faqs,land_body,
         None),
       ("unit-converter/index.html","Unit Converter","/unit-converter/",unit_faqs,unit_body,
-        ("Unit Converter: Length, Weight, Temperature, Area | एकाई रूपान्तरण"))]
+        ("Unit Converter: Length, Weight, Temperature, Area | एकाई रूपान्तरण")),
+      ("calculator/income-tax-calculator.html","Income Tax Calculator","/calculator/income-tax-calculator",tax_faqs,tax_body,None)]
 for path,name,url,faqs,body,newtitle in JOBS:
     s=open(path,encoding='utf-8').read()
     if 'class="seo-extra"' in s: print('skip',path); continue
     s=s.replace('</head>',CSS+ld(faqs,name,url)+'</head>',1)
-    m=re.search(r'<!-- =+ AUTOMATIC FOOTER',s); assert m,path
+    m=re.search(r'<!-- =+ AUTOMATIC FOOTER',s) or re.search(r'<div id="footer"',s); assert m,path
     s=s[:m.start()]+body+s[m.start():]
     if newtitle: s=re.sub(r'<title>.*?</title>',f'<title>{newtitle}</title>',s,1)
     open(path,'w',encoding='utf-8').write(s); print('ok',path)
