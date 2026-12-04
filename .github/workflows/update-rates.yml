@@ -28,6 +28,12 @@ jobs:
         continue-on-error: true
         run: python3 scripts/update_nrb.py
 
+      - name: Write NRB rates into the currency pages
+        id: pages
+        if: steps.nrb.outcome == 'success'
+        continue-on-error: true
+        run: python3 scripts/update_currency_pages.py
+
       - name: Update gold and silver rate
         id: gold
         continue-on-error: true
@@ -37,12 +43,12 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add data/
+          git add data/ currency/
           git diff --staged --quiet || git commit -m "Automated rate update"
           git push
 
       - name: Fail the run if a source failed
-        if: steps.nrb.outcome == 'failure' || steps.gold.outcome == 'failure'
+        if: steps.nrb.outcome == 'failure' || steps.gold.outcome == 'failure' || steps.pages.outcome == 'failure'
         run: |
-          echo "NRB: ${{ steps.nrb.outcome }}, gold/silver: ${{ steps.gold.outcome }}"
+          echo "NRB: ${{ steps.nrb.outcome }}, currency pages: ${{ steps.pages.outcome }}, gold/silver: ${{ steps.gold.outcome }}"
           exit 1
