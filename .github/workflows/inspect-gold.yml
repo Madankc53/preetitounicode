@@ -8,15 +8,8 @@ jobs:
   inspect:
     runs-on: ubuntu-latest
     steps:
-      - name: Find the data endpoint in the app bundle
+      - name: Read the dashboard endpoint
         run: |
           UA="thenepal.io-rates-updater (+https://converter.thenepal.io)"
-          B=$(curl -sL -m 30 -A "$UA" https://www.fenegosida.org/ | grep -oE '/assets/[^"]+\.js' | head -1)
-          echo "bundle: $B"
-          curl -sL -m 60 -A "$UA" -o bundle.js "https://www.fenegosida.org$B"; wc -c bundle.js
-          echo "--- URLs / endpoints"
-          grep -oE 'https?://[A-Za-z0-9./_?=&%-]{6,120}' bundle.js | sort -u | grep -viE 'w3\.org|reactjs|googleapis|facebook|google|youtube|twitter|instagram|schema|mozilla|github' | head -40
-          echo "--- api-ish strings"
-          grep -oE '["'"'"'`]/?(api|v1|rates?|prices?|gold|silver)[A-Za-z0-9/_.?=&-]{0,80}["'"'"'`]' bundle.js | sort -u | head -40
-          echo "--- context for tola / gold keys"
-          grep -oE '.{100}(tola|fine_?gold|FINE GOLD|goldPrice|gold_price).{140}' bundle.js | head -12
+          curl -sL -m 30 -A "$UA" -o today.json -w "HTTP %{http_code} size %{size_download}\n" https://api.fenegosida.org/api/website/v1/Dashboard/today
+          python3 -m json.tool today.json | head -120
