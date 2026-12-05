@@ -51,7 +51,11 @@ jobs:
           git config --local user.name "GitHub Action"
           git add data/ currency/ gold-silver-price/
           git diff --staged --quiet || git commit -m "Automated rate update"
-          git push
+          # other automations (sitemap, today's date) also push to main; rebase and retry
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push && break
+            sleep 5
+          done
 
       - name: Fail the run if a source failed
         if: steps.nrb.outcome == 'failure' || steps.gold.outcome == 'failure' || steps.pages.outcome == 'failure' || steps.goldpage.outcome == 'failure'
