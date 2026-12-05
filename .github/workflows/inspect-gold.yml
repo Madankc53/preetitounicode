@@ -1,0 +1,19 @@
+name: Inspect gold source (temporary)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch and summarise the page
+        run: |
+          curl -sL -m 30 -A "thenepal.io-rates-updater (+https://converter.thenepal.io)" -o page.html -w "HTTP %{http_code} size %{size_download}\n" https://www.fenegosida.org/ || true
+          echo "--- script and api references"
+          grep -oiE '(src|href)="[^"]*(\.js|api|json|rate|price)[^"]*"' page.html | sort -u | head -40
+          grep -oiE "(fetch|axios|\\\$\.(get|ajax)|XMLHttpRequest)[^;]{0,160}" page.html | head -20
+          echo "--- lines mentioning gold/silver/tola/nrs/10g (trimmed)"
+          sed 's/<[^>]*>/ /g' page.html | tr -s ' \t' ' ' | grep -iE 'gold|silver|tola|nrs|10 ?g|updated' | cut -c1-220 | head -60
+          echo "--- raw html around the price block"
+          grep -n -iE 'nrs|silver' page.html | cut -c1-260 | head -30
