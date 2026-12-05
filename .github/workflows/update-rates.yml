@@ -39,16 +39,22 @@ jobs:
         continue-on-error: true
         run: python3 scripts/update_gold.py
 
+      - name: Write the gold and silver rate into the gold page
+        id: goldpage
+        if: steps.gold.outcome == 'success'
+        continue-on-error: true
+        run: python3 scripts/update_gold_page.py
+
       - name: Commit changed data
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add data/ currency/
+          git add data/ currency/ gold-silver-price/
           git diff --staged --quiet || git commit -m "Automated rate update"
           git push
 
       - name: Fail the run if a source failed
-        if: steps.nrb.outcome == 'failure' || steps.gold.outcome == 'failure' || steps.pages.outcome == 'failure'
+        if: steps.nrb.outcome == 'failure' || steps.gold.outcome == 'failure' || steps.pages.outcome == 'failure' || steps.goldpage.outcome == 'failure'
         run: |
           echo "NRB: ${{ steps.nrb.outcome }}, currency pages: ${{ steps.pages.outcome }}, gold/silver: ${{ steps.gold.outcome }}"
           exit 1
