@@ -54,7 +54,7 @@ $('in').addEventListener('input',run);
 PAGES=[
 dict(
  slug='mangal-to-preeti-converter',
- title='Mangal to Preeti Converter – Unicode to Preeti Font Online | TheNepal.io',
+ title='Mangal to Preeti Converter: Unicode to Preeti Online',
  desc='Convert Mangal (Nepali Unicode) text to Preeti font text online. Paste Unicode Nepali, copy the Preeti keystroke text and apply the Preeti font. Free, private, no sign-up.',
  h1='Mangal to Preeti Converter',
  sub='Mangal is a Unicode font. Paste your Mangal (Unicode) Nepali text and get Preeti text you can use with the Preeti font in Word, PageMaker or InDesign.',
@@ -79,7 +79,7 @@ dict(
 ),
 dict(
  slug='roman-to-preeti-converter',
- title='Roman to Preeti Converter – Type Nepali in English, Get Preeti | TheNepal.io',
+ title='Roman to Preeti Converter: Type Nepali in English',
  desc='Type Nepali in English letters (Roman) and get Nepali Unicode and Preeti font text instantly. Free Roman to Preeti converter, runs in your browser.',
  h1='Roman to Preeti Converter',
  sub='Type Nepali in English letters (for example <i>nepaal</i>, <i>shikshaa</i>). You get Nepali Unicode and ready-to-use Preeti text.',
@@ -103,7 +103,7 @@ dict(
 ),
 dict(
  slug='preeti-to-kalimati-converter',
- title='Preeti to Kalimati Converter – Convert Preeti to Unicode (Kalimati) | TheNepal.io',
+ title='Preeti to Kalimati Converter: Preeti to Unicode (Kalimati)',
  desc='Convert Preeti text to Kalimati. Kalimati is a Unicode font, so we convert Preeti to Nepali Unicode that you can set in Kalimati in Word. Free, private, instant.',
  h1='Preeti to Kalimati Converter',
  sub='Kalimati is a Unicode font. Paste Preeti text, get Nepali Unicode, then set the font to Kalimati (or any Unicode font) in your document.',
