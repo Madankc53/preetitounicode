@@ -1,0 +1,33 @@
+name: Update today's date
+
+# Writes today's Nepali (BS) date into today-nepali-date/index.html as crawlable text, shortly after
+# midnight Nepal time. The page's JavaScript still shows the live date to visitors.
+
+on:
+  schedule:
+    - cron: '25 18 * * *'   # 00:10 Nepal time
+    - cron: '25 0 * * *'    # 06:10 Nepal time (backup if the first run is delayed)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-today
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write today's date
+        run: python3 scripts/update_today_date.py
+      - name: Commit if changed
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add today-nepali-date/index.html
+          git diff --staged --quiet || git commit -m "Automated today's-date update"
+          git pull --rebase -q origin main
+          git push
