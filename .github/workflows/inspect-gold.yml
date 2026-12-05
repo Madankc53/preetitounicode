@@ -2,20 +2,21 @@ name: Inspect gold source (temporary)
 on:
   push:
     branches: [tmp/inspect-fenegosida]
-  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   inspect:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch and summarise the page
+      - name: Find the data endpoint in the app bundle
         run: |
-          curl -sL -m 30 -A "thenepal.io-rates-updater (+https://converter.thenepal.io)" -o page.html -w "HTTP %{http_code} size %{size_download}\n" https://www.fenegosida.org/ || true
-          echo "--- script and api references"
-          grep -oiE '(src|href)="[^"]*(\.js|api|json|rate|price)[^"]*"' page.html | sort -u | head -40
-          grep -oiE "(fetch|axios|\\\$\.(get|ajax)|XMLHttpRequest)[^;]{0,160}" page.html | head -20
-          echo "--- lines mentioning gold/silver/tola/nrs/10g (trimmed)"
-          sed 's/<[^>]*>/ /g' page.html | tr -s ' \t' ' ' | grep -iE 'gold|silver|tola|nrs|10 ?g|updated' | cut -c1-220 | head -60
-          echo "--- raw html around the price block"
-          grep -n -iE 'nrs|silver' page.html | cut -c1-260 | head -30
+          UA="thenepal.io-rates-updater (+https://converter.thenepal.io)"
+          B=$(curl -sL -m 30 -A "$UA" https://www.fenegosida.org/ | grep -oE '/assets/[^"]+\.js' | head -1)
+          echo "bundle: $B"
+          curl -sL -m 60 -A "$UA" -o bundle.js "https://www.fenegosida.org$B"; wc -c bundle.js
+          echo "--- URLs / endpoints"
+          grep -oE 'https?://[A-Za-z0-9./_?=&%-]{6,120}' bundle.js | sort -u | grep -viE 'w3\.org|reactjs|googleapis|facebook|google|youtube|twitter|instagram|schema|mozilla|github' | head -40
+          echo "--- api-ish strings"
+          grep -oE '["'"'"'`]/?(api|v1|rates?|prices?|gold|silver)[A-Za-z0-9/_.?=&-]{0,80}["'"'"'`]' bundle.js | sort -u | head -40
+          echo "--- context for tola / gold keys"
+          grep -oE '.{100}(tola|fine_?gold|FINE GOLD|goldPrice|gold_price).{140}' bundle.js | head -12
