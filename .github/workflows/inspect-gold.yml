@@ -1,5 +1,7 @@
 name: Inspect gold source (temporary)
 on:
+  push:
+    branches: [tmp/inspect-fenegosida]
   workflow_dispatch:
 permissions:
   contents: read
