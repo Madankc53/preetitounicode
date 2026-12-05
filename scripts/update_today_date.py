@@ -38,3 +38,38 @@ else:
 s = re.sub(r'(<meta name="description" content=")[^"]*', lambda mm: mm.group(1) + html.escape(desc, quote=True), s, count=1)
 if s != o: open(P, 'w', encoding='utf-8').write(s)
 print(en, '|', 'changed' if s != o else 'unchanged')
+
+
+# ---- also show today's date on the calendar pages for the current BS year ------------------------
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+MFILE = ['baishak','jestha','ashadh','shrawan','bhadra','ashoj','kartik','mangsir','poush','magh','falgun','chaitra']
+HIDE = ("<script>(function(){var e=document.querySelector('.today-cal');if(!e)return;"
+        "var n=new Date(Date.now()+(5*60+45)*6e4).toISOString().slice(0,10);if(e.getAttribute('data-ad')!==n)e.remove();})();</script>")
+def cal_block(extra):
+    return (f'<!-- todaycal:start --><p class="today-cal" data-ad="{ad.isoformat()}" style="margin:.6rem 0 1rem;padding:10px 14px;border-left:4px solid #C0392B;background:#FFF8E0;border-radius:6px;line-height:1.6">'
+            f'<strong>{html.escape(en)}</strong> {extra}</p>{HIDE}<!-- todaycal:end -->')
+targets = [(f'nepali-calendar-{y}/index.html', 'See <a href="/today-nepali-date/">today\'s Nepali date</a> live.'),
+           (f'nepali-calendar-{y}/{MFILE[m]}-{y}.html', 'See <a href="/today-nepali-date/">today\'s Nepali date</a> live.')]
+for rel, extra in targets:
+    fp = os.path.join(ROOT, rel)
+    if not os.path.exists(fp): print('skip (missing)', rel); continue
+    t = open(fp, encoding='utf-8').read(); o2 = t
+    b = cal_block(extra)
+    if '<!-- todaycal:start -->' in t:
+        t = re.sub(r'<!-- todaycal:start -->.*?<!-- todaycal:end -->', lambda mm: b, t, flags=re.S)
+    else:
+        a = re.search(r'<h1[^>]*>.*?</h1>', t, re.S)
+        if not a: print('skip (no h1)', rel); continue
+        t = t[:a.end()] + '\n  ' + b + t[a.end():]
+    if t != o2: open(fp, 'w', encoding='utf-8').write(t)
+    print('calendar', rel, 'changed' if t != o2 else 'unchanged')
+
+# remove the block from calendar pages that are no longer the current year/month page
+import glob
+keep = {os.path.normpath(os.path.join(ROOT, r)) for r, _ in targets}
+for fp in glob.glob(os.path.join(ROOT, 'nepali-calendar-*', '*.html')):
+    if os.path.normpath(fp) in keep: continue
+    t = open(fp, encoding='utf-8').read()
+    if '<!-- todaycal:start -->' in t:
+        t2 = re.sub(r'\n?  <!-- todaycal:start -->.*?<!-- todaycal:end -->', '', t, flags=re.S)
+        open(fp, 'w', encoding='utf-8').write(t2); print('removed stale block from', os.path.relpath(fp, ROOT))
