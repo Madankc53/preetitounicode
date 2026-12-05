@@ -8,13 +8,14 @@ def f(x, d=2):
     return s.rstrip('0').rstrip('.') if '.' in s else s
 
 CSS = """<style>
-.seo-extra{box-sizing:border-box;width:100%;max-width:900px;margin:2rem auto;padding:0 16px;color:#1f2937;line-height:1.7;font-size:.97rem}
-.seo-extra h2{font-size:1.25rem;margin:1.8rem 0 .6rem;color:#0f172a}
-.seo-extra .tw{overflow-x:auto;border:1px solid #e2e8f0;border-radius:12px;margin:.8rem 0}
-.seo-extra table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:420px}
-.seo-extra th,.seo-extra td{padding:9px 10px;text-align:left;border-bottom:1px solid #e2e8f0}
-.seo-extra th{background:#f1f5f9}
-.seo-extra details{border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+.seo-extra{box-sizing:border-box;width:100%;max-width:900px;margin:2rem auto;padding:0 16px;color:inherit;line-height:1.7;font-size:.97rem}
+.seo-extra h2{font-size:1.25rem;margin:1.8rem 0 .6rem;color:inherit}
+.seo-extra .tw{overflow-x:auto;border:1px solid var(--line,rgba(127,127,127,.35));border-radius:14px;margin:.8rem 0;background:var(--card,rgba(127,127,127,.05))}
+.seo-extra table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:420px;font-variant-numeric:tabular-nums}
+.seo-extra th,.seo-extra td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line,rgba(127,127,127,.25))}
+.seo-extra tr:last-child td{border-bottom:0}
+.seo-extra th{background:rgba(127,127,127,.12);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.seo-extra details{border:1px solid var(--line,rgba(127,127,127,.35));border-radius:12px;padding:12px 16px;margin:8px 0;background:var(--card,rgba(127,127,127,.05))}
 .seo-extra summary{cursor:pointer;font-weight:600}
 .seo-extra details p{margin:.5rem 0 0}
 </style>"""

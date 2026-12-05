@@ -87,6 +87,19 @@ select{font:inherit;font-size:1.05rem;font-weight:700;padding:11px 10px;border-r
 .stat div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .stat span{display:block;font-size:.75rem;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
 .stat b{font-size:1.2rem;color:var(--ink)}
+.rate-h{margin-top:26px}
+.stat.rates{grid-template-columns:repeat(2,1fr);gap:12px}
+.stat.rates>div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat.rates .k{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:.72rem;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.stat.rates .k i{width:9px;height:9px;border-radius:50%;background:var(--gold);display:inline-block}
+.stat.rates .k i.s{background:#9aa4b2}
+.stat.rates b{display:block;font-size:1.55rem;line-height:1.25;margin:6px 0 2px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stat.rates .sub,.stat.rates .sub span{display:inline;font-size:.84rem;font-weight:500;text-transform:none;letter-spacing:0;color:var(--mute)}
+.stat.rates .chg{display:inline-block;margin-top:8px;font-size:.78rem;font-weight:700;text-transform:none;letter-spacing:0;border-radius:999px;padding:2px 10px;background:rgba(127,127,127,.14);color:var(--mute)}
+.stat.rates .chg[hidden]{display:none}
+.stat.rates .chg.up{background:rgba(26,110,64,.14);color:var(--ok)}
+.stat.rates .chg.dn{background:rgba(192,57,43,.14);color:var(--red)}
+@media (max-width:420px){.stat.rates .k{font-size:.66rem;letter-spacing:.05em}.stat.rates{gap:8px}.stat.rates>div{padding:12px}.stat.rates b{font-size:1.3rem}}
 .err{color:var(--red);font-size:.9rem;min-height:1.4em;margin:6px 0 0}
 .scroll{max-height:380px;overflow:auto;border:1px solid var(--line);border-radius:10px}
 .scroll table{margin:0}
@@ -107,25 +120,15 @@ table.map td:last-child,table.map th:last-child{text-align:left}
   <h1>Gold &amp; Silver Price in Nepal</h1>
   <p class="ne">सुन चाँदीको भाउ — प्रति तोला</p>
   <p class="lead">Latest published gold and silver rate per tola, plus a calculator for the value of your gold or silver.</p>
-  <!-- gold:start -->
-  <section class="gold-now" style="margin:16px 0;padding:14px 16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;line-height:1.7">
-    <h2 style="font-size:1.15rem;margin:0 0 .4rem">Gold and silver rate in Nepal: December 4, 2026</h2>
-    <p style="margin:0"><strong>Gold (hallmarked, per tola): Rs 2,51,000</strong> (up Rs 1,300 from the previous rate)<br>
-    Gold per 10 grams: Rs 2,15,190<br>
-    <strong>Silver per tola: Rs 3,275</strong> (down Rs 80 from the previous rate)<br>
-    Silver per 10 grams: Rs 2,808</p>
-    <p style="margin:.5rem 0 0;font-size:.88rem;color:#64748b">Rate published by the Federation of Nepal Gold and Silver Dealers' Association (FENEGOSIDA) for December 4, 2026. The federation does not publish a new rate on Saturdays and public holidays. Prices exclude making charges and taxes.</p>
-  </section>
-  <!-- gold:end -->
 
+  <h2 class="rate-h" id="rate-h">Gold and silver rate in Nepal: December 4, 2026</h2>
   <div class="conv">
-    <p class="status" id="status" aria-live="polite">Loading the latest rate…</p>
-    <div class="stat" id="stat" hidden>
-      <div><span>Gold per tola</span><b id="g1">–</b></div>
-      <div><span>Gold per 10 g (calculated)</span><b id="g10">–</b></div>
-      <div><span>Silver per tola</span><b id="s1">–</b></div>
-      <div><span>Silver per 10 g (calculated)</span><b id="s10">–</b></div>
+    <div class="stat rates" id="stat">
+      <div><span class="k"><i></i>Gold per tola</span><b id="g1">Rs. 2,51,000</b><span class="sub">10 g: <span id="g10">Rs. 2,15,190</span></span><br><span class="chg up" id="gchg" title="Change from the previous published rate">▲ Rs. 1,300</span></div>
+      <div><span class="k"><i class="s"></i>Silver per tola</span><b id="s1">Rs. 3,275</b><span class="sub">10 g: <span id="s10">Rs. 2,808</span></span><br><span class="chg dn" id="schg" title="Change from the previous published rate">▼ Rs. 80</span></div>
     </div>
+    <p class="status" id="status" aria-live="polite">Rate date: 2026-12-04 · source: FENEGOSIDA · per tola, excluding making charges and taxes</p>
+    <p class="status" id="rate-note">Hallmarked (chhapawal) gold and silver rate published by the Federation of Nepal Gold and Silver Dealers' Association (FENEGOSIDA). No new rate is published on Saturdays and public holidays.</p>
     <button class="retry" id="retry" type="button" hidden>Try again</button>
   </div>
   <div class="ad">
@@ -180,6 +183,7 @@ table.map td:last-child,table.map th:last-child{text-align:left}
   var TOLA=11.6638038, OZ_TOLA=8/3, data=null;
   function setStatus(msg,warn){ var s=$('status'); s.textContent=msg; s.className='status'+(warn?' warn':''); }
   function valid(d){ return d&&d.gold_per_tola>0&&d.silver_per_tola>0&&/^\d{4}-\d{2}-\d{2}/.test(d.date||''); }
+  function chip(id,now,prev){ var e=$(id); if(!e||!prev||now===prev){ if(e) e.hidden=true; return; } var up=now>prev; e.hidden=false; e.className='chg '+(up?'up':'dn'); e.textContent=(up?'\u25B2 ':'\u25BC ')+'Rs. '+f0.format(Math.abs(now-prev)); e.title='Change from the previous published rate'; }
   function unavailable(){ $('stat').hidden=true; setStatus('Today\'s gold and silver rate is not available right now, so none is shown. You can still use the calculator below with a price you enter.',true); $('retry').hidden=false; }
   function prefill(){ if(!data) return; var v=$('metal').value==='g'?data.gold_per_tola:data.silver_per_tola; $('price').value=v; }
   function calc(){
@@ -198,6 +202,7 @@ table.map td:last-child,table.map th:last-child{text-align:left}
       data=d; $('stat').hidden=false;
       $('g1').textContent='Rs. '+f0.format(d.gold_per_tola); $('g10').textContent='Rs. '+f0.format(d.gold_per_10g||d.gold_per_tola/TOLA*10);
       $('s1').textContent='Rs. '+f0.format(d.silver_per_tola); $('s10').textContent='Rs. '+f0.format(d.silver_per_10g||d.silver_per_tola/TOLA*10);
+      chip('gchg',d.gold_per_tola,d.gold_per_tola_previous); chip('schg',d.silver_per_tola,d.silver_per_tola_previous);
       var age=daysOld(d.date);
       if(age>3) setStatus('This rate is from '+d.date+' ('+age+' days ago) and may be out of date. Check with a dealer for today\'s price.',true);
       else setStatus('Rate date: '+d.date+' · source: '+(d.source||'FENEGOSIDA')+' · per tola, excluding making charges and taxes',false);

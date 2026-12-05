@@ -26,7 +26,7 @@ dow = (ad.weekday() + 1) % 7  # Sunday = 0
 adtxt = f"{ad.strftime('%B')} {ad.day}, {ad.year}"
 en = f"Today is {DAY_EN[dow]}, {MONTH_EN[m]} {d}, {y} BS ({adtxt} AD) in Nepal."
 nep = f"आज {DAY_NE[dow]}, {MONTH_NE[m]} {ne(d)} गते, {ne(y)} साल।"
-blk = f'<!-- today:start --><p class="today-static" id="today-static" style="font-size:1.1rem;line-height:1.6;margin:.4rem 0 .8rem"><strong>{html.escape(en)}</strong><br><span lang="ne">{nep}</span></p><!-- today:end -->'
+blk = f'<!-- today:start --><p class="today-static" id="today-static" style="font-size:1.1rem;line-height:1.6;margin:.6rem 0 1rem;padding:12px 16px;border-left:4px solid #C0392B;border-radius:10px;background:rgba(127,127,127,.12);color:inherit"><strong>{html.escape(en)}</strong><br><span lang="ne">{nep}</span></p><!-- today:end -->'
 desc = f"Today: {DAY_EN[dow]}, {MONTH_EN[m]} {d}, {y} BS = {adtxt} AD. Aaja ko miti (आजको मिति) live in Nepal time, with tithi and a free BS to AD converter."
 
 s = open(P, encoding='utf-8').read(); o = s
@@ -46,7 +46,7 @@ MFILE = ['baishak','jestha','ashadh','shrawan','bhadra','ashoj','kartik','mangsi
 HIDE = ("<script>(function(){var e=document.querySelector('.today-cal');if(!e)return;"
         "var n=new Date(Date.now()+(5*60+45)*6e4).toISOString().slice(0,10);if(e.getAttribute('data-ad')!==n)e.remove();})();</script>")
 def cal_block(extra):
-    return (f'<!-- todaycal:start --><p class="today-cal" data-ad="{ad.isoformat()}" style="margin:.6rem 0 1rem;padding:10px 14px;border-left:4px solid #C0392B;background:#FFF8E0;border-radius:6px;line-height:1.6">'
+    return (f'<!-- todaycal:start --><p class="today-cal" data-ad="{ad.isoformat()}" style="margin:.6rem 0 1rem;padding:12px 16px;border-left:4px solid #C0392B;border-radius:10px;background:rgba(127,127,127,.12);color:inherit;line-height:1.6">'
             f'<strong>{html.escape(en)}</strong> {extra}</p>{HIDE}<!-- todaycal:end -->')
 targets = [(f'nepali-calendar-{y}/index.html', 'See <a href="/today-nepali-date/">today\'s Nepali date</a> live.'),
            (f'nepali-calendar-{y}/{MFILE[m]}-{y}.html', 'See <a href="/today-nepali-date/">today\'s Nepali date</a> live.')]

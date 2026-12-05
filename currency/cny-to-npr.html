@@ -81,11 +81,29 @@ details p{margin:8px 0 0}
   <p class="ne">चिनियाँ युआन → नेपाली रुपैयाँ</p>
   <p class="lead">Convert Chinese yuan (CNY) to Nepali rupees (NPR) using today's rate from a public rates feed.</p>
   <!-- nrb:start -->
-  <section class="nrb-now" style="margin:18px 0;padding:14px 16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;line-height:1.6">
-    <h2 style="font-size:1.15rem;margin:0 0 .4rem">CNY to NPR today: Nepal Rastra Bank rate</h2>
-    <p style="margin:0 0 .6rem"><strong>1 CNY = Rs 22.26</strong> (buying rate) and Rs 22.35 (selling rate), for December 5, 2026. The buying rate is what a bank pays you when you sell CNY, for example when you send money home. Source: <a href="https://www.nrb.org.np/forex/" rel="noopener">Nepal Rastra Bank</a>.</p>
-    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.92rem;min-width:300px"><thead><tr><th style="text-align:left;padding:6px;border-bottom:1px solid #e2e8f0">Amount</th><th style="text-align:left;padding:6px;border-bottom:1px solid #e2e8f0">NPR (buying)</th><th style="text-align:left;padding:6px;border-bottom:1px solid #e2e8f0">NPR (selling)</th></tr></thead><tbody><tr><td>1 CNY</td><td>Rs 22.26</td><td>Rs 22.35</td></tr><tr><td>10 CNY</td><td>Rs 222.60</td><td>Rs 223.50</td></tr><tr><td>100 CNY</td><td>Rs 2,226.00</td><td>Rs 2,235.00</td></tr><tr><td>500 CNY</td><td>Rs 11,130.00</td><td>Rs 11,175.00</td></tr><tr><td>1,000 CNY</td><td>Rs 22,260.00</td><td>Rs 22,350.00</td></tr><tr><td>5,000 CNY</td><td>Rs 111,300.00</td><td>Rs 111,750.00</td></tr></tbody></table></div>
-    <p style="margin:.6rem 0 0;font-size:.85rem;color:#64748b">Banks and money transfer companies add their own margin and fees, so the amount you receive may be lower. The converter above uses a separate public mid-market rate.</p>
+  <section class="nrb-now" aria-labelledby="nrb-h">
+    <style>
+.nrb-now{box-sizing:border-box;margin:20px 0;padding:18px;border:1px solid var(--line,rgba(127,127,127,.35));border-radius:16px;background:var(--card,rgba(127,127,127,.06));line-height:1.6;color:inherit}
+.nrb-now h2{font-size:1.15rem;margin:0 0 .8rem;padding:0;border:0;color:inherit}
+.nrb-now .t{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 .8rem}
+.nrb-now .t div{background:var(--bg,rgba(127,127,127,.08));border:1px solid var(--line,rgba(127,127,127,.3));border-radius:12px;padding:12px 14px}
+.nrb-now .t span{display:block;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;opacity:.7}
+.nrb-now .t b{display:block;font-size:1.45rem;line-height:1.3;font-variant-numeric:tabular-nums}
+.nrb-now .t small{opacity:.7;font-size:.8rem}
+.nrb-now p{margin:.5rem 0;color:inherit}
+.nrb-now .m{font-size:.85rem;opacity:.75}
+.nrb-now .w{overflow-x:auto;border:1px solid var(--line,rgba(127,127,127,.3));border-radius:12px}
+.nrb-now table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:300px;font-variant-numeric:tabular-nums}
+.nrb-now th,.nrb-now td{text-align:left;white-space:nowrap;padding:8px 12px;border-bottom:1px solid var(--line,rgba(127,127,127,.25))}
+.nrb-now tr:last-child td{border-bottom:0}
+.nrb-now th{font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;background:rgba(127,127,127,.1)}
+@media (max-width:420px){.nrb-now{padding:14px}.nrb-now .t b{font-size:1.25rem}}
+</style>
+    <h2 id="nrb-h">CNY to NPR today: Nepal Rastra Bank rate</h2>
+    <div class="t"><div><span>Buying rate</span><b>Rs 22.26</b><small>for 1 CNY</small></div><div><span>Selling rate</span><b>Rs 22.35</b><small>for 1 CNY</small></div></div>
+    <p>Official rate for December 5, 2026. The buying rate is what a bank pays you when you sell CNY, for example when you send money home. Source: <a href="https://www.nrb.org.np/forex/" rel="noopener">Nepal Rastra Bank</a>.</p>
+    <div class="w"><table><thead><tr><th>Amount</th><th>NPR (buying)</th><th>NPR (selling)</th></tr></thead><tbody><tr><td>1 CNY</td><td>Rs 22.26</td><td>Rs 22.35</td></tr><tr><td>10 CNY</td><td>Rs 222.60</td><td>Rs 223.50</td></tr><tr><td>100 CNY</td><td>Rs 2,226.00</td><td>Rs 2,235.00</td></tr><tr><td>500 CNY</td><td>Rs 11,130.00</td><td>Rs 11,175.00</td></tr><tr><td>1,000 CNY</td><td>Rs 22,260.00</td><td>Rs 22,350.00</td></tr><tr><td>5,000 CNY</td><td>Rs 111,300.00</td><td>Rs 111,750.00</td></tr></tbody></table></div>
+    <p class="m">Banks and money transfer companies add their own margin and fees, so the amount you receive may be lower. The converter above uses a separate public mid-market rate.</p>
   </section>
   <!-- nrb:end -->
 
