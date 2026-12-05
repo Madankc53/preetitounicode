@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gold &amp; Silver Price in Nepal Today: Per Tola Rate</title>
-<meta name="description" content="Gold and silver price in Nepal per tola with the rate date, per 10 gram price and a calculator for tola, gram and troy ounce. Shows a warning if the rate is out of date.">
+<title>Gold Price in Nepal Today: Rs 2,51,000 per Tola | Silver Rate</title>
+<meta name="description" content="Gold price in Nepal: Rs 2,51,000 per tola, silver Rs 3,275 per tola (FENEGOSIDA rate for December 4, 2026). Per 10 gram price and a gold and silver value calculator.">
 <link rel="canonical" href="https://converter.thenepal.io/gold-silver-price/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Gold &amp; Silver Price in Nepal Today | Per Tola Rate &amp; Value Calculator">
@@ -107,6 +107,16 @@ table.map td:last-child,table.map th:last-child{text-align:left}
   <h1>Gold &amp; Silver Price in Nepal</h1>
   <p class="ne">सुन चाँदीको भाउ — प्रति तोला</p>
   <p class="lead">Latest published gold and silver rate per tola, plus a calculator for the value of your gold or silver.</p>
+  <!-- gold:start -->
+  <section class="gold-now" style="margin:16px 0;padding:14px 16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;line-height:1.7">
+    <h2 style="font-size:1.15rem;margin:0 0 .4rem">Gold and silver rate in Nepal: December 4, 2026</h2>
+    <p style="margin:0"><strong>Gold (hallmarked, per tola): Rs 2,51,000</strong> (up Rs 1,300 from the previous rate)<br>
+    Gold per 10 grams: Rs 2,15,190<br>
+    <strong>Silver per tola: Rs 3,275</strong> (down Rs 80 from the previous rate)<br>
+    Silver per 10 grams: Rs 2,808</p>
+    <p style="margin:.5rem 0 0;font-size:.88rem;color:#64748b">Rate published by the Federation of Nepal Gold and Silver Dealers' Association (FENEGOSIDA) for December 4, 2026. The federation does not publish a new rate on Saturdays and public holidays. Prices exclude making charges and taxes.</p>
+  </section>
+  <!-- gold:end -->
 
   <div class="conv">
     <p class="status" id="status" aria-live="polite">Loading the latest rate…</p>
@@ -186,8 +196,8 @@ table.map td:last-child,table.map th:last-child{text-align:left}
     getJSON('/data/gold-silver.json').then(function(d){
       if(!valid(d)) throw new Error('bad');
       data=d; $('stat').hidden=false;
-      $('g1').textContent='Rs. '+f0.format(d.gold_per_tola); $('g10').textContent='Rs. '+f0.format(d.gold_per_tola/TOLA*10);
-      $('s1').textContent='Rs. '+f0.format(d.silver_per_tola); $('s10').textContent='Rs. '+f0.format(d.silver_per_tola/TOLA*10);
+      $('g1').textContent='Rs. '+f0.format(d.gold_per_tola); $('g10').textContent='Rs. '+f0.format(d.gold_per_10g||d.gold_per_tola/TOLA*10);
+      $('s1').textContent='Rs. '+f0.format(d.silver_per_tola); $('s10').textContent='Rs. '+f0.format(d.silver_per_10g||d.silver_per_tola/TOLA*10);
       var age=daysOld(d.date);
       if(age>3) setStatus('This rate is from '+d.date+' ('+age+' days ago) and may be out of date. Check with a dealer for today\'s price.',true);
       else setStatus('Rate date: '+d.date+' · source: '+(d.source||'FENEGOSIDA')+' · per tola, excluding making charges and taxes',false);
