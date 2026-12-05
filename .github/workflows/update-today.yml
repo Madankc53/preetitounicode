@@ -27,7 +27,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add today-nepali-date/index.html
+          git add today-nepali-date/index.html nepali-calendar-*/
           git diff --staged --quiet || git commit -m "Automated today's-date update"
           git pull --rebase -q origin main
           git push
