@@ -42,6 +42,62 @@ window.siteSearchDatabase = [
         keywords: ['qar to npr', 'qatari riyal', 'currency', 'exchange rate', 'nepali rupee']
     },
     { 
+        title: 'OMR to NPR', 
+        url: '/currency/omr-to-npr', 
+        category: 'Finance', 
+        icon: '💱',
+        keywords: ['omr to npr', 'omani rial', 'currency', 'exchange rate', 'nepali rupee']
+    },
+    { 
+        title: 'BHD to NPR', 
+        url: '/currency/bhd-to-npr', 
+        category: 'Finance', 
+        icon: '💱',
+        keywords: ['bhd to npr', 'bahraini dinar', 'currency', 'exchange rate', 'nepali rupee']
+    },
+    { 
+        title: 'KRW to NPR', 
+        url: '/currency/krw-to-npr', 
+        category: 'Finance', 
+        icon: '💱',
+        keywords: ['krw to npr', 'south korean won', 'currency', 'exchange rate', 'nepali rupee']
+    },
+    { 
+        title: 'CAD to NPR', 
+        url: '/currency/cad-to-npr', 
+        category: 'Finance', 
+        icon: '💱',
+        keywords: ['cad to npr', 'canadian dollar', 'currency', 'exchange rate', 'nepali rupee']
+    },
+    { 
+        title: 'SGD to NPR', 
+        url: '/currency/sgd-to-npr', 
+        category: 'Finance', 
+        icon: '💱',
+        keywords: ['sgd to npr', 'singapore dollar', 'currency', 'exchange rate', 'nepali rupee']
+    },
+    { 
+        title: 'CNY to NPR', 
+        url: '/currency/cny-to-npr', 
+        category: 'Finance', 
+        icon: '💱',
+        keywords: ['cny to npr', 'chinese yuan', 'currency', 'exchange rate', 'nepali rupee']
+    },
+    { 
+        title: 'THB to NPR', 
+        url: '/currency/thb-to-npr', 
+        category: 'Finance', 
+        icon: '💱',
+        keywords: ['thb to npr', 'thai baht', 'currency', 'exchange rate', 'nepali rupee']
+    },
+    { 
+        title: 'CHF to NPR', 
+        url: '/currency/chf-to-npr', 
+        category: 'Finance', 
+        icon: '💱',
+        keywords: ['chf to npr', 'swiss franc', 'currency', 'exchange rate', 'nepali rupee']
+    },
+    { 
         title: 'KWD to NPR', 
         url: '/currency/kwd-to-npr', 
         category: 'Finance', 
