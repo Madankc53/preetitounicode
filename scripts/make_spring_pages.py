@@ -15,7 +15,7 @@ NUM = '०१२३४५६७८९'
 def ne(n): return ''.join(NUM[int(c)] for c in str(n))
 DOW_NE = {'Monday':'सोमबार','Tuesday':'मङ्गलबार','Wednesday':'बुधबार','Thursday':'बिहीबार','Friday':'शुक्रबार','Saturday':'शनिबार','Sunday':'आइतबार'}
 
-def make(slug, name, ne_name, iso, bs_m_en, bs_m_ne, bs_d, about, holiday, extra_faqs, related, tithi=None, also=None, kind='Holiday', path='2083', year=2083, ev_desc=None, hol_label='Holiday status', title=None):
+def make(slug, name, ne_name, iso, bs_m_en, bs_m_ne, bs_d, about, holiday, extra_faqs, related, tithi=None, also=None, kind='Holiday', path='2083', year=2083, ev_desc=None, hol_label='Holiday status', title=None, desc_override=None):
     d = datetime.date.fromisoformat(iso)
     full = d.strftime('%A, %B %-d, %Y'); short = d.strftime('%b %-d, %Y'); dow = d.strftime('%A')
     # the date must agree with the BS table on this site
@@ -24,6 +24,7 @@ def make(slug, name, ne_name, iso, bs_m_en, bs_m_ne, bs_d, about, holiday, extra
     ttl = f'{name} {year}: {d.strftime("%b %-d, %Y")} ({bs_m_en} {bs_d}) | {ne_name}'
     if title: ttl = title
     desc = f'{name} {year} is on {full} ({bs_m_en} {bs_d}, {year} BS). Date, meaning, how it is observed, holiday status and days left.'
+    if desc_override: desc = desc_override
     facts = [('English date', d.strftime('%a, %b %-d, %Y')), ('Nepali date', f'{bs_m_en} {bs_d}, {year} BS')]
     if tithi: facts.append(('Tithi', tithi))
     facts.append((hol_label, holiday[0]))
@@ -68,7 +69,7 @@ make('christmas-nepal', 'Christmas', 'क्रिसमस', '2026-12-25', 'Pou
  [("Is Christmas a holiday for everyone in Nepal?", "No. In the 2083 holiday list it is a community holiday for Christian employees. Other offices and schools usually work as normal."),
   ("What day of the week is Christmas 2026?", "Christmas Day 2026 falls on a Friday, which is a regular working day in Nepal for most people.")],
  [('/2083/maghe-sankranti', 'Maghe Sankranti 2083 (Jan 15)'), ('/2083/tamu-lhosar', 'Tamu Lhosar 2083 (Dec 30)'), ('/nepali-calendar-2083/poush-2083', 'Poush 2083 calendar')],
- kind='Community holiday', ev_desc='Christmas Day, Poush 10, 2083 BS.', hol_label='Holiday', title='Christmas 2026 in Nepal: Dec 25 (Poush 10, 2083) | क्रिसमस')
+ kind='Community holiday', ev_desc='Christmas Day, Poush 10, 2083 BS.', hol_label='Holiday', title='Christmas in Nepali Date: Poush 10, 2083 (Dec 25, 2026) | क्रिसमस', desc_override='Christmas 2026 in the Nepali calendar is Poush 10, 2083 BS (Friday, Dec 25). Holiday status in Nepal, how it is observed and days left.')
 
 make('prithvi-jayanti', 'Prithvi Jayanti', 'पृथ्वी जयन्ती', '2027-01-11', 'Poush', 'पौष', 27,
  P('Prithvi Jayanti marks the birth anniversary of King Prithvi Narayan Shah (1723 to 1775), who began the unification of Nepal from Gorkha. It is observed on Poush 27 every year and is also called <strong>National Unity Day (Rastriya Ekta Diwas)</strong>.',
@@ -113,7 +114,7 @@ make('maha-shivaratri', 'Maha Shivaratri', 'महाशिवरात्रि
  [("Where is Maha Shivaratri celebrated in Nepal?", "The main celebration is at Pashupatinath Temple in Kathmandu, with gatherings at Shiva temples across the country."),
   ("Does Maha Shivaratri 2083 fall on a weekend?", "Yes. It is on a Saturday, which is already a weekly holiday.")],
  [('/2083/holi', 'Holi 2083 (Mar 21-22)'), ('/nepali-calendar-2083/falgun-2083', 'Falgun 2083 calendar'), ('/2083/gyalpo-lhosar', 'Gyalpo Lhosar 2083 (Mar 9)')],
- tithi='Falgun Krishna Chaturdashi', also='The festival follows the lunar calendar, so the English date changes every year.', hol_label='Holiday', ev_desc='Maha Shivaratri, Falgun 22, 2083 BS.')
+ tithi='Falgun Krishna Chaturdashi', also='The festival follows the lunar calendar, so the English date changes every year.', hol_label='Holiday', ev_desc='Maha Shivaratri, Falgun 22, 2083 BS.', title='Maha Shivaratri 2083: Falgun 22 (Mar 6, 2027) | महाशिवरात्रि', desc_override='Maha Shivaratri 2083 is Falgun 22 BS (Saturday, Mar 6, 2027). Public holiday status, Pashupatinath celebrations and days left.')
 
 make('gyalpo-lhosar', 'Gyalpo Lhosar', 'ग्याल्पो ल्होसार', '2027-03-09', 'Falgun', 'फाल्गुन', 25,
  P('Gyalpo Lhosar is the New Year of the Sherpa, Tibetan and related Himalayan communities. Families clean their homes, put on traditional dress, share festive food and visit monasteries.',
@@ -131,7 +132,7 @@ make('holi', 'Holi', 'होली / फागु पूर्णिमा', '20
  [("Why does Nepal celebrate Holi on two days?", "The hill and mountain districts celebrate on Chaitra 7 (Mar 21, 2027) and the Terai districts on Chaitra 8 (Mar 22, 2027), as shown in the 2083 holiday list."),
   ("What is the chir at Basantapur?", "A bamboo pole with colourful strips of cloth that is raised at Basantapur Durbar Square in Kathmandu to open the Holi festival.")],
  [('/2083/maha-shivaratri', 'Maha Shivaratri 2083 (Mar 6)'), ('/nepali-calendar-2083/chaitra-2083', 'Chaitra 2083 calendar'), ('/2084/nepali-new-year', 'Nepali New Year 2084 (Apr 14)')],
- also='This is the date for the hill and mountain districts. The Terai districts celebrate the next day, <strong>Monday, March 22, 2027 (Chaitra 8)</strong>.', hol_label='Holiday (hill)', ev_desc='Fagu Purnima / Holi, Chaitra 7, 2083 BS (hill districts); Chaitra 8 in the Terai.')
+ also='This is the date for the hill and mountain districts. The Terai districts celebrate the next day, <strong>Monday, March 22, 2027 (Chaitra 8)</strong>.', hol_label='Holiday (hill)', title='Holi 2083 Nepali Date: Chaitra 7 (Mar 21) Hill, Chaitra 8 Terai | होली', desc_override='Holi 2083 in the Nepali calendar: Chaitra 7 (Sunday, Mar 21, 2027) in hill and mountain districts, Chaitra 8 (Mar 22) in the Terai. Date, holiday status and days left.', ev_desc='Fagu Purnima / Holi, Chaitra 7, 2083 BS (hill districts); Chaitra 8 in the Terai.')
 
 make('nepali-new-year', 'Nepali New Year', 'नयाँ वर्ष', '2027-04-14', 'Baisakh', 'वैशाख', 1,
  P('Baisakh 1 is the first day of the Bikram Sambat (BS) year and Nepal\'s national New Year. People greet each other with "Naya Barsha ko Shubhakamana", visit temples and relatives, and share special food.',
