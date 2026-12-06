@@ -114,8 +114,8 @@ build('maghe-sankranti',
 
 # ---- Saraswati Puja
 build('saraswati-puja',
- title='Saraswati Puja 2083: Feb 11, 2027 (Magh 28) | सरस्वती पूजा',
- desc='Saraswati Puja (Shree Panchami, Basanta Panchami) 2083 is on Thursday, February 11, 2027 (Magh 28, 2083 BS). Date, how schools celebrate, holiday status, days left.',
+ title='Saraswati Puja 2083: Magh 28 (Feb 11, 2027) | Shree Panchami',
+ desc='Saraswati Puja (Shree Panchami) 2083 is Magh 28 BS, Thursday, Feb 11, 2027. Nepali and English date, how schools celebrate, school holiday status and days left.',
  h1='Saraswati Puja 2083: Date and Meaning', h1ne='सरस्वती पूजा / श्रीपञ्चमी २०८३ — माघ २८ गते, बिहीबार',
  answer='<strong>Saraswati Puja 2083 is on Thursday, February 11, 2027</strong> (Magh 28, 2083 BS), on Magh Shukla Panchami.',
  facts=[('English date', 'Thu, Feb 11, 2027'), ('Nepali date', 'Magh 28, 2083 BS'), ('Tithi', 'Magh Shukla Panchami'), ('Holiday', 'Educational institutions')],

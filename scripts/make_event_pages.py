@@ -168,8 +168,8 @@ bp_event = {"@type": "Event", "name": "Bibaha Panchami 2083", "startDate": "2026
   "location": {"@type": "Place", "name": "Janakpurdham, Nepal", "address": {"@type": "PostalAddress", "addressCountry": "NP"}},
   "description": "Wedding of Ram and Sita, celebrated on Mangsir Shukla Panchami in Janakpurdham."}
 bp = page('bibaha-panchami',
-  'Bibaha Panchami (Vivah Panchami) 2083: Dec 14, 2026 | विवाह पञ्चमी',
-  'Bibaha Panchami (Vivah Panchami) 2083 is on Monday, December 14, 2026 (Mangsir 28, 2083 BS). Date in Nepali and English, days left, and all 8 marriage sait dates in Mangsir 2083 with English dates.',
+  'Bibaha Panchami 2083: Mangsir 28 (Dec 14, 2026) + Sait Dates | विवाह पञ्चमी',
+  'Vivah Panchami 2083 is Mangsir 28 BS (Monday, Dec 14, 2026), the Ram–Sita wedding day at Janakpurdham. Nepali and English date, days left and all 8 marriage sait dates this Mangsir.',
   'Bibaha Panchami 2083: Date and Wedding Sait',
   'विवाह पञ्चमी २०८३ — मंसिर २८ गते, सोमबार',
   '<strong>Bibaha Panchami 2083 is on Monday, December 14, 2026</strong> (Mangsir 28, 2083 BS). Mangsir has 8 marriage sait dates, listed below.',
