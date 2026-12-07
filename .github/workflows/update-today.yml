@@ -6,6 +6,8 @@ name: Update today's date
 on:
   schedule:
     - cron: '25 18 * * *'   # 00:10 Nepal time
+    - cron: '55 18 * * *'   # extra tries: GitHub sometimes drops a scheduled run
+    - cron: '25 19 * * *'
     - cron: '25 0 * * *'    # 06:10 Nepal time (backup if the first run is delayed)
   workflow_dispatch:
 
