@@ -38,7 +38,7 @@ sub(r'<p class="status" id="status"[^>]*>.*?</p>', f'<p class="status" id="statu
 sub(r'<p class="status" id="rate-note">.*?</p>', "<p class=\"status\" id=\"rate-note\">Hallmarked (chhapawal) gold and silver rate published by the Federation of Nepal Gold and Silver Dealers' Association (FENEGOSIDA). No new rate is published on Saturdays and public holidays.</p>")
 s = s.replace('<div class="stat rates" id="stat" hidden>', '<div class="stat rates" id="stat">')
 title = f"Gold Price in Nepal Today: Rs {inr(g)} per Tola | Silver Rate"
-desc = f"Gold price in Nepal: Rs {inr(g)} per tola, silver Rs {inr(s_)} per tola (FENEGOSIDA rate for {D}). Per 10 gram price and a gold and silver value calculator."
+desc = f"Gold price in Nepal: Rs {inr(g)} per tola, silver Rs {inr(s_)} per tola (FENEGOSIDA, {D}). Per 10 gram rates and a gold and silver value calculator."
 sub(r'<title>.*?</title>', f'<title>{title}</title>')
 s = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + html.escape(desc, quote=True), s, count=1)
 if s != o: open(P, 'w', encoding='utf-8').write(s)
