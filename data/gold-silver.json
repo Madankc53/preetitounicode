@@ -1,13 +1,13 @@
 {
  "source": "FENEGOSIDA",
  "source_url": "https://www.fenegosida.org/",
- "gold_per_tola": 255700,
- "silver_per_tola": 3335,
- "gold_per_tola_previous": 255300,
- "silver_per_tola_previous": 3325,
- "gold_per_10g": 219220,
- "silver_per_10g": 2860,
+ "gold_per_tola": 248400,
+ "silver_per_tola": 3135,
+ "gold_per_tola_previous": 255700,
+ "silver_per_tola_previous": 3335,
+ "gold_per_10g": 212965,
+ "silver_per_10g": 2688,
  "currency": "NPR",
- "fetched_at": "2026-12-11T02:01:38Z",
- "date": "2026-12-10"
+ "fetched_at": "2026-12-11T21:29:12Z",
+ "date": "2026-12-11"
 }
