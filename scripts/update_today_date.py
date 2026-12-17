@@ -27,7 +27,7 @@ adtxt = f"{ad.strftime('%B')} {ad.day}, {ad.year}"
 en = f"Today is {DAY_EN[dow]}, {MONTH_EN[m]} {d}, {y} BS ({adtxt} AD) in Nepal."
 nep = f"आज {DAY_NE[dow]}, {MONTH_NE[m]} {ne(d)} गते, {ne(y)} साल।"
 blk = f'<!-- today:start --><p class="today-static" id="today-static" style="font-size:1.1rem;line-height:1.6;margin:.6rem 0 1rem;padding:12px 16px;border-left:4px solid #C0392B;border-radius:10px;background:rgba(127,127,127,.12);color:inherit"><strong>{html.escape(en)}</strong><br><span lang="ne">{nep}</span></p><!-- today:end -->'
-desc = f"Today: {DAY_EN[dow]}, {MONTH_EN[m]} {d}, {y} BS = {adtxt} AD. Aaja ko miti (आजको मिति) live in Nepal time, with tithi and a free BS to AD converter."
+desc = "Aaja ko miti (आजको मिति): see today's Nepali date in BS and AD, live in Nepal time, with weekday, tithi and a free BS to AD date converter."  # no date in the snippet: it answered the query and cost clicks
 
 s = open(P, encoding='utf-8').read(); o = s
 if '<!-- today:start -->' in s:
