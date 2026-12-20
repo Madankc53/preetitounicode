@@ -223,6 +223,15 @@
     .foot-note{background:#F0EAE0;border-radius:var(--radius);padding:13px 17px;font-size:.77rem;color:var(--ink3);margin-bottom:32px;line-height:1.7}
     .foot-note a{color:var(--red)}.foot-note strong{color:var(--ink2)}
 
+    .fest-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:8px}
+    .fest-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .13s,box-shadow .13s;display:flex;gap:12px;align-items:center}
+    .fest-card:hover,.fest-card:focus{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.1);border-color:var(--red);outline:none}
+    .fest-date-blk{text-align:center;flex-shrink:0}
+    .fest-bs{font-family:'Tiro Devanagari Hindi',serif;font-size:1.4rem;color:var(--red);line-height:1}
+    .fest-m{font-size:.58rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
+    .fest-name{font-weight:600;font-size:.84rem}
+    .fest-name-ne{font-family:'Tiro Devanagari Hindi',serif;font-size:.8rem;color:var(--ink3);display:block;margin-top:1px}
+    .fest-ad{font-size:.7rem;color:var(--ink3);margin-top:2px}
     @media print{.top-nav,.hero-cta,.ad-slot,.conv-box,.world-grid{display:none!important}body{background:#fff}}
     @media(max-width:480px){.bs-date-big{font-size:clamp(3rem,16vw,5rem)}.world-grid{grid-template-columns:repeat(2,1fr)}}
   </style>
@@ -297,7 +306,7 @@
 
   <div class="intro-box">
     <h1>Today's Nepali Date — आजको मिति | Aaja Ko Nepali Miti in Bikram Sambat (BS)</h1>
-    <!-- today:start --><p class="today-static" id="today-static" style="font-size:1.1rem;line-height:1.6;margin:.6rem 0 1rem;padding:12px 16px;border-left:4px solid #C0392B;border-radius:10px;background:rgba(127,127,127,.12);color:inherit"><strong>Today is Sunday, Poush 5, 2083 BS (December 20, 2026 AD) in Nepal.</strong><br><span lang="ne">आज आइतबार, पौष ५ गते, २०८३ साल।</span></p><!-- today:end -->
+    <!-- today:start --><p class="today-static" id="today-static" style="font-size:1.1rem;line-height:1.6;margin:.6rem 0 1rem;padding:12px 16px;border-left:4px solid #C0392B;border-radius:10px;background:rgba(127,127,127,.12);color:inherit"><strong>Today is Monday, Poush 6, 2083 BS (December 21, 2026 AD) in Nepal.</strong><br><span lang="ne">आज सोमबार, पौष ६ गते, २०८३ साल।</span></p><!-- today:end -->
     <p>This page shows the <strong>accurate today's Nepali date in Bikram Sambat (BS)</strong> — Nepal's official lunisolar calendar. The date is calculated in real-time using <strong>Nepal Standard Time (NST, UTC+5:45)</strong> and a verified month-length lookup table from the <strong>Nepal Panchanga Nirnayak Samiti (NPNS)</strong>, based on the Ministry of Information official calendar. It auto-updates every second.</p>
     <p>The BS calendar is <strong>approximately 56 years and 8 months ahead</strong> of the Gregorian (AD) calendar. Use the <strong>BS ↔ AD converter</strong> below for any date. For the full date converter visit <a href="https://converter.thenepal.io/bs-to-ad/" target="_blank" rel="noopener">converter.thenepal.io</a>.</p>
   </div>
@@ -454,6 +463,22 @@
     </div>
 
   </div>
+
+  <!-- UPCOMING FESTIVALS -->
+  <h2 class="sec-head">🎉 Coming Up: Next Festivals &amp; Holidays</h2>
+  <div class="fest-strip" role="list" id="festStrip"></div>
+  <script>
+  (function(){
+    var F=[["2026-11-11", "२५", "कार्तिक", "Bhai Tika — Tihar", "भाइ टीका", "/2083/tihar/bhai-tika"], ["2026-11-15", "२९", "कार्तिक", "Chhath Festival", "छठ पर्व", "/2083/chhath-parva"], ["2026-12-14", "२८", "मंसिर", "Bibaha Panchami", "विवाह पञ्चमी", "/2083/bibaha-panchami"], ["2026-12-24", "९", "पौष", "Dhanya Purnima / Yomari Punhi", "धान्य पुर्णिमा", "/2083/yomari-punhi"], ["2026-12-25", "१०", "पौष", "Christmas (community holiday)", "क्रिसमस", "/2083/christmas-nepal"], ["2026-12-30", "१५", "पौष", "Tamu Lhosar", "तमु ल्होसार", "/2083/tamu-lhosar"], ["2027-01-11", "२७", "पौष", "Prithvi Jayanti — National Unity Day", "पृथ्वी जयन्ती", "/2083/prithvi-jayanti"], ["2027-01-15", "१", "माघ", "Maghe Sankranti", "माघे सङ्क्रान्ति", "/2083/maghe-sankranti"], ["2027-01-30", "१६", "माघ", "Martyrs' Day", "शहीद दिवस", "/2083/shahid-diwas"], ["2027-02-07", "२४", "माघ", "Sonam Lhosar", "सोनाम ल्होसार", "/2083/sonam-lhosar"], ["2027-02-11", "२८", "माघ", "Saraswati Puja", "सरस्वती पूजा", "/2083/saraswati-puja"], ["2027-02-19", "७", "फाल्गुन", "National Democracy Day", "प्रजातन्त्र दिवस", "/2083/prajatantra-diwas"], ["2027-03-06", "२२", "फाल्गुन", "Maha Shivaratri", "महाशिवरात्री", "/2083/maha-shivaratri"], ["2027-03-09", "२५", "फाल्गुन", "Gyalpo Lhosar", "ग्याल्पो ल्होसार", "/2083/gyalpo-lhosar"], ["2027-03-21", "७", "चैत्र", "Fagu Purnima / Holi", "फागु पूर्णिमा", "/2083/holi"], ["2027-04-14", "१", "बैशाख", "Nepali New Year 2084", "नयाँ वर्ष २०८४", "/2084/nepali-new-year"]];
+    var n=new Date(),u=n.getTime()+n.getTimezoneOffset()*6e4,k=new Date(u+(5*60+45)*6e4),t=Date.UTC(k.getFullYear(),k.getMonth(),k.getDate());
+    var up=F.filter(function(f){return Date.parse(f[0])>=t;}).slice(0,6),el=document.getElementById('festStrip');
+    function lab(c){return c===0?'Today':c===1?'Tomorrow':c+' days left';}
+    if(el&&up.length)el.innerHTML=up.map(function(f){var c=Math.round((Date.parse(f[0])-t)/864e5),d=new Date(Date.parse(f[0]));
+      var ds=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+      return '<a class="fest-card" href="https://converter.thenepal.io'+f[5]+'" role="listitem"><div class="fest-date-blk"><div class="fest-bs">'+f[1]+'</div><div class="fest-m">'+f[2]+'</div></div><div><div class="fest-name">'+f[3]+'</div><span class="fest-name-ne">'+f[4]+'</span><div class="fest-ad">'+ds+' · <b>'+lab(c)+'</b></div></div></a>';}).join('');
+    else if(el)el.parentNode.removeChild(el.previousElementSibling),el.parentNode.removeChild(el);
+  })();
+  </script>
 
   <!-- RELATED -->
   <h2 class="sec-head">🔗 Related Pages</h2>
