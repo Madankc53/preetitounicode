@@ -1063,6 +1063,7 @@ function revReorder(t){
   return t.replace(/\uE000/g,'\u0930\u094D');
 }
 function revConvert(t,font){
+  t=t.replace(/\u0930\u094D\u200D/g,'\u0930\u094D'); // reph + ZWJ (पर्‍यो) has no Preeti key; the plain reph prints the same word
   t=revReorder(t);
   if(font!=='sagarmatha')t=t.replace(/([\u0915-\u0939])\u094D\u0930/g,(m,c)=>(c==='\u0924'||c==='\u0936')?m:c+'\uE001');
   const rm=MAPS[font].rev;
