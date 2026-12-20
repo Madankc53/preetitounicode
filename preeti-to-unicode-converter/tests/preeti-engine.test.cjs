@@ -150,6 +150,11 @@ test('Unicode → Preeti: au-matra, na, and pra/kra/bra use the standard Preeti 
   }
 });
 
+test('Unicode → Preeti: reph with ZWJ (गर्नुपर्\u200Dयो) keeps the reph on the syllable', () => {
+  assert.equal(revConvert('पर्\u200Dयो', 'preeti'), 'kof]{');
+  assert.equal(fwdConvert('kof]{', 'preeti'), 'पर्यो');
+});
+
 test('every clickable palette item converts back to itself', () => {
   for (const [group, items] of Object.entries(HARD)) {
     for (const u of items) {
