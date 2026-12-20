@@ -1196,6 +1196,7 @@ async function pasteIn(){
   try{
     const t=await navigator.clipboard.readText();
     inputTA().value=t;doConvert();toast('✓ Pasted');
+    if(t&&window.matchMedia('(max-width:680px)').matches){const o=outBox();if(o.getBoundingClientRect().top>window.innerHeight*0.75)o.scrollIntoView({behavior:'smooth',block:'center'});}
   }catch{toast('Use Ctrl+V to paste');}
 }
 
