@@ -117,6 +117,7 @@ table.map td:last-child,table.map th:last-child{text-align:left}
     </div>
     <p class="err" id="err" aria-live="polite"></p>
     <p class="lbl">Figures (lakh format)</p><div class="out" id="fig"></div>
+    <p class="lbl">Figures in Nepali digits</p><div class="out ne" id="nd"></div>
     <p class="lbl">In Nepali</p><div class="out ne" id="ne"></div>
     <p><button class="btn alt" id="cne" type="button">Copy Nepali</button> <button class="btn alt" id="cpr" type="button">Copy Preeti</button></p>
     <p class="lbl">In Preeti font <span style="font-weight:400;text-transform:none;letter-spacing:0">(paste into Word, then set the font to Preeti)</span></p><div class="out" id="pr" style="font-family:'Courier New',monospace"></div>
@@ -154,14 +155,14 @@ table.map td:last-child,table.map th:last-child{text-align:left}
   var amt=document.getElementById('amt'),err=document.getElementById('err'),ne=document.getElementById('ne'),en=document.getElementById('en'),fig=document.getElementById('fig'),msg=document.getElementById('msg');
   var MSG={empty:'Type an amount.',invalid:'Use digits only, with an optional decimal point.',toolarge:'That number is too large. The limit is 13 digits before the decimal point.',precision:'Use at most 2 decimal places (paisa).'};
   function grp(i){ if(i.length<=3) return i; var l=i.slice(-3),r=i.slice(0,-3); return r.replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+l; }
-  var pr=document.getElementById('pr'),prLoad=null;
+  var pr=document.getElementById('pr'),prLoad=null; var nd=document.getElementById('nd');
   function loadPr(){ if(window.NTWPreeti)return Promise.resolve(); if(!prLoad)prLoad=new Promise(function(ok,no){var s=document.createElement('script');s.src='/number-to-words/preeti.js';s.onload=ok;s.onerror=function(){prLoad=null;no();};document.head.appendChild(s);}); return prLoad; }
   function showPr(t){ loadPr().then(function(){pr.textContent=window.NTWPreeti.toPreeti(t);},function(){pr.textContent='';}); }
   function run(){
     var r=NTW.convert(amt.value);
-    if(!r.ok){err.textContent=MSG[r.error]||'Invalid amount.';ne.textContent='';en.textContent='';fig.textContent='';pr.textContent='';return;}
+    if(!r.ok){err.textContent=MSG[r.error]||'Invalid amount.';ne.textContent='';en.textContent='';fig.textContent='';nd.textContent='';pr.textContent='';return;}
     err.textContent='';
-    ne.textContent=r.ne; en.textContent=r.en; showPr(r.ne); fig.textContent='Rs. '+grp(r.int)+'.'+r.frac;
+    ne.textContent=r.ne; en.textContent=r.en; showPr(r.ne); fig.textContent='Rs. '+grp(r.int)+'.'+r.frac; nd.textContent='रु. '+(grp(r.int)+'.'+r.frac).replace(/[0-9]/g,function(d){return '०१२३४५६७८९'.charAt(d);});
   }
   function copy(el){ var t=el.textContent; if(!t)return;
     function ok(){msg.textContent='Copied.';}
