@@ -142,6 +142,14 @@ test('Unicode → Preeti writes real Preeti typing order (i-matra first, reph la
   assert.equal(revConvert('पुस्तक', 'preeti'), "k':ts");
 });
 
+test('Unicode → Preeti: au-matra, na, and pra/kra/bra use the standard Preeti keys', () => {
+  const cases = { 'चौंतीस': 'rf}+tL;', 'गणेश': 'u0f]z', 'प्रणाम': 'k|0ffd', 'क्रम': 's|d', 'ब्रह्म': 'a|Xd', 'त्रिपन्न': 'lqkGg', 'श्री': '>L' };
+  for (const [u, p] of Object.entries(cases)) {
+    assert.equal(revConvert(u, 'preeti'), p, u);
+    assert.equal(fwdConvert(p, 'preeti'), u, p);
+  }
+});
+
 test('every clickable palette item converts back to itself', () => {
   for (const [group, items] of Object.entries(HARD)) {
     for (const u of items) {
