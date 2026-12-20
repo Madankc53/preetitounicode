@@ -65,6 +65,7 @@ def put(s, blk, anchor_re):
     m = re.search(anchor_re, s, re.S); assert m, 'anchor'
     return s[:m.end()] + '\n  ' + blk + s[m.end():]
 
+CNAME = {'USD':'US Dollar','EUR':'Euro','GBP':'British Pound','AUD':'Australian Dollar','CAD':'Canadian Dollar','SGD':'Singapore Dollar','JPY':'Japanese Yen','CNY':'Chinese Yuan','AED':'UAE Dirham','SAR':'Saudi Riyal','QAR':'Qatari Riyal','KWD':'Kuwaiti Dinar','MYR':'Malaysian Ringgit','KRW':'South Korean Won','THB':'Thai Baht','OMR':'Omani Rial','BHD':'Bahraini Dinar','CHF':'Swiss Franc'}
 changed = []
 for iso in rates:
     p = os.path.join(ROOT, f'currency/{iso.lower()}-to-npr.html')
@@ -74,8 +75,14 @@ for iso in rates:
     s = put(s, block_pair(iso), anchor)
     r = rates[iso]; lab = f"{r['unit']} {iso}"
     if iso != 'INR':
-        s = re.sub(r'<title>.*?</title>', lambda m: f"<title>{iso} to NPR Today: {lab} = Rs {n2(r['buy'])} (NRB Rate) | Converter</title>", s, 1)
-        desc = f"{lab} = Rs {n2(r['buy'])} (buying) and Rs {n2(r['sell'])} (selling) at Nepal Rastra Bank on {DATE}. {iso} to NPR converter with quick amounts and remittance notes."
+        nm = CNAME.get(iso)
+        if nm:
+            # No rate in the snippet: it answered the query and cost clicks (AED page: 5.1K impressions, 1 click)
+            s = re.sub(r'<title>.*?</title>', lambda m: f"<title>{iso} to NPR Converter: {nm} to Nepali Rupee Today</title>", s, 1)
+            desc = f"Convert {nm} ({iso}) to Nepali rupees with today's NRB buying and selling rates. Amount calculator, quick table and remittance tips. Updated daily."
+        else:
+            s = re.sub(r'<title>.*?</title>', lambda m: f"<title>{iso} to NPR Today: {lab} = Rs {n2(r['buy'])} (NRB Rate) | Converter</title>", s, 1)
+            desc = f"{lab} = Rs {n2(r['buy'])} (buying) and Rs {n2(r['sell'])} (selling) at Nepal Rastra Bank on {DATE}. {iso} to NPR converter with quick amounts and remittance notes."
         s = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + html.escape(desc, quote=True), s, 1)
     if s != o: open(p, 'w', encoding='utf-8').write(s); changed.append(iso)
 hp = os.path.join(ROOT, 'currency/index.html'); s = open(hp, encoding='utf-8').read(); o = s
