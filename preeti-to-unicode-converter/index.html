@@ -1013,7 +1013,7 @@ Object.keys(MAPS).forEach(font=>{
   const rev=new Map();
   Object.entries(MAPS[font].fwd).forEach(([k,v])=>{if(!rev.has(v))rev.set(v,k);});
   // Letters typed through multi-key rules, and full conjuncts, so Unicode → Preeti never leaves Devanagari behind
-  [['ष','if'],['झ','em'],['फ','km'],['आ','cf'],['ओ','cf]'],['औ','cf}'],['ई','O{'],['ऊ','pm'],['ऐ','P{'],['ो','f]'],['क्ष','If'],['पु',"k'"]].forEach(([u,k])=>{if(!rev.has(u))rev.set(u,k);});
+  [['ष','if'],['झ','em'],['फ','km'],['आ','cf'],['ओ','cf]'],['औ','cf}'],['ई','O{'],['ऊ','pm'],['ऐ','P{'],['ो','f]'],['क्ष','If'],['पु',"k'"]].concat(font==='sagarmatha'?[]:[['ौ','f}'],['ण','0f']]).forEach(([u,k])=>{if(!rev.has(u))rev.set(u,k);});
   MAPS[font].rev=rev;
 });
 
@@ -1064,6 +1064,7 @@ function revReorder(t){
 }
 function revConvert(t,font){
   t=revReorder(t);
+  if(font!=='sagarmatha')t=t.replace(/([\u0915-\u0939])\u094D\u0930/g,(m,c)=>(c==='\u0924'||c==='\u0936')?m:c+'\uE001');
   const rm=MAPS[font].rev;
   const keys=[...rm.keys()].sort((a,b)=>b.length-a.length);
   let r='',i=0;
@@ -1072,7 +1073,7 @@ function revConvert(t,font){
     for(const k of keys){if(t.startsWith(k,i)){r+=rm.get(k);i+=k.length;m=true;break;}}
     if(!m){r+=t[i];i++;}
   }
-  return r;
+  return r.replace(/\uE001/g,'|');
 }
 function protectKeep(t){
   // URLs and e-mail addresses (and optionally 0-9) are swapped for private-use markers so they come back unchanged
