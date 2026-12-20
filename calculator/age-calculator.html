@@ -282,6 +282,25 @@
       margin-top: 0.5rem;
     }
 
+    .mode-tabs{display:flex;gap:6px;margin:0 0 14px;background:#efe6d3;border-radius:999px;padding:4px}
+    .mode-tabs button{flex:1;border:0;background:transparent;padding:9px 12px;border-radius:999px;font:inherit;font-weight:600;color:#6b5a43;cursor:pointer}
+    .mode-tabs button[aria-pressed="true"]{background:#fff;color:#2f4a22;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+    .birth-info,.ad-age{margin-top:.9rem;background:#fff;border:1px solid #e5d9bf;border-radius:18px;padding:.8rem 1rem;font-size:.9rem;line-height:1.5;color:#4b3f2f}
+    .birth-info strong,.ad-age strong{color:#2f4a22}
+    .age-actions{display:flex;gap:8px;margin-top:1rem;flex-wrap:wrap}
+    .age-actions button{flex:1;min-width:140px;border:0;border-radius:999px;padding:.75rem 1rem;font:inherit;font-weight:600;cursor:pointer;background:#2f4a22;color:#fff}
+    .age-actions button.alt{background:#efe6d3;color:#4b3f2f}
+    .asof{margin-top:.2rem}
+    .asof summary{cursor:pointer;font-weight:600;color:#4f6932;padding:.5rem 0}
+    .est{font-size:.6rem;opacity:.7}
+    @media (max-width: 480px) {
+      .date-selectors{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+      .date-selectors .select-box{min-width:0}
+      .date-selectors .select-box:nth-child(1){order:1}
+      .date-selectors .select-box:nth-child(3){order:2}
+      .date-selectors .select-box:nth-child(2){order:3;grid-column:1/-1}
+      .date-selectors input,.date-selectors select{width:100%}
+    }
     @media (max-width: 760px) {
       .age-wrapper {
         padding: 1.5rem;
@@ -323,15 +342,20 @@
   <div class="tool-card">
     <div class="hero">
       <div class="hero-badge">🗓️ Bikram Sambat • नेपाली उमेर क्यालकुलेटर</div>
-      <h1>Nepali Age Calculator (BS)<br>नेपाली उमेर गणना</h1>
-      <p>Calculate your exact age in years, months & days using official Bikram Sambat calendar. Reference date automatically set to today and synchronized via API.</p>
+      <h1>Nepali Age Calculator (BS &amp; AD)<br>नेपाली उमेर गणना</h1>
+      <p>Enter your date of birth in Nepali (BS) or English (AD) and get your exact age in years, months and days, the weekday you were born and the days left to your next birthday.</p>
     </div>
 
     <div class="age-wrapper">
       <!-- LEFT: BS Date Input -->
       <div class="input-panel">
         <div class="date-group">
-          <div class="date-title">📅 Your Birth Date (Bikram Sambat)</div>
+          <div class="date-title">📅 Your Date of Birth</div>
+          <div class="mode-tabs" role="group" aria-label="Date of birth calendar">
+            <button type="button" id="tabBs" aria-pressed="true">Nepali date (BS)</button>
+            <button type="button" id="tabAd" aria-pressed="false">English date (AD)</button>
+          </div>
+          <div id="bsBlock">
           <div class="date-selectors">
             <div class="select-box">
               <label>Year (BS)</label>
@@ -360,23 +384,25 @@
             </div>
           </div>
           <div class="note" style="margin-top: 10px; text-align: left;">📌 BS month lengths vary (29–32 days). Validated automatically.</div>
-          <div class="select-box" style="margin-top:12px">
-            <label for="adDob">Or enter your birth date in English (AD)</label>
+          </div>
+          <div class="select-box" id="adBlock" style="margin-top:12px;display:none">
+            <label for="adDob">Birth date in English (AD)</label>
             <input type="date" id="adDob" min="1943-04-14" max="2033-12-31" style="width:100%">
-            <div class="note" id="adDobNote" style="margin-top:6px;text-align:left">The BS date above fills in automatically.</div>
+            <div class="note" id="adDobNote" style="margin-top:6px;text-align:left">Pick a date and the BS date fills in automatically.</div>
           </div>
         </div>
 
-        <div class="date-group">
-          <div class="date-title">📌 Reference Date (Today's Nepali Date)</div>
+        <div class="date-group asof-group">
+          <div class="today-badge" id="todayBadge">📍 Age as of today: <strong id="todayNepaliDisplay">--</strong></div>
+          <details class="asof"><summary>Calculate as of another date</summary>
           <div class="date-selectors">
             <div class="select-box">
               <label>Year (BS)</label>
-              <input type="number" id="asBsYear" value="2083" readonly style="background: #f5f5f5;">
+              <input type="number" id="asBsYear" value="2083">
             </div>
             <div class="select-box">
               <label>Month</label>
-              <select id="asBsMonth" disabled style="background: #f5f5f5;">
+              <select id="asBsMonth">
                 <option value="1">Baishakh</option><option value="2">Jestha</option><option value="3">Ashadh</option>
                 <option value="4">Shrawan</option><option value="5">Bhadra</option><option value="6">Ashwin</option>
                 <option value="7">Kartik</option><option value="8">Mangsir</option><option value="9">Poush</option>
@@ -385,13 +411,11 @@
             </div>
             <div class="select-box">
               <label>Day</label>
-              <input type="number" id="asBsDay" value="24" readonly style="background: #f5f5f5;">
+              <input type="number" id="asBsDay" value="24">
             </div>
           </div>
-          <div class="today-badge" id="todayBadge">
-            📍 Today: <strong id="todayNepaliDisplay">--</strong>
-          </div>
-          <div class="note" style="margin-top: 10px;">🔄 Synchronized with official Nepali calendar API.</div>
+          <div class="note" style="margin-top: 10px;">Default is today in Nepal. Change it to see your age on any BS date.</div>
+          </details>
         </div>
       </div>
 
@@ -408,9 +432,11 @@
             <div class="stat-card"><span class="stat-number" id="totalWeeks">0</span><br><span style="font-size:0.7rem">Total weeks</span></div>
             <div class="stat-card"><span class="stat-number" id="totalDays">0</span><br><span style="font-size:0.7rem">Total days</span></div>
           </div>
+          <div class="birth-info" id="birthInfo"></div>
+          <div class="ad-age" id="adAge"></div>
           <div class="birthdays">
             🎈 Next Nepali Birthday: <strong id="nextBirthday">—</strong> <br>
-            <span style="font-size: 0.7rem;">(Days left: <span id="daysUntilBirthday">0</span>)</span>
+            <span style="font-size: 0.7rem;">(Days left: <span id="daysUntilBirthday">0</span>) <span id="nextBdayAd"></span></span>
           </div>
 
           <!-- Life Statistics Section -->
@@ -423,17 +449,21 @@
               </div>
               <div class="life-stat-item">
                 <div class="life-stat-value" id="heartbeats">0</div>
-                <div class="life-stat-label">Heartbeats</div>
+                <div class="life-stat-label">Heartbeats <span class="est">(estimate)</span></div>
               </div>
               <div class="life-stat-item">
                 <div class="life-stat-value" id="breaths">0</div>
-                <div class="life-stat-label">Breaths Taken</div>
+                <div class="life-stat-label">Breaths <span class="est">(estimate)</span></div>
               </div>
               <div class="life-stat-item">
                 <div class="life-stat-value" id="zodiacSign">—</div>
                 <div class="life-stat-label">Nepali Zodiac</div>
               </div>
             </div>
+          </div>
+          <div class="age-actions">
+            <button type="button" id="copyAge">Copy result</button>
+            <button type="button" id="shareAge" class="alt">Share</button>
           </div>
         </div>
         <div class="note">✨ Uses the verified BS month-length table for 2000–2090 BS. The “as of” date is today in Nepal time (UTC+5:45).</div>
@@ -748,12 +778,56 @@
       const next = getNextBirthday(birthYear, birthMonth, birthDay, asYear, asMonth, asDay);
       nextBirthdaySpan.innerText = `${monthNamesNep[next.date.month-1]} ${next.date.day}, ${next.date.year} BS`;
       daysUntilBirthdaySpan.innerText = next.daysLeft;
+      extras(birthYear, birthMonth, birthDay, asYear, asMonth, asDay, ageData, next);
+    }
+
+    const WD = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function adOf(y, m, d) { return new Date(Date.UTC(1943, 3, 14 + bsToAbsolute(y, m, d))); }
+    function adStr(dt) { return MON[dt.getUTCMonth()] + ' ' + dt.getUTCDate() + ', ' + dt.getUTCFullYear(); }
+    function adAge(b, a) {
+      let y = a.getUTCFullYear() - b.getUTCFullYear(), m = a.getUTCMonth() - b.getUTCMonth(), d = a.getUTCDate() - b.getUTCDate();
+      if (d < 0) { m--; d += new Date(Date.UTC(a.getUTCFullYear(), a.getUTCMonth(), 0)).getUTCDate(); }
+      if (m < 0) { y--; m += 12; }
+      return { y, m, d };
+    }
+    let lastText = '';
+    function extras(by, bm, bd, ay, am, ad, age, next) {
+      const info = document.getElementById('birthInfo'), adBox = document.getElementById('adAge'), nb = document.getElementById('nextBdayAd');
+      try {
+        const bdt = adOf(by, bm, bd), adt = adOf(ay, am, ad);
+        info.innerHTML = 'Born on <strong>' + WD[bdt.getUTCDay()] + '</strong>: ' + monthNamesNep[bm - 1] + ' ' + bd + ', ' + by + ' BS = <strong>' + adStr(bdt) + '</strong> AD';
+        const a = adAge(bdt, adt);
+        adBox.innerHTML = 'Age in the English (AD) calendar: <strong>' + a.y + ' years, ' + a.m + ' months, ' + a.d + ' days</strong>';
+        const ndt = adOf(next.date.year, next.date.month, next.date.day);
+        nb.innerHTML = '<br>' + WD[ndt.getUTCDay()] + ', ' + adStr(ndt) + ' AD';
+        lastText = 'My age: ' + age.years + ' years, ' + age.months + ' months, ' + age.days + ' days (as of ' + monthNamesNep[am - 1] + ' ' + ad + ', ' + ay + ' BS). Born ' + WD[bdt.getUTCDay()] + ', ' + adStr(bdt) + ' AD (' + monthNamesNep[bm - 1] + ' ' + bd + ', ' + by + ' BS). Next birthday in ' + next.daysLeft + ' days. https://converter.thenepal.io/calculator/age-calculator';
+      } catch (e) { info.textContent = ''; adBox.textContent = ''; nb.textContent = ''; }
+    }
+    function setMode(ad) {
+      document.getElementById('bsBlock').style.display = ad ? 'none' : '';
+      document.getElementById('adBlock').style.display = ad ? '' : 'none';
+      document.getElementById('tabBs').setAttribute('aria-pressed', String(!ad));
+      document.getElementById('tabAd').setAttribute('aria-pressed', String(ad));
     }
     
     function bindEvents() {
       [bsYearInput, bsMonthSelect, bsDayInput].forEach(el => {
         el.addEventListener('input', updateAge);
       });
+      [asBsYearInput, asBsMonthSelect, asBsDayInput].forEach(el => el.addEventListener('input', updateAge));
+      document.getElementById('tabBs').addEventListener('click', () => setMode(false));
+      document.getElementById('tabAd').addEventListener('click', () => setMode(true));
+      const copyBtn = document.getElementById('copyAge'), shareBtn = document.getElementById('shareAge');
+      copyBtn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(lastText); copyBtn.textContent = 'Copied ✓'; } catch (e) {
+          const t = document.createElement('textarea'); t.value = lastText; document.body.appendChild(t); t.select();
+          try { document.execCommand('copy'); copyBtn.textContent = 'Copied ✓'; } catch (e2) { copyBtn.textContent = 'Copy failed'; } t.remove();
+        }
+        setTimeout(() => copyBtn.textContent = 'Copy result', 1800);
+      });
+      if (navigator.share) shareBtn.addEventListener('click', () => navigator.share({ text: lastText }).catch(() => {}));
+      else shareBtn.style.display = 'none';
       const adDob = document.getElementById('adDob');
       const adNote = document.getElementById('adDobNote');
       if (adDob) {
@@ -768,7 +842,7 @@
           updateAge();
         });
         [bsYearInput, bsMonthSelect, bsDayInput].forEach(el => el.addEventListener('input', function() {
-          adDob.value = ''; adNote.textContent = 'The BS date above fills in automatically.';
+          adDob.value = ''; adNote.textContent = 'Pick a date and the BS date fills in automatically.';
         }));
       }
     }
