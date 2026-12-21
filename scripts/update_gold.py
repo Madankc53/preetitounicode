@@ -31,13 +31,15 @@ def parse(rows):
     found = {}
     for r in rows:
         t = str(r.get("rateType", "")).translate(DIGITS)
+        if "तेजाबी" in t:  # tejabi (unhallmarked) gold rows were added with a placeholder 1.0 rate; we publish hallmarked gold only
+            continue
         metal = "gold" if "सुन" in t else ("silver" if "चाँदी" in t else None)
         if not metal:
             continue
         unit = "tola" if "तोला" in t else ("10g" if "ग्राम" in t else None)
         if unit is None or not re.search(r"\b(1|10)\b", t):
             continue
-        found[(metal, unit)] = r
+        found.setdefault((metal, unit), r)  # first matching row wins; later look-alike rows never overwrite it
     need = [("gold", "tola"), ("silver", "tola"), ("gold", "10g"), ("silver", "10g")]
     missing = [k for k in need if k not in found]
     if missing:
