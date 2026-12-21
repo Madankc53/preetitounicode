@@ -80,6 +80,7 @@ def validate(gold, silver):
 
 
 def main():
+    rows = None
     try:
         req = urllib.request.Request(URL, headers={"User-Agent": "thenepal.io-rates-updater (+https://converter.thenepal.io)", "Accept": "application/json"})
         with urllib.request.urlopen(req, timeout=30) as r:
@@ -93,6 +94,10 @@ def main():
             raise ValueError("rate date %s is not within the last 10 days" % day)
     except Exception as e:  # noqa: BLE001
         print("Gold/silver update failed, file left unchanged: %s" % e, file=sys.stderr)
+        try:  # diagnostic only: show the response shape so a changed API format can be fixed quickly
+            print("response sample: %s" % json.dumps(rows, ensure_ascii=False)[:1800], file=sys.stderr)
+        except Exception:  # noqa: BLE001
+            pass
         return 1
     now = dt.datetime.now(dt.timezone.utc)
     out = {
