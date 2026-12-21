@@ -116,10 +116,13 @@ table.map td:last-child,table.map th:last-child{text-align:left}
     <textarea id="dst" class="ne" rows="5" readonly placeholder="नमस्ते, ..."></textarea>
     <p style="margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
       <button class="btn" id="copy" type="button">Copy Nepali text</button>
+      <button class="btn alt" id="copyp" type="button">Copy as Preeti</button>
+      <button class="btn alt" id="copyk" type="button">Copy for Kalimati</button>
       <button class="btn alt" id="clear" type="button">Clear</button>
       <label style="font-size:.9rem"><input type="checkbox" id="dig" checked> Convert digits (2083 → २०८३)</label>
     </p>
     <p class="status" id="msg" aria-live="polite"></p>
+    <p style="font-size:.85rem;margin:6px 0 0;color:var(--ink3,#6b6b6b)"><strong>Preeti</strong> copies legacy Preeti keystrokes: paste into Word and set the font to Preeti. <strong>Kalimati</strong> is a Unicode font, so its text is the same Nepali Unicode: paste into Word and set the font to Kalimati. Need the other way? Use the <a href="/preeti-to-unicode-converter/">Preeti to Unicode</a> or <a href="/unicode-to-preeti-converter/">Unicode to Preeti</a> converter.</p>
   </div>
   <div class="ad">
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1239173186536702" data-ad-slot="1642070334" data-ad-format="auto" data-full-width-responsive="true"></ins>
@@ -131,7 +134,7 @@ table.map td:last-child,table.map th:last-child{text-align:left}
   <h3>Examples</h3>
   <table class="map"><thead><tr><th>You type</th><th>You get</th></tr></thead><tbody>
     <tr><td><code>namaste</code></td><td class="dev">नमस्ते</td></tr>
-    <tr><td><code>dhanyabaad</code></td><td class="dev">धन्यबाद</td></tr>
+    <tr><td><code>dhanyawaad</code></td><td class="dev">धन्यवाद</td></tr>
     <tr><td><code>raamro</code></td><td class="dev">राम्रो</td></tr>
     <tr><td><code>gyaan</code></td><td class="dev">ज्ञान</td></tr>
     <tr><td><code>shree</code></td><td class="dev">श्री</td></tr>
@@ -189,6 +192,20 @@ table.map td:last-child,table.map th:last-child{text-align:left}
     function ok(){msg.textContent='Copied.';}
     function fb(){dst.select();try{document.execCommand('copy')?ok():msg.textContent='Press Ctrl+C to copy.';}catch(e){msg.textContent='Press Ctrl+C to copy.';}}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb);}else fb();
+  });
+  var u2p=null;
+  function loadU2P(){ if(window.PreetiU2P)return Promise.resolve(); if(u2p)return u2p; u2p=new Promise(function(ok,no){var s=document.createElement('script');s.src='/u2p-engine.js';s.onload=ok;s.onerror=function(){u2p=null;no();};document.head.appendChild(s);}); return u2p; }
+  function copyText(t,done){
+    function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand('copy');}catch(e){}document.body.removeChild(a);msg.textContent=r?done:'Press Ctrl+C to copy.';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){msg.textContent=done;},fb);}else fb();
+  }
+  document.getElementById('copyp').addEventListener('click',function(){
+    var t=dst.value; if(!t){msg.textContent='Nothing to copy yet.';return;}
+    loadU2P().then(function(){copyText(window.PreetiU2P.convert(t),'Copied as Preeti. Paste into Word and set the font to Preeti.');},function(){msg.textContent='Could not load the Preeti converter. Try again.';});
+  });
+  document.getElementById('copyk').addEventListener('click',function(){
+    var t=dst.value; if(!t){msg.textContent='Nothing to copy yet.';return;}
+    copyText(t,'Copied. Paste into Word and set the font to Kalimati.');
   });
   run();
 })();
