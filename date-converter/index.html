@@ -683,6 +683,70 @@ function shareResult(mode){
 function toggleFaq(el){const item=el.closest('.faq-item');const open=item.classList.toggle('open');el.setAttribute('aria-expanded',open)}
 
 renderToday();
+
+/* ── UX layer: start with today's date, live result extras, previous/next day ── */
+const NP_DIG='०१२३४५६७८९';
+function npNum(n){return String(n).replace(/[0-9]/g,d=>NP_DIG[d])}
+function adDateOf(mode){
+  if(mode==='bs2ad'){
+    const r=convertBSToAD(document.getElementById('bs-year').value,document.getElementById('bs-month').value,document.getElementById('bs-day').value);
+    return r.error?null:r.date;
+  }
+  const y=+document.getElementById('ad-year').value,m=+document.getElementById('ad-month').value,d=+document.getElementById('ad-day').value;
+  const dt=new Date(Date.UTC(y,m-1,d));
+  return (dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d)?dt:null;
+}
+function relText(dt){
+  const t=getTodayNepal(),diff=Math.round((dt.getTime()-Date.UTC(t.y,t.m-1,t.d))/MS);
+  if(diff===0)return 'Today';
+  if(diff===1)return 'Tomorrow';
+  if(diff===-1)return 'Yesterday';
+  const a=Math.abs(diff);
+  const yrs=Math.floor(a/365.25),days=a-Math.floor(yrs*365.25);
+  const span=a>=365?`${yrs} yr${yrs>1?'s':''}${days?` ${days} d`:''}`:`${a} days`;
+  return diff>0?`In ${span}`:`${span} ago`;
+}
+function setFromAd(mode,dt){
+  if(mode==='ad2bs'){
+    document.getElementById('ad-year').value=dt.getUTCFullYear();document.getElementById('ad-month').value=dt.getUTCMonth()+1;document.getElementById('ad-day').value=dt.getUTCDate();
+  }else{
+    const r=convertADToBS(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate());
+    if(r.error)return false;
+    document.getElementById('bs-year').value=r.bsY;document.getElementById('bs-month').value=r.bsM;document.getElementById('bs-day').value=r.bsD;updateDayHint();
+  }
+  return true;
+}
+function stepDay(mode,delta){
+  const dt=adDateOf(mode); if(!dt){showToast('Enter a valid date first.');return}
+  const n=new Date(dt.getTime()+delta*MS);
+  if(!setFromAd(mode,n)){showToast('That date is outside the supported range.');return}
+  doConvert(mode);
+}
+function decorate(mode){
+  const box=document.getElementById('ro-'+mode); if(!box||box.style.display==='none')return;
+  const dt=adDateOf(mode); if(!dt)return;
+  const chips=document.getElementById('rc-'+mode);
+  let bsY,bsM,bsD;
+  if(mode==='bs2ad'){bsY=+document.getElementById('bs-year').value;bsM=+document.getElementById('bs-month').value;bsD=+document.getElementById('bs-day').value}
+  else{const r=convertADToBS(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate());bsY=r.bsY;bsM=r.bsM;bsD=r.bsD}
+  chips.insertAdjacentHTML('beforeend',`<span class="chip chip-hi">${relText(dt)}</span><span class="chip chip-np">${npNum(bsD)} ${NP_M_NP[bsM-1]} ${npNum(bsY)}</span>`);
+  if(!document.getElementById('nav-'+mode)){
+    box.insertAdjacentHTML('beforeend',`<div id="nav-${mode}" style="display:flex;gap:8px;margin-top:12px"><button type="button" class="r-btn" onclick="stepDay('${mode}',-1)">‹ Previous day</button><button type="button" class="r-btn" onclick="stepDay('${mode}',1)">Next day ›</button></div>`);
+  }
+}
+(function(){
+  const _dc=doConvert;
+  doConvert=function(m){_dc(m);decorate(m)};
+  const _ft=fillToday;
+  fillToday=function(t){_ft(t)};
+  // start with today's date in both tabs so a result is visible straight away
+  const t=getTodayNepal(),r=convertADToBS(t.y,t.m,t.d);
+  if(!r.error&&!document.getElementById('bs-year').value){
+    document.getElementById('bs-year').value=r.bsY;document.getElementById('bs-month').value=r.bsM;document.getElementById('bs-day').value=r.bsD;updateDayHint();
+    document.getElementById('ad-year').value=t.y;document.getElementById('ad-month').value=t.m;document.getElementById('ad-day').value=t.d;
+    doConvert('bs2ad');doConvert('ad2bs');
+  }
+})();
 </script>
 <script src="/sw-register.js" defer></script>
 <div id="footer"></div>
