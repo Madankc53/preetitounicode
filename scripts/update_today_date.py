@@ -73,3 +73,23 @@ for fp in glob.glob(os.path.join(ROOT, 'nepali-calendar-*', '*.html')):
     if '<!-- todaycal:start -->' in t:
         t2 = re.sub(r'\n?  <!-- todaycal:start -->.*?<!-- todaycal:end -->', '', t, flags=re.S)
         open(fp, 'w', encoding='utf-8').write(t2); print('removed stale block from', os.path.relpath(fp, ROOT))
+
+# ---- date-converter: fill the "today" widgets in the HTML itself (they were "—" until JavaScript ran) -----
+NP_M_NP_DC = ['बैशाख','जेष्ठ','आषाढ','श्रावण','भाद्र','आश्विन','कार्तिक','मंसिर','पौष','माघ','फाल्गुन','चैत्र']
+dcp = os.path.join(ROOT, 'date-converter', 'index.html')
+if os.path.exists(dcp):
+    t = open(dcp, encoding='utf-8').read(); o3 = t
+    longdate = f"{ad.strftime('%B')} {ad.day}, {ad.year}"
+    vals = {
+        'tw-bs': f"{d} {MONTH_EN[m]} {y} BS",
+        'tw-np': f"{d} {NP_M_NP_DC[m]} {y}",
+        'tw-ad': f"{ad.isoformat()} AD",
+        'tw-day': f"{DAY_EN[dow]} · {longdate}",
+        'sw-bs': f"{d} {MONTH_EN[m]} {y} BS",
+        'sw-ad': f"{ad.isoformat()} AD",
+        'sw-day': f"{DAY_EN[dow]} · {MONTH_EN[m]}",
+    }
+    for k, v in vals.items():
+        t = re.sub(r'(id="%s"[^>]*>)[^<]*(</)' % k, lambda mm: mm.group(1) + v + mm.group(2), t, count=1)
+    if t != o3: open(dcp, 'w', encoding='utf-8').write(t)
+    print('date-converter', 'changed' if t != o3 else 'unchanged')
