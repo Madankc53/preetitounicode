@@ -18,3 +18,7 @@
 ^https?://(www\.)?vedicmarga\.com
 ^https?://optout\.aboutads\.info
 ^https?://fonts\.googleapis\.com
+
+# Nepal government sites often time out or return 500 to GitHub runners (checked Dec 2026)
+^https?://(www\.)?npns\.gov\.np/
+^https?://(www\.)?ird\.gov\.np/
