@@ -398,7 +398,7 @@
           <div class="date-selectors">
             <div class="select-box">
               <label>Year (BS)</label>
-              <input type="number" id="asBsYear" value="2083">
+              <input type="number" id="asBsYear" value="2083" min="2000" max="2090" step="1" inputmode="numeric">
             </div>
             <div class="select-box">
               <label>Month</label>
@@ -611,7 +611,8 @@
 
     function absoluteToBs(absDays) {
       let targetYear = 2000;
-      while (true) {
+      let yGuard = 0;
+      while (yGuard++ < 400) {
         let daysInYear = 0;
         for (let m = 1; m <= 12; m++) daysInYear += getBSMonthDays(targetYear, m);
         if (absDays < daysInYear) break;
@@ -644,7 +645,8 @@
       let tempMonth = birthMonth;
       let tempDay = birthDay;
 
-      while (true) {
+      let guard = 0;
+      while (guard++ < 200) {
         if (bsToAbsolute(tempYear + 1, birthMonth, birthDay) <= asAbs) {
           years++;
           tempYear++;
@@ -653,7 +655,8 @@
         }
       }
 
-      while (true) {
+      guard = 0;
+      while (guard++ < 30) {
         let nextMonthAbs = bsToAbsolute(tempYear, tempMonth + 1, tempDay);
         if (tempMonth === 12) {
           nextMonthAbs = bsToAbsolute(tempYear + 1, 1, tempDay);
@@ -762,7 +765,25 @@
       let asYear = parseInt(asBsYearInput.value);
       let asMonth = parseInt(asBsMonthSelect.value);
       let asDay = parseInt(asBsDayInput.value);
-      
+
+      // Guard: an empty / half-typed / out-of-range field must never reach the loops below
+      // (an empty year used to make calculateAge() spin forever and freeze the page).
+      const bad = (v, lo, hi) => !Number.isInteger(v) || v < lo || v > hi;
+      const hint = document.getElementById('birthInfo');
+      let msg = '';
+      if (bad(birthYear, BS_MIN_YEAR, BS_MAX_YEAR)) msg = 'Enter a birth year between ' + BS_MIN_YEAR + ' and ' + BS_MAX_YEAR + ' BS.';
+      else if (bad(birthDay, 1, 32)) msg = 'Enter a birth day between 1 and 32.';
+      else if (bad(asYear, BS_MIN_YEAR, BS_MAX_YEAR)) msg = 'Enter an "age as of" year between ' + BS_MIN_YEAR + ' and ' + BS_MAX_YEAR + ' BS.';
+      else if (bad(asDay, 1, 32)) msg = 'Enter an "age as of" day between 1 and 32.';
+      else if (bad(birthMonth, 1, 12) || bad(asMonth, 1, 12)) msg = 'Pick a month.';
+      else if (bsToAbsolute(birthYear, birthMonth, birthDay) > bsToAbsolute(asYear, asMonth, asDay)) msg = 'The birth date is after the "age as of" date.';
+      if (msg) {
+        hint.textContent = msg;
+        document.getElementById('adAge').textContent = '';
+        document.getElementById('nextBdayAd').textContent = '';
+        return;
+      }
+
       const ageData = calculateAge(birthYear, birthMonth, birthDay, asYear, asMonth, asDay);
       ageYearsSpan.innerText = ageData.years;
       ageMonthsSpan.innerText = ageData.months;
