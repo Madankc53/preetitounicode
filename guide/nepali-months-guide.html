@@ -34,6 +34,7 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
+      { "@type": "Question", "name": "How many days does each Nepali month have?", "acceptedAnswer": { "@type": "Answer", "text": "Nepali months have 29 to 32 days, and the length of each month changes from year to year, so there is no fixed rule. In 2083 BS: Baishakh 31, Jestha 31, Ashadh 32, Shrawan 31, Bhadra 31, Ashwin 31, Kartik 30, Mangsir 29, Poush 30, Magh 29, Falgun 30, Chaitra 30 (total 365 days)." } },
       {
         "@type": "Question", "name": "What are the 12 Nepali months?",
         "acceptedAnswer": { "@type": "Answer", "text": "The 12 months of Bikram Sambat are: Baishakh, Jestha, Ashadh, Shrawan, Bhadra, Ashwin, Kartik, Mangsir, Poush, Magh, Falgun, and Chaitra." }
@@ -202,6 +203,17 @@
       .blog-header h1 { font-size: 1.7rem; }
       h2 { font-size: 1.5rem; }
       .months-table th, .months-table td { padding: 8px 5px; font-size: 0.85rem; }
+      /* phones: one card per month so the Season & Festivals column is readable without sideways scrolling */
+      .months-table, .months-table tbody { display: block; }
+      .months-table thead { display: none; }
+      .months-table tr { display: block; padding: 10px 12px; margin-bottom: 10px; border: 1px solid rgba(160,120,80,.3); border-radius: 12px; }
+      .months-table td { display: block; border: 0; padding: 2px 0; font-size: .9rem; }
+      .months-table td:nth-child(1) { display: none; }
+      .months-table td:nth-child(2), .months-table td:nth-child(3) { display: inline-block; font-size: 1.1rem; font-weight: 700; margin-right: 8px; }
+      .months-table td:nth-child(4)::before { content: "≈ "; }
+      .months-table td:nth-child(5)::before { content: "Days: "; font-weight: 600; }
+      .months-table td:nth-child(5) br { display: none; }
+      .months-table td:nth-child(5) small { margin-left: 6px; }
     }
     a { color: #b4652c; text-decoration: none; font-weight: 500; }
     a:hover { text-decoration: underline; }
@@ -243,25 +255,25 @@
   <div class="card">
     <h2>📆 The 12 Nepali Months (Bikram Sambat)</h2>
     <p>Below is the complete list of Nepali months with their English transliteration, approximate Gregorian dates, typical day range, seasons, and major festivals.</p>
-    <table class="months-table">
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch" tabindex="0" role="region" aria-label="Nepali months table"><table class="months-table">
       <thead>
         <tr><th>#</th><th>Nepali Month (नेपाली महिना)</th><th>English Name</th><th>Gregorian (approx.)</th><th>Days</th><th>Season & Festivals</th></tr>
       </thead>
       <tbody>
-        <tr class="month-highlight"><td>1</td><td>बैशाख</td><td><strong>Baishakh</strong></td><td>Mid-Apr to Mid-May</td><td>30–31</td><td>🌱 <strong>Nepali New Year (Navavarsha)</strong>, Bisket Jatra, farming begins</td></tr>
-        <tr><td>2</td><td>जेठ</td><td><strong>Jestha</strong></td><td>Mid-May to Mid-Jun</td><td>31–32</td><td>☀️ Pre-monsoon heat, Rato Machhindranath chariot festival</td></tr>
-        <tr><td>3</td><td>असार</td><td><strong>Ashadh</strong></td><td>Mid-Jun to Mid-Jul</td><td>31–32</td><td>🌧️ Start of monsoon, rice planting (Ashadh 15 – Dahi Chiura)</td></tr>
-        <tr><td>4</td><td>श्रावण</td><td><strong>Shrawan</strong></td><td>Mid-Jul to Mid-Aug</td><td>31–32</td><td>🕉️ Holy month of Shiva, Janai Purnima, Nag Panchami, Teej begins</td></tr>
-        <tr><td>5</td><td>भाद्र</td><td><strong>Bhadra</strong></td><td>Mid-Aug to Mid-Sep</td><td>31–32</td><td>🙏 Gokarna Aunsi (Father's Day), Kushe Aunsi, Teej (late Bhadra)</td></tr>
-        <tr><td>6</td><td>असोज</td><td><strong>Ashwin</strong></td><td>Mid-Sep to Mid-Oct</td><td>30–31</td><td>🏹 <strong>Dashain (Bada Dashain)</strong> – the biggest Nepali festival, Fulpati, Maha Ashtami, Vijayadashami</td></tr>
-        <tr><td>7</td><td>कार्तिक</td><td><strong>Kartik</strong></td><td>Mid-Oct to Mid-Nov</td><td>29–30</td><td>🪔 <strong>Tihar (Deepawali)</strong>, Bhai Tika, Chhath (in Terai), Nepal Sambat New Year</td></tr>
-        <tr><td>8</td><td>मंसिर</td><td><strong>Mangsir</strong></td><td>Mid-Nov to Mid-Dec</td><td>29–30</td><td>❄️ Harvest season (rice harvest), Udhauli festival (Kirat community)</td></tr>
-        <tr><td>9</td><td>पौष</td><td><strong>Poush</strong></td><td>Mid-Dec to Mid-Jan</td><td>29–30</td><td>🥶 Cold winter, Maghe Sankranti (late Poush), Ghode Jatra</td></tr>
-        <tr><td>10</td><td>माघ</td><td><strong>Magh</strong></td><td>Mid-Jan to Mid-Feb</td><td>29–30</td><td>🌸 <strong>Maghe Sankranti</strong>, Swasthani Brata Katha, start of longer days</td></tr>
-        <tr><td>11</td><td>फाल्गुन</td><td><strong>Falgun</strong></td><td>Mid-Feb to Mid-Mar</td><td>29–30</td><td>🎨 Holi (Fagu Purnima), Shivaratri, spring colors</td></tr>
-        <tr><td>12</td><td>चैत्र</td><td><strong>Chaitra</strong></td><td>Mid-Mar to Mid-Apr</td><td>30–31</td><td>🌾 End of fiscal year, Chaite Dashain, Ram Navami, preparation for New Year</td></tr>
+        <tr class="month-highlight"><td>1</td><td>बैशाख</td><td><strong>Baishakh</strong></td><td>Mid-Apr to Mid-May</td><td>30–31<br><small>2083: <b>31</b></small></td><td>🌱 <strong>Nepali New Year (Navavarsha)</strong>, Bisket Jatra, farming begins</td></tr>
+        <tr><td>2</td><td>जेठ</td><td><strong>Jestha</strong></td><td>Mid-May to Mid-Jun</td><td>31–32<br><small>2083: <b>31</b></small></td><td>☀️ Pre-monsoon heat, Rato Machhindranath chariot festival</td></tr>
+        <tr><td>3</td><td>असार</td><td><strong>Ashadh</strong></td><td>Mid-Jun to Mid-Jul</td><td>31–32<br><small>2083: <b>32</b></small></td><td>🌧️ Start of monsoon, rice planting (Ashadh 15 – Dahi Chiura)</td></tr>
+        <tr><td>4</td><td>श्रावण</td><td><strong>Shrawan</strong></td><td>Mid-Jul to Mid-Aug</td><td>31–32<br><small>2083: <b>31</b></small></td><td>🕉️ Holy month of Shiva, Janai Purnima, Nag Panchami, Teej begins</td></tr>
+        <tr><td>5</td><td>भाद्र</td><td><strong>Bhadra</strong></td><td>Mid-Aug to Mid-Sep</td><td>31–32<br><small>2083: <b>31</b></small></td><td>🙏 Gokarna Aunsi (Father's Day), Kushe Aunsi, Teej (late Bhadra)</td></tr>
+        <tr><td>6</td><td>असोज</td><td><strong>Ashwin</strong></td><td>Mid-Sep to Mid-Oct</td><td>30–31<br><small>2083: <b>31</b></small></td><td>🏹 <strong>Dashain (Bada Dashain)</strong> – the biggest Nepali festival, Fulpati, Maha Ashtami, Vijayadashami</td></tr>
+        <tr><td>7</td><td>कार्तिक</td><td><strong>Kartik</strong></td><td>Mid-Oct to Mid-Nov</td><td>29–30<br><small>2083: <b>30</b></small></td><td>🪔 <strong>Tihar (Deepawali)</strong>, Bhai Tika, Chhath (in Terai), Nepal Sambat New Year</td></tr>
+        <tr><td>8</td><td>मंसिर</td><td><strong>Mangsir</strong></td><td>Mid-Nov to Mid-Dec</td><td>29–30<br><small>2083: <b>29</b></small></td><td>❄️ Harvest season (rice harvest), Udhauli festival (Kirat community)</td></tr>
+        <tr><td>9</td><td>पौष</td><td><strong>Poush</strong></td><td>Mid-Dec to Mid-Jan</td><td>29–30<br><small>2083: <b>30</b></small></td><td>🥶 Cold winter, Maghe Sankranti (late Poush), Ghode Jatra</td></tr>
+        <tr><td>10</td><td>माघ</td><td><strong>Magh</strong></td><td>Mid-Jan to Mid-Feb</td><td>29–30<br><small>2083: <b>29</b></small></td><td>🌸 <strong>Maghe Sankranti</strong>, Swasthani Brata Katha, start of longer days</td></tr>
+        <tr><td>11</td><td>फाल्गुन</td><td><strong>Falgun</strong></td><td>Mid-Feb to Mid-Mar</td><td>29–30<br><small>2083: <b>30</b></small></td><td>🎨 Holi (Fagu Purnima), Shivaratri, spring colors</td></tr>
+        <tr><td>12</td><td>चैत्र</td><td><strong>Chaitra</strong></td><td>Mid-Mar to Mid-Apr</td><td>30–31<br><small>2083: <b>30</b></small></td><td>🌾 End of fiscal year, Chaite Dashain, Ram Navami, preparation for New Year</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <div class="fun-fact">
       💡 <strong>Fun fact:</strong> The Nepali calendar adds an extra month (Adhik Maas) approximately every 3 years to realign lunar cycles with seasons. That month is inserted between certain months.
     </div>
@@ -300,6 +312,10 @@
   <!-- FAQ for extra SEO & rich snippets -->
   <div class="card">
     <h2>❓ Frequently Asked Questions About Nepali Months</h2>
+    <div style="margin-bottom: 1.2rem;">
+      <h3 style="font-size:1.2rem;">How many days does each Nepali month have?</h3>
+      <p>Nepali months have 29 to 32 days, and the length of each month changes from year to year, so there is no fixed rule. In 2083 BS: Baishakh 31, Jestha 31, Ashadh 32, Shrawan 31, Bhadra 31, Ashwin 31, Kartik 30, Mangsir 29, Poush 30, Magh 29, Falgun 30, Chaitra 30 (total 365 days).</p>
+    </div>
     <div style="margin-bottom: 1.2rem;">
       <h3 style="font-size:1.2rem;">How many months are in the Nepali calendar?</h3>
       <p>There are 12 standard months in Bikram Sambat, plus an occasional extra month (Adhik Maas) every 2–3 years.</p>
