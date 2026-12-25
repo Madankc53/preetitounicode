@@ -8,313 +8,190 @@
   <meta name="author" content="Nepal Tools">
   <meta name="robots" content="index, follow">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    /* ===== Age calculator — design tokens (follows the site toggle + the phone's own light/dark setting) ===== */
+    :root{
+      --bg:#f3f5fb; --sf:#ffffff; --sf2:#eef2fa; --tx:#0f172a; --tx2:#475569; --mu:#5b6b82; --bd:#dde3f0;
+      --ac:#2563eb; --ac-ink:#ffffff; --ring:rgba(37,99,235,.32); --warn:#b45309;
+      --sh:0 1px 2px rgba(15,23,42,.05),0 10px 28px -14px rgba(15,23,42,.22);
+      --r:20px; color-scheme:light;
     }
-
-    body {
-      background: linear-gradient(145deg, #e8e0d3 0%, #d6ccbe 100%);
-      font-family: 'Segoe UI', Roboto, 'Noto Sans', system-ui, -apple-system, sans-serif;
-      padding: 2rem 1rem;
-      min-height: 100vh;
-    }
-
-    .container {
-      max-width: 1350px;
-      margin: 0 auto;
-    }
-
-    .tool-card {
-      background: #ffffff;
-      border-radius: 56px;
-      overflow: hidden;
-      box-shadow: 0 30px 55px -20px rgba(0, 0, 0, 0.35);
-      transition: all 0.2s;
-    }
-
-    .hero {
-      background: linear-gradient(125deg, #1e3c2c 0%, #2a5a3a 100%);
-      padding: 2rem 2rem 1.8rem;
-      color: white;
-      text-align: center;
-    }
-
-    .hero-badge {
-      background: rgba(255, 215, 150, 0.25);
-      backdrop-filter: blur(4px);
-      display: inline-block;
-      padding: 0.3rem 1.2rem;
-      border-radius: 60px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      margin-bottom: 1rem;
-    }
-
-    .hero h1 {
-      font-size: 2.2rem;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      margin-bottom: 0.5rem;
-    }
-
-    .hero p {
-      opacity: 0.85;
-      max-width: 600px;
-      margin: 0 auto;
-      font-size: 1rem;
-    }
-
-    .age-wrapper {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      padding: 2.2rem;
-      background: #fefaf3;
-    }
-
-    .input-panel {
-      flex: 1.2;
-      min-width: 280px;
-    }
-
-    .result-panel {
-      flex: 1;
-      min-width: 280px;
-      background: #ffffff;
-      border-radius: 40px;
-      padding: 1.6rem;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
-      border: 1px solid #eedfcb;
-    }
-
-    .date-group {
-      background: #ffffff;
-      border-radius: 32px;
-      padding: 1.4rem;
-      margin-bottom: 1.8rem;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
-      border: 1px solid #f0e2cf;
-    }
-
-    .date-title {
-      font-weight: 700;
-      color: #2c5536;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 1.1rem;
-    }
-
-    .date-selectors {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .select-box {
-      flex: 1;
-      min-width: 110px;
-    }
-
-    .select-box label {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: #7e6952;
-      text-transform: uppercase;
-      margin-bottom: 0.3rem;
-    }
-
-    select, input {
-      width: 100%;
-      padding: 0.8rem 0.5rem;
-      border-radius: 60px;
-      border: 1.5px solid #e2cfb5;
-      background: white;
-      font-size: 0.9rem;
-      font-weight: 500;
-      font-family: monospace;
-      cursor: pointer;
-      outline: none;
-      transition: 0.2s;
-    }
-
-    select:focus, input:focus {
-      border-color: #2a7f3e;
-      box-shadow: 0 0 0 3px rgba(42, 127, 62, 0.2);
-    }
-
-    .age-result {
-      text-align: center;
-      margin-bottom: 1.5rem;
-    }
-
-    .main-age {
-      background: #eef6e8;
-      border-radius: 48px;
-      padding: 1.2rem;
-      margin: 1rem 0;
-    }
-
-    .years-digit {
-      font-size: 3.8rem;
-      font-weight: 800;
-      color: #1d522b;
-      line-height: 1;
-    }
-
-    .age-label {
-      font-size: 0.9rem;
-      color: #5c4b33;
-      letter-spacing: 1px;
-    }
-
-    .detail-stats {
-      display: flex;
-      justify-content: space-between;
-      gap: 0.8rem;
-      margin-top: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .stat-card {
-      background: #fef5ea;
-      border-radius: 32px;
-      padding: 0.8rem;
-      text-align: center;
-      flex: 1;
-    }
-
-    .stat-number {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: #2e6737;
-    }
-
-    .birthdays {
-      margin-top: 1.2rem;
-      background: #f6efdf;
-      border-radius: 28px;
-      padding: 0.9rem;
-      text-align: center;
-    }
-
-    .life-statistics {
-      margin-top: 1.5rem;
-      padding: 1.2rem;
-      background: #f9f7f3;
-      border-radius: 28px;
-      border: 1px solid #ede8df;
-    }
-
-    .life-stats-title {
-      font-weight: 700;
-      color: #2c5536;
-      margin-bottom: 1rem;
-      font-size: 0.95rem;
-    }
-
-    .life-stats-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.8rem;
-    }
-
-    .life-stat-item {
-      background: white;
-      padding: 0.8rem;
-      border-radius: 20px;
-      text-align: center;
-      border: 1px solid #f0e2cf;
-    }
-
-    .life-stat-value {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: #1d522b;
-    }
-
-    .life-stat-label {
-      font-size: 0.65rem;
-      color: #7e6952;
-      margin-top: 0.2rem;
-      font-weight: 600;
-    }
-
-    button {
-      background: #2a7f3e;
-      border: none;
-      padding: 0.7rem 1.5rem;
-      border-radius: 60px;
-      color: white;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
-      width: 100%;
-      margin-top: 0.8rem;
-      font-size: 0.9rem;
-    }
-
-    button:hover {
-      background: #1f6230;
-      transform: scale(0.98);
-    }
-
-    .note {
-      font-size: 0.7rem;
-      text-align: center;
-      margin-top: 1.2rem;
-      color: #a28f74;
-    }
-
-    .today-badge {
-      background: #eaf1e6;
-      border-radius: 24px;
-      padding: 0.4rem 0.8rem;
-      font-size: 0.7rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      margin-top: 0.5rem;
-    }
-
-    .mode-tabs{display:flex;gap:6px;margin:0 0 14px;background:#efe6d3;border-radius:999px;padding:4px}
-    .mode-tabs button{flex:1;border:0;background:transparent;padding:9px 12px;border-radius:999px;font:inherit;font-weight:600;color:#6b5a43;cursor:pointer}
-    .mode-tabs button[aria-pressed="true"]{background:#fff;color:#2f4a22;box-shadow:0 1px 4px rgba(0,0,0,.12)}
-    .birth-info,.ad-age{margin-top:.9rem;background:#fff;border:1px solid #e5d9bf;border-radius:18px;padding:.8rem 1rem;font-size:.9rem;line-height:1.5;color:#4b3f2f}
-    .birth-info strong,.ad-age strong{color:#2f4a22}
-    .age-actions{display:flex;gap:8px;margin-top:1rem;flex-wrap:wrap}
-    .age-actions button{flex:1;min-width:140px;border:0;border-radius:999px;padding:.75rem 1rem;font:inherit;font-weight:600;cursor:pointer;background:#2f4a22;color:#fff}
-    .age-actions button.alt{background:#efe6d3;color:#4b3f2f}
-    .asof{margin-top:.2rem}
-    .asof summary{cursor:pointer;font-weight:600;color:#4f6932;padding:.5rem 0}
-    .est{font-size:.6rem;opacity:.7}
-    @media (max-width: 480px) {
-      .date-selectors{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
-      .date-selectors .select-box{min-width:0}
-      .date-selectors .select-box:nth-child(1){order:1}
-      .date-selectors .select-box:nth-child(3){order:2}
-      .date-selectors .select-box:nth-child(2){order:3;grid-column:1/-1}
-      .date-selectors input,.date-selectors select{width:100%}
-    }
-    @media (max-width: 760px) {
-      .age-wrapper {
-        padding: 1.5rem;
-      }
-      .years-digit {
-        font-size: 2.5rem;
-      }
-      .hero h1 {
-        font-size: 1.6rem;
-      }
-      .life-stats-grid {
-        grid-template-columns: 1fr;
+    @media (prefers-color-scheme:dark){
+      html:not([data-theme="light"]){
+        --bg:#0a0f1d; --sf:#121a2e; --sf2:#1a2440; --tx:#f1f5f9; --tx2:#cbd5e1; --mu:#9fb0c8; --bd:#26324f;
+        --ac:#7cb4ff; --ac-ink:#0a0f1d; --ring:rgba(124,180,255,.38); --warn:#fbbf24;
+        --sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.7); color-scheme:dark;
       }
     }
+    html[data-theme="dark"]{
+      --bg:#0a0f1d; --sf:#121a2e; --sf2:#1a2440; --tx:#f1f5f9; --tx2:#cbd5e1; --mu:#9fb0c8; --bd:#26324f;
+      --ac:#7cb4ff; --ac-ink:#0a0f1d; --ring:rgba(124,180,255,.38); --warn:#fbbf24;
+      --sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.7); color-scheme:dark;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      background:var(--bg); color:var(--tx);
+      font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Noto Sans Devanagari',sans-serif;
+      min-height:100vh; -webkit-text-size-adjust:100%;
+    }
+    .container{max-width:1120px;margin:0 auto;padding:14px 14px 8px}
+    .tool-card{background:none}
+
+    /* ===== Hero ===== */
+    .hero{
+      position:relative; overflow:hidden; text-align:center; color:#fff;
+      border-radius:28px; padding:26px 18px 24px;
+      background:
+        radial-gradient(90% 120% at 0% 0%,rgba(59,130,246,.55) 0,transparent 60%),
+        radial-gradient(80% 110% at 100% 100%,rgba(139,92,246,.5) 0,transparent 60%),
+        linear-gradient(135deg,#1e3a8a,#312e81);
+    }
+    .hero-badge{
+      display:inline-block; font-size:.78rem; font-weight:600; padding:6px 12px; border-radius:999px;
+      background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.26); margin-bottom:12px;
+      -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    }
+    .hero h1{font-size:clamp(1.45rem,5.6vw,2.3rem);line-height:1.22;font-weight:800;letter-spacing:-.01em}
+    .hero p{max-width:640px;margin:10px auto 0;font-size:.96rem;line-height:1.55;color:rgba(255,255,255,.9)}
+
+    /* ===== Layout ===== */
+    .age-wrapper{display:grid;gap:14px;margin-top:14px}
+    @media (min-width:920px){
+      .age-wrapper{grid-template-columns:minmax(340px,410px) 1fr;gap:18px;align-items:start}
+      .input-panel{position:sticky;top:78px}
+    }
+    .input-panel{display:grid;gap:14px}
+    .result-panel{display:grid;gap:14px;transition:opacity .2s}
+    .result-panel.stale .result-hero{opacity:.55;filter:saturate(.6)}
+
+    /* ===== Cards & inputs ===== */
+    .date-group{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+    .date-title{font-weight:700;font-size:1.05rem}
+    .mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--sf2);padding:4px;border-radius:14px;margin:12px 0 14px}
+    .mode-tabs button{
+      min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--tx2);
+      font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s;
+    }
+    .mode-tabs button[aria-pressed="true"]{background:var(--sf);color:var(--ac);box-shadow:0 1px 3px rgba(15,23,42,.18)}
+    .date-selectors{display:grid;gap:12px;grid-template-columns:1fr 1fr;grid-template-areas:"y d" "m m"}
+    .date-selectors .select-box:nth-child(1){grid-area:y}
+    .date-selectors .select-box:nth-child(2){grid-area:m}
+    .date-selectors .select-box:nth-child(3){grid-area:d}
+    @media (min-width:560px) and (max-width:919px){
+      .date-selectors{grid-template-columns:1fr 1.7fr .8fr;grid-template-areas:"y m d"}
+    }
+    .select-box label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mu);margin-bottom:6px}
+    .select-box input,.select-box select{
+      width:100%;min-height:52px;padding:0 14px;font:inherit;font-size:1rem;font-variant-numeric:tabular-nums;
+      color:var(--tx);background:var(--sf2);border:1.5px solid transparent;border-radius:14px;
+      transition:border-color .15s,box-shadow .15s,background .15s;
+    }
+    .select-box input:focus-visible,.select-box select:focus-visible,
+    .mode-tabs button:focus-visible,.age-actions button:focus-visible,.asof summary:focus-visible{
+      outline:none;border-color:var(--ac);box-shadow:0 0 0 4px var(--ring);
+    }
+    .select-box input:focus-visible,.select-box select:focus-visible{background:var(--sf)}
+    .note{font-size:.8rem;color:var(--mu);line-height:1.5;margin-top:10px}
+    .today-badge{display:inline-flex;gap:6px;align-items:center;background:var(--sf2);padding:8px 12px;border-radius:999px;font-size:.85rem;color:var(--tx2)}
+    .today-badge strong{color:var(--tx)}
+    details.asof{margin-top:6px}
+    details.asof summary{
+      cursor:pointer;font-weight:600;color:var(--ac);min-height:44px;display:flex;align-items:center;gap:8px;list-style:none;border-radius:12px;
+    }
+    details.asof summary::-webkit-details-marker{display:none}
+    details.asof summary::before{content:"▸";transition:transform .18s}
+    details.asof[open] summary::before{transform:rotate(90deg)}
+    details.asof .date-selectors{margin-top:8px}
+
+    /* ===== Result hero ===== */
+    .result-hero{
+      color:#fff;border-radius:24px;padding:20px 18px 18px;box-shadow:var(--sh);transition:opacity .2s,filter .2s;
+      background:
+        radial-gradient(90% 100% at 100% 0%,rgba(139,92,246,.5) 0,transparent 60%),
+        linear-gradient(135deg,#1d4ed8,#5b21b6);
+    }
+    html[data-theme="dark"] .result-hero{background:radial-gradient(90% 100% at 100% 0%,rgba(139,92,246,.4) 0,transparent 60%),linear-gradient(135deg,#1e3a8a,#4c1d95)}
+    @media (prefers-color-scheme:dark){
+      html:not([data-theme="light"]) .result-hero{background:radial-gradient(90% 100% at 100% 0%,rgba(139,92,246,.4) 0,transparent 60%),linear-gradient(135deg,#1e3a8a,#4c1d95)}
+    }
+    .rh-label{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.92}
+    .main-age{margin-top:6px}
+    .years-digit{font-size:clamp(4.2rem,20vw,6rem);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;display:inline-block}
+    .age-label{font-size:1.25rem;font-weight:600;opacity:.88;margin-left:4px}
+    .ymd{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .chip{
+      display:inline-flex;align-items:baseline;gap:5px;padding:8px 14px;border-radius:999px;font-size:.95rem;
+      background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);
+      -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    }
+    .chip b{font-size:1.15rem;font-variant-numeric:tabular-nums}
+    .detail-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+    .stat-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 6px;text-align:center}
+    .stat-number{display:block;font-size:clamp(1.05rem,4.6vw,1.45rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+    .stat-lbl{display:block;font-size:.72rem;opacity:.85;margin-top:2px}
+    .bd-wrap{margin-top:16px}
+    .bd-progress{height:8px;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden}
+    .bd-bar{height:100%;width:0;border-radius:999px;background:#fff;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+    .bd-cap{font-size:.82rem;margin-top:8px;opacity:.95}
+
+    /* ===== Info tiles ===== */
+    .bento{display:grid;gap:12px;grid-template-columns:1fr}
+    @media (min-width:600px){.bento{grid-template-columns:1fr 1fr}.bento .wide{grid-column:1/-1}}
+    .tile{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh);color:var(--tx2);font-size:.95rem;line-height:1.55}
+    .tile strong{color:var(--tx)}
+    .tile:empty{display:none}
+    .birthdays .bday-head{font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mu)}
+    .birthdays .bday-date{font-size:1.25rem;font-weight:800;color:var(--tx);margin-top:2px}
+    .birthdays .bday-sub{margin-top:2px}
+    .birthdays .bday-sub b{color:var(--ac);font-size:1.15rem;font-variant-numeric:tabular-nums}
+    .life-stats-title{font-weight:700;color:var(--tx);margin-bottom:10px}
+    .life-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media (min-width:700px){.life-stats-grid{grid-template-columns:repeat(4,1fr)}}
+    .life-stat-item{background:var(--sf2);border-radius:14px;padding:12px 10px;text-align:center}
+    .life-stat-value{font-weight:800;color:var(--tx);font-size:clamp(1rem,4.2vw,1.25rem);font-variant-numeric:tabular-nums;word-break:break-word}
+    .life-stat-label{font-size:.75rem;color:var(--mu);margin-top:2px}
+    .est{opacity:.8}
+    .age-actions{display:flex;gap:10px}
+    .age-actions button{
+      flex:1;min-height:52px;border-radius:14px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;
+      border:1.5px solid var(--ac);background:var(--ac);color:var(--ac-ink);transition:transform .1s,filter .15s;
+    }
+    .age-actions button.alt{background:transparent;color:var(--ac)}
+    .age-actions button:active{transform:scale(.98)}
+
+    .hero h1,.hero p{text-wrap:balance}
+
+    /* Single column: birth date -> result -> "as of another date" -> details (no duplicated DOM) */
+    @media (max-width:919px){
+      .input-panel,.result-panel{display:contents}
+      .result-hero{order:1}
+      .asof-group{order:2}
+      .bento{order:3}
+      .age-actions{order:4}
+      .result-panel>.note{order:5}
+    }
+
+    /* ===== Phones: keep the age number on the first screen ===== */
+    @media (max-width:599px){
+      .container{padding:10px 12px 8px}
+      .hero{padding:16px 14px;border-radius:22px}
+      .hero-badge{margin-bottom:8px;font-size:.72rem;padding:5px 10px}
+      .hero h1{font-size:1.3rem}
+      .hero p{font-size:.85rem;line-height:1.45;margin-top:8px}
+      .age-wrapper,.input-panel,.result-panel{gap:12px}
+      .date-group{padding:14px}
+      .mode-tabs{margin:10px 0 12px}
+      .asof-group{padding:10px 14px}
+      details.asof summary{min-height:40px}
+      .result-hero{padding:16px 14px 14px}
+    }
+
+    /* ===== Motion (only if the user allows it) ===== */
+    @media (prefers-reduced-motion:no-preference){
+      @keyframes bump{0%{transform:scale(.92);opacity:.6}100%{transform:none;opacity:1}}
+      .years-digit.bump{animation:bump .28s ease-out}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
   </style>
 
   <!-- SEO (added) -->
@@ -338,7 +215,7 @@
 </head>
 <body>
 <div id="header" style="min-height:61px"></div>
-<div class="container">
+<main class="container" id="calc">
   <div class="tool-card">
     <div class="hero">
       <div class="hero-badge">🗓️ Bikram Sambat • नेपाली उमेर क्यालकुलेटर</div>
@@ -347,7 +224,7 @@
     </div>
 
     <div class="age-wrapper">
-      <!-- LEFT: BS Date Input -->
+      <!-- Inputs -->
       <div class="input-panel">
         <div class="date-group">
           <div class="date-title">📅 Your Date of Birth</div>
@@ -356,14 +233,14 @@
             <button type="button" id="tabAd" aria-pressed="false">English date (AD)</button>
           </div>
           <div id="bsBlock">
-          <div class="date-selectors">
-            <div class="select-box">
-              <label>Year (BS)</label>
-              <input type="number" id="bsYear" value="2055" min="2000" max="2090" step="1">
-            </div>
-            <div class="select-box">
-              <label>Month</label>
-              <select id="bsMonth">
+            <div class="date-selectors">
+              <div class="select-box">
+                <label for="bsYear">Year (BS)</label>
+                <input type="number" id="bsYear" value="2055" min="2000" max="2090" step="1" inputmode="numeric">
+              </div>
+              <div class="select-box">
+                <label for="bsMonth">Month</label>
+                <select id="bsMonth">
                 <option value="1">Baishakh (बैशाख)</option>
                 <option value="2">Jestha (जेठ)</option>
                 <option value="3">Ashadh (असार)</option>
@@ -377,102 +254,100 @@
                 <option value="11">Falgun (फाल्गुन)</option>
                 <option value="12">Chaitra (चैत्र)</option>
               </select>
+              </div>
+              <div class="select-box">
+                <label for="bsDay">Day</label>
+                <input type="number" id="bsDay" value="15" min="1" max="32" inputmode="numeric">
+              </div>
             </div>
-            <div class="select-box">
-              <label>Day</label>
-              <input type="number" id="bsDay" value="15" min="1" max="32">
-            </div>
-          </div>
-          <div class="note" style="margin-top: 10px; text-align: left;">📌 BS month lengths vary (29–32 days). Validated automatically.</div>
+            <div class="note">📌 BS month lengths vary (29–32 days). Validated automatically.</div>
           </div>
           <div class="select-box" id="adBlock" style="margin-top:12px;display:none">
             <label for="adDob">Birth date in English (AD)</label>
-            <input type="date" id="adDob" min="1943-04-14" max="2033-12-31" style="width:100%">
-            <div class="note" id="adDobNote" style="margin-top:6px;text-align:left">Pick a date and the BS date fills in automatically.</div>
+            <input type="date" id="adDob" min="1943-04-14" max="2033-12-31">
+            <div class="note" id="adDobNote">Pick a date and the BS date fills in automatically.</div>
           </div>
         </div>
 
         <div class="date-group asof-group">
           <div class="today-badge" id="todayBadge">📍 Age as of today: <strong id="todayNepaliDisplay">--</strong></div>
           <details class="asof"><summary>Calculate as of another date</summary>
-          <div class="date-selectors">
-            <div class="select-box">
-              <label>Year (BS)</label>
-              <input type="number" id="asBsYear" value="2083" min="2000" max="2090" step="1" inputmode="numeric">
-            </div>
-            <div class="select-box">
-              <label>Month</label>
-              <select id="asBsMonth">
+            <div class="date-selectors">
+              <div class="select-box">
+                <label for="asBsYear">Year (BS)</label>
+                <input type="number" id="asBsYear" value="2083" min="2000" max="2090" step="1" inputmode="numeric">
+              </div>
+              <div class="select-box">
+                <label for="asBsMonth">Month</label>
+                <select id="asBsMonth">
                 <option value="1">Baishakh</option><option value="2">Jestha</option><option value="3">Ashadh</option>
                 <option value="4">Shrawan</option><option value="5">Bhadra</option><option value="6">Ashwin</option>
                 <option value="7">Kartik</option><option value="8">Mangsir</option><option value="9">Poush</option>
                 <option value="10">Magh</option><option value="11">Falgun</option><option value="12">Chaitra</option>
               </select>
+              </div>
+              <div class="select-box">
+                <label for="asBsDay">Day</label>
+                <input type="number" id="asBsDay" value="24" min="1" max="32" inputmode="numeric">
+              </div>
             </div>
-            <div class="select-box">
-              <label>Day</label>
-              <input type="number" id="asBsDay" value="24">
-            </div>
-          </div>
-          <div class="note" style="margin-top: 10px;">Default is today in Nepal. Change it to see your age on any BS date.</div>
+            <div class="note">Default is today in Nepal. Change it to see your age on any BS date.</div>
           </details>
         </div>
       </div>
 
-      <!-- RIGHT: Age Output -->
+      <!-- Results -->
       <div class="result-panel" id="resultPanel">
-        <div class="age-result">
-          <div style="font-weight: 600; color: #4f6932;">🎂 Your Exact Nepali Age</div>
-          <div class="main-age">
-            <div><span class="years-digit" id="ageYears">0</span> <span class="age-label">years</span></div>
-            <div style="margin-top: 0.3rem;"><span id="ageMonths">0</span> months &nbsp;|&nbsp; <span id="ageDays">0</span> days</div>
-          </div>
-          <div class="detail-stats">
-            <div class="stat-card"><span class="stat-number" id="totalMonths">0</span><br><span style="font-size:0.7rem">Total months</span></div>
-            <div class="stat-card"><span class="stat-number" id="totalWeeks">0</span><br><span style="font-size:0.7rem">Total weeks</span></div>
-            <div class="stat-card"><span class="stat-number" id="totalDays">0</span><br><span style="font-size:0.7rem">Total days</span></div>
-          </div>
-          <div class="birth-info" id="birthInfo"></div>
-          <div class="ad-age" id="adAge"></div>
-          <div class="birthdays">
-            🎈 Next Nepali Birthday: <strong id="nextBirthday">—</strong> <br>
-            <span style="font-size: 0.7rem;">(Days left: <span id="daysUntilBirthday">0</span>) <span id="nextBdayAd"></span></span>
-          </div>
-
-          <!-- Life Statistics Section -->
-          <div class="life-statistics">
-            <div class="life-stats-title">📊 Life Statistics</div>
-            <div class="life-stats-grid">
-              <div class="life-stat-item">
-                <div class="life-stat-value" id="totalHours">0</div>
-                <div class="life-stat-label">Hours Lived</div>
-              </div>
-              <div class="life-stat-item">
-                <div class="life-stat-value" id="heartbeats">0</div>
-                <div class="life-stat-label">Heartbeats <span class="est">(estimate)</span></div>
-              </div>
-              <div class="life-stat-item">
-                <div class="life-stat-value" id="breaths">0</div>
-                <div class="life-stat-label">Breaths <span class="est">(estimate)</span></div>
-              </div>
-              <div class="life-stat-item">
-                <div class="life-stat-value" id="zodiacSign">—</div>
-                <div class="life-stat-label">Nepali Zodiac</div>
-              </div>
+        <div class="result-hero">
+          <div class="rh-label">🎂 Your Exact Nepali Age</div>
+          <div class="main-age" aria-live="polite" aria-atomic="true">
+            <span class="years-digit" id="ageYears">0</span><span class="age-label">years</span>
+            <div class="ymd">
+              <span class="chip"><b id="ageMonths">0</b> months</span>
+              <span class="chip"><b id="ageDays">0</b> days</span>
             </div>
           </div>
-          <div class="age-actions">
-            <button type="button" id="copyAge">Copy result</button>
-            <button type="button" id="shareAge" class="alt">Share</button>
+          <div class="detail-stats">
+            <div class="stat-card"><span class="stat-number" id="totalMonths">0</span><span class="stat-lbl">Total months</span></div>
+            <div class="stat-card"><span class="stat-number" id="totalWeeks">0</span><span class="stat-lbl">Total weeks</span></div>
+            <div class="stat-card"><span class="stat-number" id="totalDays">0</span><span class="stat-lbl">Total days</span></div>
           </div>
+          <div class="bd-wrap">
+            <div class="bd-progress" role="progressbar" aria-label="Progress to your next birthday" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bdTrack"><div class="bd-bar" id="bdBar"></div></div>
+            <div class="bd-cap" id="bdCap"></div>
+          </div>
+        </div>
+
+        <div class="bento">
+          <div class="tile birth-info" id="birthInfo"></div>
+          <div class="tile ad-age" id="adAge"></div>
+          <div class="tile birthdays wide">
+            <div class="bday-head">🎈 Next Nepali Birthday</div>
+            <div class="bday-date"><strong id="nextBirthday">—</strong></div>
+            <div class="bday-sub"><b id="daysUntilBirthday">0</b> days left · <span id="nextBdayAd"></span></div>
+          </div>
+          <div class="tile life-statistics wide">
+            <div class="life-stats-title">📊 Life Statistics</div>
+            <div class="life-stats-grid">
+              <div class="life-stat-item"><div class="life-stat-value" id="totalHours">0</div><div class="life-stat-label">Hours Lived</div></div>
+              <div class="life-stat-item"><div class="life-stat-value" id="heartbeats">0</div><div class="life-stat-label">Heartbeats <span class="est">(estimate)</span></div></div>
+              <div class="life-stat-item"><div class="life-stat-value" id="breaths">0</div><div class="life-stat-label">Breaths <span class="est">(estimate)</span></div></div>
+              <div class="life-stat-item"><div class="life-stat-value" id="zodiacSign">—</div><div class="life-stat-label">Nepali Zodiac</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="age-actions">
+          <button type="button" id="copyAge">Copy result</button>
+          <button type="button" id="shareAge" class="alt">Share</button>
         </div>
         <div class="note">✨ Uses the verified BS month-length table for 2000–2090 BS. The “as of” date is today in Nepal time (UTC+5:45).</div>
       </div>
     </div>
   </div>
-</div>
+</main>
 
-<style>.seo-faq{max-width:900px;margin:28px auto 40px;padding:0 16px;color:#2b2b2b;line-height:1.65}.seo-faq h2{font-size:1.35rem;margin:26px 0 10px}.seo-faq ol{padding-left:22px}.seo-faq details{border-top:1px solid #e3ddd2;padding:10px 0}.seo-faq summary{cursor:pointer;font-weight:700}.seo-faq details p{margin:8px 0 0}.seo-faq a{color:#c0392b}</style>
+<style>.seo-faq{max-width:900px;margin:28px auto 40px;padding:0 16px;color:var(--tx);line-height:1.65}.seo-faq h2{font-size:1.35rem;margin:26px 0 10px}.seo-faq ol{padding-left:22px}.seo-faq details{border-top:1px solid var(--bd);padding:10px 0}.seo-faq summary{cursor:pointer;font-weight:700}.seo-faq details p{margin:8px 0 0}.seo-faq a{color:var(--ac)}</style>
 <section class="seo-faq" aria-label="About the Nepali age calculator">
   <h2>How to calculate your age in BS</h2>
   <ol>
@@ -777,6 +652,8 @@
       else if (bad(asDay, 1, 32)) msg = 'Enter an "age as of" day between 1 and 32.';
       else if (bad(birthMonth, 1, 12) || bad(asMonth, 1, 12)) msg = 'Pick a month.';
       else if (bsToAbsolute(birthYear, birthMonth, birthDay) > bsToAbsolute(asYear, asMonth, asDay)) msg = 'The birth date is after the "age as of" date.';
+      const panel = document.getElementById('resultPanel');
+      panel.classList.toggle('stale', !!msg);
       if (msg) {
         hint.textContent = msg;
         document.getElementById('adAge').textContent = '';
@@ -785,6 +662,7 @@
       }
 
       const ageData = calculateAge(birthYear, birthMonth, birthDay, asYear, asMonth, asDay);
+      if (ageYearsSpan.innerText !== String(ageData.years)) { ageYearsSpan.classList.remove('bump'); void ageYearsSpan.offsetWidth; ageYearsSpan.classList.add('bump'); }
       ageYearsSpan.innerText = ageData.years;
       ageMonthsSpan.innerText = ageData.months;
       ageDaysSpan.innerText = ageData.days;
@@ -800,6 +678,23 @@
       nextBirthdaySpan.innerText = `${monthNamesNep[next.date.month-1]} ${next.date.day}, ${next.date.year} BS`;
       daysUntilBirthdaySpan.innerText = next.daysLeft;
       extras(birthYear, birthMonth, birthDay, asYear, asMonth, asDay, ageData, next);
+      paintProgress(birthYear, birthMonth, birthDay, asYear, asMonth, asDay, next, ageData);
+    }
+
+    // How far through the year-of-life the person is (exact, from the BS table)
+    function paintProgress(by, bm, bd, ay, am, ad, next, age) {
+      const bar = document.getElementById('bdBar'), cap = document.getElementById('bdCap'), track = document.getElementById('bdTrack');
+      const asAbs = bsToAbsolute(ay, am, ad);
+      if (ay > by && am === bm && ad === bd) {
+        bar.style.width = '100%'; track.setAttribute('aria-valuenow', '100');
+        cap.textContent = '🎉 Happy birthday! You turn ' + age.years + ' today.'; return;
+      }
+      const nAbs = bsToAbsolute(next.date.year, next.date.month, next.date.day);
+      const pAbs = bsToAbsolute(next.date.year - 1, next.date.month, next.date.day);
+      const span = nAbs - pAbs;
+      const pct = span > 0 ? Math.max(0, Math.min(100, Math.round((asAbs - pAbs) / span * 100))) : 0;
+      bar.style.width = pct + '%'; track.setAttribute('aria-valuenow', String(pct));
+      cap.textContent = pct + '% of the way to your next birthday · ' + next.daysLeft + ' days to go';
     }
 
     const WD = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -821,7 +716,7 @@
         const a = adAge(bdt, adt);
         adBox.innerHTML = 'Age in the English (AD) calendar: <strong>' + a.y + ' years, ' + a.m + ' months, ' + a.d + ' days</strong>';
         const ndt = adOf(next.date.year, next.date.month, next.date.day);
-        nb.innerHTML = '<br>' + WD[ndt.getUTCDay()] + ', ' + adStr(ndt) + ' AD';
+        nb.innerHTML = WD[ndt.getUTCDay()] + ', ' + adStr(ndt) + ' AD';
         lastText = 'My age: ' + age.years + ' years, ' + age.months + ' months, ' + age.days + ' days (as of ' + monthNamesNep[am - 1] + ' ' + ad + ', ' + ay + ' BS). Born ' + WD[bdt.getUTCDay()] + ', ' + adStr(bdt) + ' AD (' + monthNamesNep[bm - 1] + ' ' + bd + ', ' + by + ' BS). Next birthday in ' + next.daysLeft + ' days. https://converter.thenepal.io/calculator/age-calculator';
       } catch (e) { info.textContent = ''; adBox.textContent = ''; nb.textContent = ''; }
     }
