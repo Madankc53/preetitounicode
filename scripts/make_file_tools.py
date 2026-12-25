@@ -74,7 +74,7 @@ def page(slug, title, desc, h1, ne, eyebrow, lead, tool_html, sections, faq, scr
 <link rel="preload" href="/header.html" as="fetch" crossorigin>
 <link rel="preload" href="/footer.html" as="fetch" crossorigin>
 </head>
-<body>
+<body class="google-anno-skip">
 <div id="header" style="min-height:61px"></div>
 <main class="page" id="main-content">
   <p class="eyebrow">{eyebrow}</p>
