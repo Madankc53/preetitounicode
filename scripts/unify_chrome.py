@@ -68,6 +68,20 @@ def process(p, s):
         head = head.replace('</head>', '<link rel="preload" href="/header.html" as="fetch" crossorigin>\n'
                             '<link rel="preload" href="/footer.html" as="fetch" crossorigin>\n</head>', 1)
         notes.append('preload')
+    # 5. favicon & PWA manifest
+    pwa_tags = []
+    if 'rel="icon"' not in head:
+        pwa_tags.append('<link rel="icon" href="/favicon.ico" sizes="any">')
+        pwa_tags.append('<link rel="icon" href="/favicon.svg" type="image/svg+xml">')
+    if 'rel="apple-touch-icon"' not in head:
+        pwa_tags.append('<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">')
+    if 'rel="manifest"' not in head:
+        pwa_tags.append('<link rel="manifest" href="/manifest.json">')
+    if 'name="theme-color"' not in head:
+        pwa_tags.append('<meta name="theme-color" content="#1d4ed8">')
+    if pwa_tags:
+        head = head.replace('</head>', '\n'.join(pwa_tags) + '\n</head>', 1)
+        notes.append('pwa/favicon')
     return head + body, notes
 
 if __name__ == '__main__':

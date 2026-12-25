@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="64" height="64" fill="#1d4ed8"/>
+    <rect width="64" height="8" fill="#dc2626"/>
+    <text x="32" y="45" text-anchor="middle" font-family="'Noto Sans Devanagari', system-ui, sans-serif" font-size="34" font-weight="700" fill="#ffffff">ने</text>
+  </g>
+</svg>
