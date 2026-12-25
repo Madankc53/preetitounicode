@@ -1,11 +1,19 @@
 # Files that live in the repo but should not be served from converter.thenepal.io
-scripts/
+.git/
 .github/
+.assetsignore
+.wranglerignore
+.lycheeignore
+.gitignore
+scripts/
+functions/
+node_modules/
+package.json
+package-lock.json
+bun.lockb
+wrangler.toml
+credentials.json
 *.py
 *.zip
-credentials.json
-wrangler.toml
-node_modules/
-.gitignore
 README*
 *.md
