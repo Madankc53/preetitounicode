@@ -8,6 +8,28 @@
     });
 })();
 
+/* Ad slots: show a small "Advertisement" label only while an ad is actually shown,
+ * and collapse slots AdSense could not fill. Only the wrapper gets a class — the <ins>
+ * itself is never moved, so AdSense is unaffected. Wrappers that hold anything besides
+ * the ad (and its init <script>) are skipped on purpose. */
+(function () {
+    var css = '.ad-wrap::before{content:"Advertisement";display:none;text-align:center;font:600 10px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin:0 0 6px}' +
+        '.ad-wrap:has(ins[data-ad-status="filled"])::before{display:block}' +
+        '.ad-wrap:has(ins[data-ad-status="unfilled"]){display:none}';
+    function tag() {
+        var st = document.createElement('style');
+        st.textContent = css;
+        document.head.appendChild(st);
+        document.querySelectorAll('ins.adsbygoogle').forEach(function (ins) {
+            var p = ins.parentElement;
+            if (!p || p === document.body) return;
+            var alone = Array.prototype.every.call(p.children, function (c) { return c === ins || c.tagName === 'SCRIPT'; });
+            if (alone) p.classList.add('ad-wrap');
+        });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tag); else tag();
+})();
+
 /**
  * components.js - Fixed & Improved for thenepal.io
  * Loads header and footer + Mobile Menu + Active Link
