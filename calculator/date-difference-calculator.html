@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Date Difference Calculator (BS &amp; AD): Days Between Two Nepali Dates</title>
+  <meta name="description" content="Find the days, weeks, months and years between any two dates in Bikram Sambat (BS) or AD. Works with Nepali dates, counts working days, free on mobile.">
+  <meta name="author" content="Nepal Tools">
+  <meta name="robots" content="index, follow">
+  <style>
+    /* ===== Date difference — design tokens (follows the site toggle + the phone's own light/dark setting) ===== */
+    :root{
+      --bg:#f3f5fb; --sf:#ffffff; --sf2:#eef2fa; --tx:#0f172a; --tx2:#475569; --mu:#5b6b82; --bd:#dde3f0;
+      --ac:#2563eb; --ac-ink:#ffffff; --ring:rgba(37,99,235,.32); --warn:#b45309;
+      --sh:0 1px 2px rgba(15,23,42,.05),0 10px 28px -14px rgba(15,23,42,.22);
+      --r:20px; color-scheme:light;
+    }
+    @media (prefers-color-scheme:dark){
+      html:not([data-theme="light"]){
+        --bg:#0a0f1d; --sf:#121a2e; --sf2:#1a2440; --tx:#f1f5f9; --tx2:#cbd5e1; --mu:#9fb0c8; --bd:#26324f;
+        --ac:#7cb4ff; --ac-ink:#0a0f1d; --ring:rgba(124,180,255,.38); --warn:#fbbf24;
+        --sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.7); color-scheme:dark;
+      }
+    }
+    html[data-theme="dark"]{
+      --bg:#0a0f1d; --sf:#121a2e; --sf2:#1a2440; --tx:#f1f5f9; --tx2:#cbd5e1; --mu:#9fb0c8; --bd:#26324f;
+      --ac:#7cb4ff; --ac-ink:#0a0f1d; --ring:rgba(124,180,255,.38); --warn:#fbbf24;
+      --sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.7); color-scheme:dark;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      background:var(--bg); color:var(--tx);
+      font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Noto Sans Devanagari',sans-serif;
+      min-height:100vh; -webkit-text-size-adjust:100%;
+    }
+    .container{max-width:1120px;margin:0 auto;padding:14px 14px 8px}
+    .tool-card{background:none}
+
+    /* ===== Hero ===== */
+    .hero{
+      position:relative; overflow:hidden; text-align:center; color:#fff;
+      border-radius:28px; padding:26px 18px 24px;
+      background:
+        radial-gradient(90% 120% at 0% 0%,rgba(59,130,246,.55) 0,transparent 60%),
+        radial-gradient(80% 110% at 100% 100%,rgba(139,92,246,.5) 0,transparent 60%),
+        linear-gradient(135deg,#1e3a8a,#312e81);
+    }
+    .hero-badge{
+      display:inline-block; font-size:.78rem; font-weight:600; padding:6px 12px; border-radius:999px;
+      background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.26); margin-bottom:12px;
+      -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    }
+    .hero h1{font-size:clamp(1.45rem,5.6vw,2.3rem);line-height:1.22;font-weight:800;letter-spacing:-.01em}
+    .hero p{max-width:640px;margin:10px auto 0;font-size:.96rem;line-height:1.55;color:rgba(255,255,255,.9)}
+
+    /* ===== Layout ===== */
+    .age-wrapper{display:grid;gap:14px;margin-top:14px}
+    @media (min-width:920px){
+      .age-wrapper{grid-template-columns:minmax(340px,410px) 1fr;gap:18px;align-items:start}
+      .input-panel{position:sticky;top:78px}
+    }
+    .input-panel{display:grid;gap:14px}
+    .result-panel{display:grid;gap:14px;transition:opacity .2s}
+    .result-panel.stale .result-hero{opacity:.55;filter:saturate(.6)}
+
+    /* ===== Cards & inputs ===== */
+    .date-group{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+    .date-title{font-weight:700;font-size:1.05rem}
+    .mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--sf2);padding:4px;border-radius:14px;margin:12px 0 14px}
+    .mode-tabs button{
+      min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--tx2);
+      font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s;
+    }
+    .mode-tabs button[aria-pressed="true"]{background:var(--sf);color:var(--ac);box-shadow:0 1px 3px rgba(15,23,42,.18)}
+    .date-selectors{display:grid;gap:12px;grid-template-columns:1fr 1fr;grid-template-areas:"y d" "m m"}
+    .date-selectors .select-box:nth-child(1){grid-area:y}
+    .date-selectors .select-box:nth-child(2){grid-area:m}
+    .date-selectors .select-box:nth-child(3){grid-area:d}
+    @media (min-width:560px) and (max-width:919px){
+      .date-selectors{grid-template-columns:1fr 1.7fr .8fr;grid-template-areas:"y m d"}
+    }
+    .select-box label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mu);margin-bottom:6px}
+    .select-box input,.select-box select{
+      width:100%;min-height:52px;padding:0 14px;font:inherit;font-size:1rem;font-variant-numeric:tabular-nums;
+      color:var(--tx);background:var(--sf2);border:1.5px solid transparent;border-radius:14px;
+      transition:border-color .15s,box-shadow .15s,background .15s;
+    }
+    .select-box input:focus-visible,.select-box select:focus-visible,
+    .mode-tabs button:focus-visible,.age-actions button:focus-visible,.asof summary:focus-visible{
+      outline:none;border-color:var(--ac);box-shadow:0 0 0 4px var(--ring);
+    }
+    .select-box input:focus-visible,.select-box select:focus-visible{background:var(--sf)}
+    .note{font-size:.8rem;color:var(--mu);line-height:1.5;margin-top:10px}
+    .today-badge{display:inline-flex;gap:6px;align-items:center;background:var(--sf2);padding:8px 12px;border-radius:999px;font-size:.85rem;color:var(--tx2)}
+    .today-badge strong{color:var(--tx)}
+    details.asof{margin-top:6px}
+    details.asof summary{
+      cursor:pointer;font-weight:600;color:var(--ac);min-height:44px;display:flex;align-items:center;gap:8px;list-style:none;border-radius:12px;
+    }
+    details.asof summary::-webkit-details-marker{display:none}
+    details.asof summary::before{content:"▸";transition:transform .18s}
+    details.asof[open] summary::before{transform:rotate(90deg)}
+    details.asof .date-selectors{margin-top:8px}
+
+    /* ===== Result hero ===== */
+    .result-hero{
+      color:#fff;border-radius:24px;padding:20px 18px 18px;box-shadow:var(--sh);transition:opacity .2s,filter .2s;
+      background:
+        radial-gradient(90% 100% at 100% 0%,rgba(139,92,246,.5) 0,transparent 60%),
+        linear-gradient(135deg,#1d4ed8,#5b21b6);
+    }
+    html[data-theme="dark"] .result-hero{background:radial-gradient(90% 100% at 100% 0%,rgba(139,92,246,.4) 0,transparent 60%),linear-gradient(135deg,#1e3a8a,#4c1d95)}
+    @media (prefers-color-scheme:dark){
+      html:not([data-theme="light"]) .result-hero{background:radial-gradient(90% 100% at 100% 0%,rgba(139,92,246,.4) 0,transparent 60%),linear-gradient(135deg,#1e3a8a,#4c1d95)}
+    }
+    .rh-label{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.92}
+    .main-age{margin-top:6px}
+    .years-digit{font-size:clamp(4.2rem,20vw,6rem);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;display:inline-block}
+    .age-label{font-size:1.25rem;font-weight:600;opacity:.88;margin-left:4px}
+    .ymd{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .chip{
+      display:inline-flex;align-items:baseline;gap:5px;padding:8px 14px;border-radius:999px;font-size:.95rem;
+      background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);
+      -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    }
+    .chip b{font-size:1.15rem;font-variant-numeric:tabular-nums}
+    .detail-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+    .stat-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 6px;text-align:center}
+    .stat-number{display:block;font-size:clamp(1.05rem,4.6vw,1.45rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+    .stat-lbl{display:block;font-size:.72rem;opacity:.85;margin-top:2px}
+    .bd-wrap{margin-top:16px}
+    .bd-progress{height:8px;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden}
+    .bd-bar{height:100%;width:0;border-radius:999px;background:#fff;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+    .bd-cap{font-size:.82rem;margin-top:8px;opacity:.95}
+
+    /* ===== Info tiles ===== */
+    .bento{display:grid;gap:12px;grid-template-columns:1fr}
+    @media (min-width:600px){.bento{grid-template-columns:1fr 1fr}.bento .wide{grid-column:1/-1}}
+    .tile{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh);color:var(--tx2);font-size:.95rem;line-height:1.55}
+    .tile strong{color:var(--tx)}
+    .tile:empty{display:none}
+    .birthdays .bday-head{font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mu)}
+    .birthdays .bday-date{font-size:1.25rem;font-weight:800;color:var(--tx);margin-top:2px}
+    .birthdays .bday-sub{margin-top:2px}
+    .birthdays .bday-sub b{color:var(--ac);font-size:1.15rem;font-variant-numeric:tabular-nums}
+    .life-stats-title{font-weight:700;color:var(--tx);margin-bottom:10px}
+    .life-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media (min-width:700px){.life-stats-grid{grid-template-columns:repeat(4,1fr)}}
+    .life-stat-item{background:var(--sf2);border-radius:14px;padding:12px 10px;text-align:center}
+    .life-stat-value{font-weight:800;color:var(--tx);font-size:clamp(1rem,4.2vw,1.25rem);font-variant-numeric:tabular-nums;word-break:break-word}
+    .life-stat-label{font-size:.75rem;color:var(--mu);margin-top:2px}
+    .est{opacity:.8}
+    .age-actions{display:flex;gap:10px}
+    .age-actions button{
+      flex:1;min-height:52px;border-radius:14px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;
+      border:1.5px solid var(--ac);background:var(--ac);color:var(--ac-ink);transition:transform .1s,filter .15s;
+    }
+    .age-actions button.alt{background:transparent;color:var(--ac)}
+    .age-actions button:active{transform:scale(.98)}
+
+    .hero h1,.hero p{text-wrap:balance}
+
+
+    /* ===== Phones: keep the age number on the first screen ===== */
+    @media (max-width:599px){
+      .container{padding:10px 12px 8px}
+      .hero{padding:16px 14px;border-radius:22px}
+      .hero-badge{margin-bottom:8px;font-size:.72rem;padding:5px 10px}
+      .hero h1{font-size:1.3rem}
+      .hero p{font-size:.85rem;line-height:1.45;margin-top:8px}
+      .age-wrapper,.input-panel,.result-panel{gap:12px}
+      .date-group{padding:14px}
+      .mode-tabs{margin:10px 0 12px}
+      .asof-group{padding:10px 14px}
+      details.asof summary{min-height:40px}
+      .result-hero{padding:16px 14px 14px}
+    }
+
+    /* ===== Motion (only if the user allows it) ===== */
+    @media (prefers-reduced-motion:no-preference){
+      @keyframes bump{0%{transform:scale(.92);opacity:.6}100%{transform:none;opacity:1}}
+      .years-digit.bump{animation:bump .28s ease-out}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  
+    /* ===== Date difference extras ===== */
+    .grp-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .chip-btn{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--bd);background:var(--sf2);color:var(--ac);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+    .chip-btn:focus-visible,.swap:focus-visible,.opt input:focus-visible,.sticky-res:focus-visible,.addrow input:focus-visible,.addrow select:focus-visible{outline:none;box-shadow:0 0 0 4px var(--ring);border-color:var(--ac)}
+    .conv{font-size:.88rem;color:var(--tx2);margin-top:10px;min-height:1.4em;line-height:1.45}
+    .conv strong{color:var(--tx)}
+    .swap-row{display:flex;justify-content:center}
+    .swap{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--bd);background:var(--sf);color:var(--ac);font:inherit;font-weight:700;cursor:pointer;box-shadow:var(--sh)}
+    .swap:active{transform:scale(.97)}
+    .opt{display:flex;gap:12px;align-items:center;min-height:48px;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:8px 16px;color:var(--tx2);font-size:.95rem;cursor:pointer}
+    .opt input{width:22px;height:22px;accent-color:var(--ac);flex:none}
+    .msg{background:var(--sf);border:1px solid var(--bd);border-left:4px solid var(--warn);border-radius:14px;padding:12px 14px;color:var(--tx);font-size:.93rem;line-height:1.5}
+    .msg[hidden]{display:none}
+    .dd-total{margin-top:6px}
+    .big-days{font-size:clamp(3.6rem,17vw,5.4rem);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;display:inline-block}
+    .big-unit{font-size:1.25rem;font-weight:600;opacity:.88;margin-left:4px}
+    .dd-sub{margin-top:8px;font-size:.95rem;opacity:.95;line-height:1.45}
+    .addrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+    .addrow input,.addrow select{width:100%;min-height:50px;padding:0 14px;font:inherit;font-size:1rem;color:var(--tx);background:var(--sf2);border:1.5px solid transparent;border-radius:14px}
+    .add-out{margin-top:12px;font-size:1.05rem;color:var(--tx)}
+    .add-out b{font-size:1.2rem}
+    .sticky-res{display:none}
+    @media (max-width:919px){
+      .sticky-res.show{display:flex;align-items:center;justify-content:space-between;gap:10px;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;
+        min-height:52px;padding:0 18px;border-radius:999px;background:var(--ac);color:var(--ac-ink);font-weight:700;text-decoration:none;box-shadow:0 10px 30px -8px rgba(0,0,0,.45)}
+      .sticky-res b{font-variant-numeric:tabular-nums;font-size:1.1rem}
+    }
+    .seo{margin:26px 0 8px;color:var(--tx2);line-height:1.7}
+    .seo h2{color:var(--tx);font-size:1.3rem;margin:26px 0 10px;line-height:1.3}
+    .seo p,.seo li{font-size:1rem}
+    .seo ol,.seo ul{margin:8px 0 8px 22px}
+    .seo li{margin:6px 0}
+    .seo a{color:var(--ac);font-weight:600}
+    .seo .ex{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:12px 16px;margin:10px 0;box-shadow:var(--sh)}
+    .seo details{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);margin:10px 0;box-shadow:var(--sh)}
+    .seo summary{cursor:pointer;font-weight:700;color:var(--tx);padding:14px 16px;min-height:48px;list-style:none}
+    .seo summary::-webkit-details-marker{display:none}
+    .seo details[open] summary{border-bottom:1px solid var(--bd)}
+    .seo details p{padding:12px 16px}
+    .related{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+    .related a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--sf);border:1px solid var(--bd);text-decoration:none;color:var(--ac);font-weight:600}
+    .container{padding-bottom:84px}
+  </style>
+  <link rel="canonical" href="https://converter.thenepal.io/calculator/date-difference-calculator">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Date Difference Calculator (BS &amp; AD): Days Between Two Nepali Dates">
+  <meta property="og:description" content="Find the days, weeks, months and years between any two dates in Bikram Sambat (BS) or AD. Works with Nepali dates, counts working days, free on mobile.">
+  <meta property="og:url" content="https://converter.thenepal.io/calculator/date-difference-calculator">
+  <meta property="og:site_name" content="TheNepal.io">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Date Difference Calculator (BS &amp; AD): Days Between Two Nepali Dates">
+  <meta name="twitter:description" content="Find the days, weeks, months and years between any two dates in Bikram Sambat (BS) or AD. Works with Nepali dates, counts working days, free on mobile.">
+  <meta property="og:image" content="https://converter.thenepal.io/assets/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://converter.thenepal.io/assets/og-default.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://converter.thenepal.io/"}, {"@type": "ListItem", "position": 2, "name": "Date Difference Calculator", "item": "https://converter.thenepal.io/calculator/date-difference-calculator"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I find the number of days between two Nepali (BS) dates?", "acceptedAnswer": {"@type": "Answer", "text": "Pick the BS year, month and day for both dates and the calculator subtracts them using the official month lengths for each year from 2000 to 2090 BS. The answer updates as you type, and it also shows the gap in weeks, working days and hours."}}, {"@type": "Question", "name": "Does the calculator count the first and last day?", "acceptedAnswer": {"@type": "Answer", "text": "By default it counts the days that pass between the two dates, so the start day is counted and the end day is not (1 Baishakh to 2 Baishakh is 1 day). Tick “Count the end day too” if you want both dates included, which adds one day."}}, {"@type": "Question", "name": "Can I mix BS and AD dates?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each date has its own BS and AD switch, so you can measure from a BS date to an AD date or the other way round. Switching a date between BS and AD converts it for you."}}, {"@type": "Question", "name": "What are working days here?", "acceptedAnswer": {"@type": "Answer", "text": "Working days are the counted days that are not Saturdays, because Saturday is Nepal's weekly holiday. Public holidays and festival days are not subtracted, so check the Nepal public holiday list if you need an exact office-day count."}}, {"@type": "Question", "name": "Which dates are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Bikram Sambat 2000 to 2090, which is 14 April 1943 to 12 April 2034 in AD. Month lengths come from the same calendar data as the BS to AD converter, and a BS year has either 365 or 366 days."}}, {"@type": "Question", "name": "How are years, months and days worked out?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator adds whole months to the earlier date, then counts the days left over. It shows this once in the AD calendar and once in the BS calendar, because the two calendars have different month lengths and so can give different months and days for the same gap."}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Date Difference Calculator (BS & AD)", "url": "https://converter.thenepal.io/calculator/date-difference-calculator", "description": "Find the days, weeks, months and years between any two dates in Bikram Sambat (BS) or AD. Works with Nepali dates, counts working days, free on mobile.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NPR"}, "publisher": {"@type": "Organization", "name": "TheNepal.io", "url": "https://thenepal.io/"}}</script>
+<link rel="preload" href="/header.html" as="fetch" crossorigin>
+<link rel="preload" href="/footer.html" as="fetch" crossorigin>
+</head>
+<body>
+<div id="header" style="min-height:61px"></div>
+<main class="container" id="calc">
+  <div class="tool-card">
+    <div class="hero">
+      <div class="hero-badge">🗓️ Bikram Sambat • मिति अन्तर क्यालकुलेटर</div>
+      <h1>Date Difference Calculator (BS &amp; AD)<br>दुई मिति बीचको दिन गणना</h1>
+      <p>Find the days, weeks, months and years between any two dates in Bikram Sambat or AD. Mix calendars freely, count working days, and add or subtract days from a date.</p>
+    </div>
+
+    <div class="age-wrapper">
+      <div class="input-panel">
+        <div class="date-group" id="fGroup">
+          <div class="grp-head"><div class="date-title">📅 From date</div><button type="button" class="chip-btn" id="fToday">Today</button></div>
+          <div class="mode-tabs" role="group" aria-label="From date calendar">
+            <button type="button" id="fTabBs" aria-pressed="true">Nepali date (BS)</button>
+            <button type="button" id="fTabAd" aria-pressed="false">English date (AD)</button>
+          </div>
+          <div id="fBsBlock">
+            <div class="date-selectors">
+              <div class="select-box"><label for="fY">Year (BS)</label><input type="number" id="fY" min="2000" max="2090" step="1" inputmode="numeric"></div>
+              <div class="select-box"><label for="fM">Month</label><select id="fM"></select></div>
+              <div class="select-box"><label for="fD">Day</label><input type="number" id="fD" min="1" max="32" inputmode="numeric"></div>
+            </div>
+          </div>
+          <div id="fAdBlock" style="display:none">
+            <div class="select-box"><label for="fAd">Date (AD)</label><input type="date" id="fAd"></div>
+          </div>
+          <div class="conv" id="fConv"></div>
+        </div>
+        <div class="swap-row"><button type="button" class="swap" id="swap" aria-label="Swap the two dates">⇅ Swap dates</button></div>
+        <div class="date-group" id="tGroup">
+          <div class="grp-head"><div class="date-title">🏁 To date</div><button type="button" class="chip-btn" id="tToday">Today</button></div>
+          <div class="mode-tabs" role="group" aria-label="To date calendar">
+            <button type="button" id="tTabBs" aria-pressed="true">Nepali date (BS)</button>
+            <button type="button" id="tTabAd" aria-pressed="false">English date (AD)</button>
+          </div>
+          <div id="tBsBlock">
+            <div class="date-selectors">
+              <div class="select-box"><label for="tY">Year (BS)</label><input type="number" id="tY" min="2000" max="2090" step="1" inputmode="numeric"></div>
+              <div class="select-box"><label for="tM">Month</label><select id="tM"></select></div>
+              <div class="select-box"><label for="tD">Day</label><input type="number" id="tD" min="1" max="32" inputmode="numeric"></div>
+            </div>
+          </div>
+          <div id="tAdBlock" style="display:none">
+            <div class="select-box"><label for="tAd">Date (AD)</label><input type="date" id="tAd"></div>
+          </div>
+          <div class="conv" id="tConv"></div>
+        </div>
+        <label class="opt" for="incl"><input type="checkbox" id="incl"> Count the end day too</label>
+      </div>
+
+      <div class="result-panel" id="resultPanel">
+        <div class="msg" id="msg" role="status" hidden></div>
+        <div class="result-hero" id="resultHero">
+          <div class="rh-label" id="rhLabel">Days between the two dates</div>
+          <div class="dd-total" aria-live="polite"><span class="big-days" id="totalDays">–</span><span class="big-unit" id="unit">days</span></div>
+          <div class="dd-sub" id="ddSub"></div>
+          <div class="detail-stats">
+            <div class="stat-card"><span class="stat-number" id="stWeeks">–</span><span class="stat-lbl">weeks</span></div>
+            <div class="stat-card"><span class="stat-number" id="stWork">–</span><span class="stat-lbl">working days (Sun–Fri)</span></div>
+            <div class="stat-card"><span class="stat-number" id="stHours">–</span><span class="stat-lbl">hours</span></div>
+          </div>
+        </div>
+        <div class="bento">
+          <div class="tile" id="tileAd"></div>
+          <div class="tile" id="tileBs"></div>
+          <div class="tile wide">
+            <div class="life-stats-title">➕ Date after (or before) a number of days</div>
+            <div class="note" style="margin-top:0">Counted from the “From date” above.</div>
+            <div class="addrow">
+              <div class="select-box"><label for="addN">Days</label><input type="number" id="addN" value="100" min="0" max="40000" inputmode="numeric"></div>
+              <div class="select-box"><label for="addDir">Direction</label><select id="addDir"><option value="1">After</option><option value="-1">Before</option></select></div>
+            </div>
+            <div class="add-out" id="addOut"></div>
+          </div>
+        </div>
+        <div class="age-actions"><button type="button" id="copyRes">Copy result</button><button type="button" class="alt" id="shareRes" hidden>Share</button></div>
+        <p class="note" id="fineNote">The start day is counted and the end day is not, unless you tick “Count the end day too”. Working days skip Saturdays only; public holidays are not subtracted.</p>
+      </div>
+    </div>
+  </div>
+
+  <a class="sticky-res" id="stickyRes" href="#resultHero" hidden><span><b id="stickyNum">–</b> days</span><span>See details ↑</span></a>
+
+  <section class="seo" aria-labelledby="how">
+    <h2 id="how">How to find the days between two Nepali dates</h2>
+    <ol>
+      <li>Choose BS or AD for the <strong>From date</strong> and enter it (tap <strong>Today</strong> to fill in today's date).</li>
+      <li>Do the same for the <strong>To date</strong>. The two dates can use different calendars.</li>
+      <li>Read the number of days at the top. Below it are the weeks, working days, hours, and the gap in years, months and days in both the AD and BS calendars.</li>
+      <li>Need a date instead of a gap? Use the “Date after (or before) a number of days” box to add or subtract days from the From date.</li>
+    </ol>
+    <h2>Worked examples</h2>
+    <div class="ex"><strong>A full BS year.</strong> Baishakh 1, 2083 (14 April 2026) to Baishakh 1, 2084 (14 April 2027) is <strong>365 days</strong>, which is 52 weeks and 1 day.</div>
+    <div class="ex"><strong>Three years across a leap day.</strong> Baishakh 1, 2080 (14 April 2023) to Baishakh 1, 2083 (14 April 2026) is <strong>1,096 days</strong>, because 29 February 2024 falls in between.</div>
+    <div class="ex"><strong>One BS month.</strong> Ashwin 1, 2082 (17 September 2025) to Kartik 1, 2082 (18 October 2025) is <strong>31 days</strong>, the length of Ashwin 2082. BS months run 29 to 32 days, so one month is not always the same number of days.</div>
+
+    <h2>Frequently asked questions</h2>
+    <details><summary>How do I find the number of days between two Nepali (BS) dates?</summary><p>Pick the BS year, month and day for both dates and the calculator subtracts them using the official month lengths for each year from 2000 to 2090 BS. The answer updates as you type, and it also shows the gap in weeks, working days and hours.</p></details><details><summary>Does the calculator count the first and last day?</summary><p>By default it counts the days that pass between the two dates, so the start day is counted and the end day is not (1 Baishakh to 2 Baishakh is 1 day). Tick “Count the end day too” if you want both dates included, which adds one day.</p></details><details><summary>Can I mix BS and AD dates?</summary><p>Yes. Each date has its own BS and AD switch, so you can measure from a BS date to an AD date or the other way round. Switching a date between BS and AD converts it for you.</p></details><details><summary>What are working days here?</summary><p>Working days are the counted days that are not Saturdays, because Saturday is Nepal&#x27;s weekly holiday. Public holidays and festival days are not subtracted, so check the Nepal public holiday list if you need an exact office-day count.</p></details><details><summary>Which dates are supported?</summary><p>Bikram Sambat 2000 to 2090, which is 14 April 1943 to 12 April 2034 in AD. Month lengths come from the same calendar data as the BS to AD converter, and a BS year has either 365 or 366 days.</p></details><details><summary>How are years, months and days worked out?</summary><p>The calculator adds whole months to the earlier date, then counts the days left over. It shows this once in the AD calendar and once in the BS calendar, because the two calendars have different month lengths and so can give different months and days for the same gap.</p></details>
+    <h2>Related tools</h2>
+    <div class="related">
+      <a href="/calculator/age-calculator">Nepali Age Calculator</a>
+      <a href="/bs-to-ad/">BS to AD Converter</a>
+      <a href="/ad-to-bs/">AD to BS Converter</a>
+      <a href="/date-converter/">Nepali Date Converter</a>
+      <a href="/today-nepali-date/">Today's Nepali Date</a>
+      <a href="/guide/nepali-months-guide">Nepali Months Guide</a>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+'use strict';
+const BS_TABLE = {
+      2000:[30,32,31,32,31,30,30,30,29,30,29,31],
+      2001:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2002:[31,31,32,32,31,30,30,29,30,29,30,30],
+      2003:[31,32,31,32,31,30,30,30,29,29,30,31],
+      2004:[30,32,31,32,31,30,30,30,29,30,29,31],
+      2005:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2006:[31,31,32,32,31,30,30,29,30,29,30,30],
+      2007:[31,32,31,32,31,30,30,30,29,29,30,31],
+      2008:[31,31,31,32,31,31,29,30,30,29,29,31],
+      2009:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2010:[31,31,32,32,31,30,30,29,30,29,30,30],
+      2011:[31,32,31,32,31,30,30,30,29,29,30,31],
+      2012:[31,31,31,32,31,31,29,30,30,29,30,30],
+      2013:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2014:[31,31,32,32,31,30,30,29,30,29,30,30],
+      2015:[31,32,31,32,31,30,30,30,29,29,30,31],
+      2016:[31,31,31,32,31,31,29,30,30,29,30,30],
+      2017:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2018:[31,32,31,32,31,30,30,29,30,29,30,30],
+      2019:[31,32,31,32,31,30,30,30,29,30,29,31],
+      2020:[31,31,31,32,31,31,30,29,30,29,30,30],
+      2021:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2022:[31,32,31,32,31,30,30,30,29,29,30,30],
+      2023:[31,32,31,32,31,30,30,30,29,30,29,31],
+      2024:[31,31,31,32,31,31,30,29,30,29,30,30],
+      2025:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2026:[31,32,31,32,31,30,30,30,29,29,30,31],
+      2027:[30,32,31,32,31,30,30,30,29,30,29,31],
+      2028:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2029:[31,31,32,31,32,30,30,29,30,29,30,30],
+      2030:[31,32,31,32,31,30,30,30,29,29,30,31],
+      2031:[30,32,31,32,31,30,30,30,29,30,29,31],
+      2032:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2033:[31,31,32,32,31,30,30,29,30,29,30,30],
+      2034:[31,32,31,32,31,30,30,30,29,29,30,31],
+      2035:[30,32,31,32,31,31,29,30,30,29,29,31],
+      2036:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2037:[31,31,32,32,31,30,30,29,30,29,30,30],
+      2038:[31,32,31,32,31,30,30,30,29,29,30,31],
+      2039:[31,31,31,32,31,31,29,30,30,29,30,30],
+      2040:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2041:[31,31,32,32,31,30,30,29,30,29,30,30],
+      2042:[31,32,31,32,31,30,30,30,29,29,30,31],
+      2043:[31,31,31,32,31,31,29,30,30,29,30,30],
+      2044:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2045:[31,32,31,32,31,30,30,29,30,29,30,30],
+      2046:[31,32,31,32,31,30,30,30,29,29,30,31],
+      2047:[31,31,31,32,31,31,30,29,30,29,30,30],
+      2048:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2049:[31,32,31,32,31,30,30,30,29,29,30,30],
+      2050:[31,32,31,32,31,30,30,30,29,30,29,31],
+      2051:[31,31,31,32,31,31,30,29,30,29,30,30],
+      2052:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2053:[31,32,31,32,31,30,30,30,29,29,30,30],
+      2054:[31,32,31,32,31,30,30,30,29,30,29,31],
+      2055:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2056:[31,31,32,31,32,30,30,29,30,29,30,30],
+      2057:[31,32,31,32,31,30,30,30,29,29,30,31],
+      2058:[30,32,31,32,31,30,30,30,29,30,29,31],
+      2059:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2060:[31,31,32,32,31,30,30,29,30,29,30,30],
+      2061:[31,32,31,32,31,30,30,30,29,29,30,31],
+      2062:[30,32,31,32,31,31,29,30,29,30,29,31],
+      2063:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2064:[31,31,32,32,31,30,30,29,30,29,30,30],
+      2065:[31,32,31,32,31,30,30,30,29,29,30,31],
+      2066:[31,31,31,32,31,31,29,30,30,29,29,31],
+      2067:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2068:[31,31,32,32,31,30,30,29,30,29,30,30],
+      2069:[31,32,31,32,31,30,30,30,29,29,30,31],
+      2070:[31,31,31,32,31,31,29,30,30,29,30,30],
+      2071:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2072:[31,32,31,32,31,30,30,29,30,29,30,30],
+      2073:[31,32,31,32,31,30,30,30,29,29,30,31],
+      2074:[31,31,31,32,31,31,30,29,30,29,30,30],
+      2075:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2076:[31,32,31,32,31,30,30,30,29,29,30,30],
+      2077:[31,32,31,32,31,30,30,30,29,30,29,31],
+      2078:[31,31,31,32,31,31,30,29,30,29,30,30],
+      2079:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2080:[31,32,31,32,31,30,30,30,29,29,30,30],
+      2081:[31,32,31,32,31,30,30,30,29,30,29,31],
+      2082:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2083:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2084:[31,31,32,31,31,30,30,30,29,30,30,30],
+      2085:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2086:[31,31,32,32,31,30,30,29,30,29,30,30],
+      2087:[31,32,31,32,31,30,30,30,29,29,30,31],
+      2088:[31,31,31,32,31,31,29,30,30,29,30,30],
+      2089:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2090:[31,31,32,32,31,30,30,29,30,29,30,30]
+    };
+const BS_MIN_YEAR = 2000, BS_MAX_YEAR = 2090;
+function getBSMonthDays(bsYear, bsMonth) {
+      const row = BS_TABLE[bsYear];
+      return row ? row[bsMonth - 1] : 30;
+    }
+
+    function bsToAbsolute(bsYear, bsMonth, bsDay) {
+      let total = 0;
+      for (let y = 2000; y < bsYear; y++) {
+        for (let m = 1; m <= 12; m++) {
+          total += getBSMonthDays(y, m);
+        }
+      }
+      for (let m = 1; m < bsMonth; m++) {
+        total += getBSMonthDays(bsYear, m);
+      }
+      total += (bsDay - 1);
+      return total;
+    }
+
+    function absoluteToBs(absDays) {
+      let targetYear = 2000;
+      let yGuard = 0;
+      while (yGuard++ < 400) {
+        let daysInYear = 0;
+        for (let m = 1; m <= 12; m++) daysInYear += getBSMonthDays(targetYear, m);
+        if (absDays < daysInYear) break;
+        absDays -= daysInYear;
+        targetYear++;
+      }
+      let targetMonth = 1;
+      while (targetMonth <= 12) {
+        let monthDays = getBSMonthDays(targetYear, targetMonth);
+        if (absDays < monthDays) break;
+        absDays -= monthDays;
+        targetMonth++;
+      }
+      let targetDay = absDays + 1;
+      return { year: targetYear, month: targetMonth, day: targetDay };
+    }
+
+    
+const BASE = Date.UTC(1943, 3, 14);           // 2000-01-01 BS = 1943-04-14 AD (a Wednesday)
+const MS = 86400000;
+const MN = ["Baishakh","Jestha","Ashadh","Shrawan","Bhadra","Ashwin","Kartik","Mangsir","Poush","Magh","Falgun","Chaitra"];
+const MNE = ["बैशाख","जेठ","असार","श्रावण","भाद्र","असोज","कार्तिक","मंसिर","पौष","माघ","फाल्गुन","चैत्र"];
+const WD = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const AM = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const $ = id => document.getElementById(id);
+const MAX_ABS = bsToAbsolute(BS_MAX_YEAR, 12, getBSMonthDays(BS_MAX_YEAR, 12));
+const wdOf = abs => (3 + abs % 7 + 7) % 7;
+const adOf = abs => { const d = new Date(BASE + abs * MS); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() }; };
+const adAbs = (y, m, d) => Math.round((Date.UTC(y, m - 1, d) - BASE) / MS);
+const iso = a => a.y + '-' + String(a.m).padStart(2, '0') + '-' + String(a.d).padStart(2, '0');
+const fmtAd = a => a.d + ' ' + AM[a.m - 1] + ' ' + a.y;
+const fmtBs = b => MN[b.month - 1] + ' ' + b.day + ', ' + b.year;
+const nf = n => n.toLocaleString('en-US');
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+function todayAbs() {
+  const nst = new Date(Date.now() + (5 * 60 + 45) * 60000);
+  return adAbs(nst.getUTCFullYear(), nst.getUTCMonth() + 1, nst.getUTCDate());
+}
+const AD_MIN = iso(adOf(0)), AD_MAX = iso(adOf(MAX_ABS));
+
+const G = {};
+['f', 't'].forEach(p => {
+  G[p] = { mode: 'bs', y: $(p + 'Y'), m: $(p + 'M'), d: $(p + 'D'), ad: $(p + 'Ad'), conv: $(p + 'Conv') };
+  MN.forEach((n, i) => { const o = document.createElement('option'); o.value = i + 1; o.textContent = n + ' (' + MNE[i] + ')'; G[p].m.appendChild(o); });
+  G[p].ad.min = AD_MIN; G[p].ad.max = AD_MAX;
+});
+
+// Read one date: returns {abs} or {err}
+function read(p) {
+  const g = G[p], label = p === 'f' ? 'From' : 'To';
+  if (g.mode === 'ad') {
+    const v = g.ad.value;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return { err: label + ' date: pick an AD date.' };
+    const [y, m, d] = v.split('-').map(Number);
+    const abs = adAbs(y, m, d);
+    if (abs < 0 || abs > MAX_ABS) return { err: label + ' date: AD dates from ' + fmtAd(adOf(0)) + ' to ' + fmtAd(adOf(MAX_ABS)) + ' are supported.' };
+    return { abs };
+  }
+  const ys = g.y.value.trim(), ds = g.d.value.trim();
+  if (!/^\d{4}$/.test(ys)) return { err: label + ' date: enter a 4-digit BS year (' + BS_MIN_YEAR + '–' + BS_MAX_YEAR + ').' };
+  const y = +ys, m = +g.m.value;
+  if (y < BS_MIN_YEAR || y > BS_MAX_YEAR) return { err: label + ' date: BS year must be between ' + BS_MIN_YEAR + ' and ' + BS_MAX_YEAR + '.' };
+  const dim = getBSMonthDays(y, m);
+  if (!/^\d{1,2}$/.test(ds) || +ds < 1 || +ds > dim) return { err: label + ' date: ' + MN[m - 1] + ' ' + y + ' has ' + dim + ' days. Enter a day from 1 to ' + dim + '.' };
+  return { abs: bsToAbsolute(y, m, +ds) };
+}
+function writeDate(p, abs) {
+  const g = G[p], b = absoluteToBs(abs);
+  g.y.value = b.year; g.m.value = b.month; g.d.value = b.day; g.ad.value = iso(adOf(abs));
+}
+function setMode(p, mode) {
+  const g = G[p], cur = read(p);
+  g.mode = mode;
+  $(p + 'BsBlock').style.display = mode === 'bs' ? '' : 'none';
+  $(p + 'AdBlock').style.display = mode === 'ad' ? '' : 'none';
+  $(p + 'TabBs').setAttribute('aria-pressed', String(mode === 'bs'));
+  $(p + 'TabAd').setAttribute('aria-pressed', String(mode === 'ad'));
+  if (cur.abs !== undefined) writeDate(p, cur.abs);   // carry the date over to the other calendar
+  run();
+}
+
+// Whole months from a to b, then leftover days. Works for both calendars via helpers.
+function ymd(a, b, cal) {          // a,b = abs, a <= b
+  const A = cal.parts(a), B = cal.parts(b);
+  let mTot = (B.y - A.y) * 12 + (B.m - A.m);
+  if (B.d < A.d) mTot--;
+  if (mTot < 0) mTot = 0;
+  const anchor = cal.add(A, mTot);
+  return { y: Math.floor(mTot / 12), m: mTot % 12, d: b - anchor };
+}
+const AD_CAL = {
+  parts: abs => { const a = adOf(abs); return { y: a.y, m: a.m, d: a.d }; },
+  add: (A, n) => {
+    const t = A.y * 12 + (A.m - 1) + n, y = Math.floor(t / 12), m = t % 12;
+    const dim = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return adAbs(y, m + 1, Math.min(A.d, dim));
+  }
+};
+const BS_CAL = {
+  parts: abs => { const b = absoluteToBs(abs); return { y: b.year, m: b.month, d: b.day }; },
+  add: (A, n) => {
+    const t = A.y * 12 + (A.m - 1) + n, y = Math.floor(t / 12), m = t % 12 + 1;
+    return bsToAbsolute(y, m, Math.min(A.d, getBSMonthDays(y, m)));
+  }
+};
+const ymdText = r => [r.y && plural(r.y, 'year'), r.m && plural(r.m, 'month'), (r.d || (!r.y && !r.m)) && plural(r.d, 'day')].filter(Boolean).join(', ');
+
+let lastText = '';
+function showErr(text) {
+  const m = $('msg');
+  m.textContent = text; m.hidden = false;
+  $('resultPanel').classList.add('stale');
+}
+function dateLine(abs) {
+  return '<strong>' + WD[wdOf(abs)] + '</strong> · ' + fmtBs(absoluteToBs(abs)) + ' BS = ' + fmtAd(adOf(abs)) + ' AD';
+}
+function run() {
+  const f = read('f'), t = read('t');
+  ['f', 't'].forEach(p => { const r = p === 'f' ? f : t; G[p].conv.innerHTML = r.abs !== undefined ? dateLine(r.abs) : ''; });
+  if (f.err || t.err) { showErr(f.err || t.err); setSticky(null); updateAdd(f); return; }
+  $('msg').hidden = true; $('resultPanel').classList.remove('stale');
+  const incl = $('incl').checked;
+  const lo = Math.min(f.abs, t.abs), hi = Math.max(f.abs, t.abs);
+  const total = hi - lo + (incl ? 1 : 0);
+  const end = hi + (incl ? 1 : 0);
+  const ad = ymd(lo, end, AD_CAL), bs = ymd(lo, end, BS_CAL);
+  let work = 0;
+  for (let a = lo; a < lo + total; a++) if (wdOf(a) !== 6) work++;
+  const wk = Math.floor(total / 7), rd = total % 7;
+  $('totalDays').textContent = nf(total);
+  $('unit').textContent = total === 1 ? 'day' : 'days';
+  $('rhLabel').textContent = incl ? 'Days between (end day included)' : 'Days between the two dates';
+  $('ddSub').textContent = f.abs > t.abs ? 'The “To” date is earlier than the “From” date, so this is the gap going backwards.'
+    : (total === 0 ? 'Both dates are the same day.' : ymdText(ad) + ' (AD calendar)');
+  $('stWeeks').textContent = wk + (rd ? 'w ' + rd + 'd' : '');
+  $('stWork').textContent = nf(work);
+  $('stHours').textContent = nf(total * 24);
+  $('tileAd').innerHTML = '<div class="bday-head" style="font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mu)">In the AD calendar</div><div style="font-size:1.15rem;font-weight:800;color:var(--tx);margin-top:2px">' + ymdText(ad) + '</div><div style="margin-top:2px">' + nf(total) + ' days in total</div>';
+  $('tileBs').innerHTML = '<div class="bday-head" style="font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mu)">In the BS calendar</div><div style="font-size:1.15rem;font-weight:800;color:var(--tx);margin-top:2px">' + ymdText(bs) + '</div><div style="margin-top:2px">Months follow BS month lengths (29–32 days)</div>';
+  lastText = 'From ' + fmtBs(absoluteToBs(f.abs)) + ' BS (' + fmtAd(adOf(f.abs)) + ') to ' + fmtBs(absoluteToBs(t.abs)) + ' BS (' + fmtAd(adOf(t.abs)) + '): ' + nf(total) + ' days = ' + ymdText(ad) + (incl ? ' [end day included]' : '') + '. converter.thenepal.io/calculator/date-difference-calculator';
+  setSticky(nf(total));
+  updateAdd(f);
+}
+function updateAdd(f) {
+  const out = $('addOut');
+  if (!f || f.abs === undefined) { out.textContent = ''; return; }
+  const raw = $('addN').value.trim();
+  if (!/^\d{1,5}$/.test(raw) || +raw > 40000) { out.textContent = 'Enter a number of days from 0 to 40000.'; return; }
+  const abs = f.abs + (+$('addDir').value) * (+raw);
+  if (abs < 0 || abs > MAX_ABS) { out.textContent = 'That date falls outside the supported range (' + BS_MIN_YEAR + '–' + BS_MAX_YEAR + ' BS).'; return; }
+  out.innerHTML = '<b>' + WD[wdOf(abs)] + '</b>, ' + fmtBs(absoluteToBs(abs)) + ' BS<br>' + fmtAd(adOf(abs)) + ' AD';
+}
+// phone: floating "result" pill while the result card is off-screen
+let heroVisible = true, stickyNum = null;
+function setSticky(n) {
+  stickyNum = n;
+  const s = $('stickyRes');
+  if (n === null) { s.hidden = true; s.classList.remove('show'); return; }
+  $('stickyNum').textContent = n;
+  s.hidden = false; s.classList.toggle('show', !heroVisible);
+}
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; if (stickyNum !== null) $('stickyRes').classList.toggle('show', !heroVisible); }).observe($('resultHero'));
+}
+
+// events
+['f', 't'].forEach(p => {
+  const g = G[p];
+  [g.y, g.m, g.d, g.ad].forEach(el => el.addEventListener('input', run));
+  $(p + 'TabBs').addEventListener('click', () => setMode(p, 'bs'));
+  $(p + 'TabAd').addEventListener('click', () => setMode(p, 'ad'));
+  $(p + 'Today').addEventListener('click', () => { writeDate(p, todayAbs()); run(); });
+});
+$('incl').addEventListener('change', run);
+$('addN').addEventListener('input', run);
+$('addDir').addEventListener('change', run);
+$('swap').addEventListener('click', () => {
+  const f = read('f'), t = read('t');
+  const fm = G.f.mode, tm = G.t.mode;
+  if (f.abs === undefined || t.abs === undefined) return;
+  setModeQuiet('f', tm); setModeQuiet('t', fm);
+  writeDate('f', t.abs); writeDate('t', f.abs); run();
+});
+function setModeQuiet(p, mode) {
+  G[p].mode = mode;
+  $(p + 'BsBlock').style.display = mode === 'bs' ? '' : 'none';
+  $(p + 'AdBlock').style.display = mode === 'ad' ? '' : 'none';
+  $(p + 'TabBs').setAttribute('aria-pressed', String(mode === 'bs'));
+  $(p + 'TabAd').setAttribute('aria-pressed', String(mode === 'ad'));
+}
+const copyBtn = $('copyRes'), shareBtn = $('shareRes');
+copyBtn.addEventListener('click', async () => {
+  if (!lastText) return;
+  try { await navigator.clipboard.writeText(lastText); copyBtn.textContent = 'Copied ✓'; }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = lastText; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); copyBtn.textContent = 'Copied ✓'; } catch (e2) { copyBtn.textContent = 'Copy failed'; } ta.remove();
+  }
+  setTimeout(() => copyBtn.textContent = 'Copy result', 1800);
+});
+if (navigator.share) { shareBtn.hidden = false; shareBtn.addEventListener('click', () => { if (lastText) navigator.share({ text: lastText }).catch(() => {}); }); }
+
+// defaults: From = today, To = next Baishakh 1 (days until the Nepali New Year)
+(function init() {
+  const t = todayAbs(), b = absoluteToBs(Math.min(Math.max(t, 0), MAX_ABS));
+  const ny = b.year + 1 <= BS_MAX_YEAR ? bsToAbsolute(b.year + 1, 1, 1) : t;
+  writeDate('f', Math.min(Math.max(t, 0), MAX_ABS)); writeDate('t', ny);
+  run();
+})();
+
+})();
+</script>
+<script src="/sw-register.js" defer></script>
+<div id="footer"></div>
+<script src="/components.js"></script>
+</body>
+</html>
