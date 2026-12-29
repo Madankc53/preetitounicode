@@ -126,7 +126,9 @@ def make_draft(slug, year, out=None, holiday_confirmed=False):
     # 1. composite date strings (old -> new), most specific first
     for (kn, ov), (_, nv) in zip(forms(old), forms(new)):
         if ov != nv:
-            s = re.sub(r'(?<![\w])' + re.escape(ov) + r'(?![\w])', nv, s)
+            # ISO dates are followed by "T00:00:00+05:45" in the countdown script, so only digits may not touch them
+            pat = (r'(?<!\d)' + re.escape(ov) + r'(?!\d)') if kn == 'iso' else (r'(?<![\w])' + re.escape(ov) + r'(?![\w])')
+            s = re.sub(pat, nv, s)
     # 2. weekday phrases tied to the date ("falls on a Monday")
     s = re.sub(r'\b(falls on a|is on a|it is on a|on a) ' + WD[old['dt'].weekday()] + r'\b',
                lambda m: f"{m.group(1)} {WD[new['dt'].weekday()]}", s)
@@ -167,6 +169,11 @@ def make_draft(slug, year, out=None, holiday_confirmed=False):
             return '<!--REVIEW: check holiday / weekday wording for the new year-->' + m.group(0)
         return m.group(0)
     s = re.sub(r'<(p|dd|li|summary)\b[^>]*>(?:(?!</\1>).)*</\1>', mark, s, flags=re.S)
+    # self-check: the countdown target, JSON-LD dates and visible date must all be the new date
+    iso = new['dt'].isoformat()
+    bad = [x for x in re.findall(r'(?:new Date\("|"startDate": "|"endDate": ")(\d{4}-\d\d-\d\d)', s) if x != iso]
+    if bad or iso not in s:
+        sys.exit(f'{slug} {year}: ERROR date self-check failed (expected {iso}, found {bad or "none"}). Not written.')
     dest = out or page_path(year, slug)
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, 'w', encoding='utf8').write(s)
