@@ -43,7 +43,7 @@
     return out;
   }
 
-  function convert(text) {
+  function convertRaw(text) {
     var s = String(text == null ? '' : text).replace(/[‌‍]/g, '');
     var chars = Array.from(s), out = '', i = 0;
     while (i < chars.length) {
@@ -76,11 +76,47 @@
         while (i < chars.length && (MARK[chars[i]] || MATRA[chars[i]])) { out += MARK[chars[i]] || MATRA[chars[i]]; i++; }
         continue;
       }
+      if (ch === '.' || ch === '(' || ch === ')') {
+        // ASCII . ( ) are Preeti punctuation keys only when they belong to Nepali text
+        out += devNear(chars, i) ? PUNCT[ch] : ch; i++; continue;
+      }
       out += DIGIT[ch] !== undefined ? DIGIT[ch] : PUNCT[ch] !== undefined ? PUNCT[ch] : ch;
       i++;
     }
     return out;
   }
-  var api = { convert: convert };
+  var isDev = function (c) { return !!c && c >= '\u0900' && c <= '\u097F'; };
+  function devNear(chars, i) {
+    var a = i - 1, b = i + 1;
+    while (a >= 0 && /\s/.test(chars[a])) a--;
+    while (b < chars.length && /\s/.test(chars[b])) b++;
+    return isDev(chars[a]) || isDev(chars[b]);
+  }
+  // English text inside a Nepali document is kept as typed: URLs, e-mail addresses,
+  // numbers or words joined by . or , (5.50, example.com, e.g.) and Latin-only (brackets).
+  var KEEP = /(https?:\/\/[^\s\u0900-\u097F]+|www\.[^\s\u0900-\u097F]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+|\([A-Za-z0-9][A-Za-z0-9 .,'\/&:+-]*\)|[A-Za-z0-9]+(?:[.,][A-Za-z0-9]+)+)/;
+  var WORD = /([A-Za-z0-9][A-Za-z0-9'\u2019]*)/;
+  // Split text into runs: latin:true runs are English (kept as typed), the rest is Nepali and converted.
+  function segments(text) {
+    var s = String(text == null ? '' : text), res = [], parts = s.split(KEEP);
+    for (var k = 0; k < parts.length; k++) {
+      if (!parts[k]) continue;
+      if (k % 2) { res.push({ text: parts[k], out: parts[k], latin: true }); continue; }
+      var w = parts[k].split(WORD);
+      for (var j = 0; j < w.length; j++) {
+        if (!w[j]) continue;
+        if (j % 2) res.push({ text: w[j], out: w[j], latin: true });
+        else res.push({ text: w[j], out: convertRaw(w[j]), latin: false });
+      }
+    }
+    return res;
+  }
+  function convert(text, opts) {
+    if (opts && opts.keepLatin === false) return convertRaw(text);
+    var segs = segments(text), out = '';
+    for (var k = 0; k < segs.length; k++) out += segs[k].out;
+    return out;
+  }
+  var api = { convert: convert, segments: segments };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PreetiU2P = api;
 })(typeof self !== 'undefined' ? self : this);
