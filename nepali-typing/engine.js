@@ -13,13 +13,212 @@
   var MARK = { 'M': 'ं', '~': 'ँ', 'H': 'ः' };
   var HAL = '्';
 
+  // Everyday spellings people type (nepal, sarkar, namaste) that strict phonetic rules read differently.
+  // Only whole words match, so any other spelling still follows the phonetic scheme.
+  var COMMON = {
+    "bhasa":"भाषा",
+    "bishwas":"विश्वास",
+    "dhanyabaad":"धन्यवाद",
+    "gharma":"घरमा",
+    "khusi":"खुशी",
+    "nam":"नाम",
+    "nepalko":"नेपालको",
+    "nepalma":"नेपालमा",
+    "pyar":"प्यार",
+    "samjhana":"सम्झना",
+    "school":"स्कुल",
+    "shanti":"शान्ति",
+    "subhaprabhat":"शुभप्रभात",
+    "subharatri":"शुभरात्रि",
+    "varsha":"वर्ष",
+    "aama":"आमा",
+    "aath":"आठ",
+    "adalat":"अदालत",
+    "aja":"आज",
+    "arthik":"आर्थिक",
+    "aspatal":"अस्पताल",
+    "aunu":"आउनु",
+    "aushadhi":"औषधि",
+    "baba":"बाबा",
+    "bahini":"बहिनी",
+    "bajar":"बजार",
+    "bank":"बैंक",
+    "barsa":"वर्ष",
+    "beluka":"बेलुका",
+    "bhai":"भाइ",
+    "bhasha":"भाषा",
+    "bhat":"भात",
+    "bihana":"बिहान",
+    "biralo":"बिरालो",
+    "biratnagar":"विराटनगर",
+    "birgunj":"वीरगञ्ज",
+    "bus":"बस",
+    "butwal":"बुटवल",
+    "buwa":"बुवा",
+    "char":"चार",
+    "chara":"चरा",
+    "chhan":"छन्",
+    "chitwan":"चितवन",
+    "chiya":"चिया",
+    "chora":"छोरा",
+    "chori":"छोरी",
+    "dai":"दाइ",
+    "dashai":"दशैं",
+    "dashain":"दशैं",
+    "dhanyabad":"धन्यवाद",
+    "dhanyawad":"धन्यवाद",
+    "dharan":"धरान",
+    "didi":"दिदी",
+    "doctor":"डाक्टर",
+    "dokan":"पसल",
+    "dudh":"दूध",
+    "dui":"दुई",
+    "dukha":"दुःख",
+    "gadi":"गाडी",
+    "gai":"गाई",
+    "ganatantra":"गणतन्त्र",
+    "garnuhos":"गर्नुहोस्",
+    "gaun":"गाउँ",
+    "gaunpalika":"गाउँपालिका",
+    "ghoda":"घोडा",
+    "hajar":"हजार",
+    "hami":"हामी",
+    "hamro":"हाम्रो",
+    "hapta":"हप्ता",
+    "hawa":"हावा",
+    "hetauda":"हेटौंडा",
+    "himal":"हिमाल",
+    "holi":"होली",
+    "huncha":"हुन्छ",
+    "itihas":"इतिहास",
+    "janakpur":"जनकपुर",
+    "jangal":"जङ्गल",
+    "jilla":"जिल्ला",
+    "jindagi":"जिन्दगी",
+    "jungle":"जङ्गल",
+    "kabita":"कविता",
+    "kaha":"कहाँ",
+    "kaksha":"कक्षा",
+    "kanun":"कानून",
+    "kasari":"कसरी",
+    "kasle":"कसले",
+    "katha":"कथा",
+    "kathmandu":"काठमाडौं",
+    "katmandu":"काठमाडौं",
+    "kehi":"केही",
+    "kei":"केही",
+    "khana":"खाना",
+    "khanu":"खानु",
+    "khushi":"खुशी",
+    "kitab":"किताब",
+    "kripaya":"कृपया",
+    "lakh":"लाख",
+    "lalitpur":"ललितपुर",
+    "lhosar":"ल्होसार",
+    "loktantra":"लोकतन्त्र",
+    "maf":"माफ",
+    "mahina":"महिना",
+    "malai":"मलाई",
+    "mantralaya":"मन्त्रालय",
+    "mantri":"मन्त्री",
+    "matra":"मात्र",
+    "maya":"माया",
+    "mitho":"मिठो",
+    "nadi":"नदी",
+    "nagarpalika":"नगरपालिका",
+    "naya":"नयाँ",
+    "nepal":"नेपाल",
+    "nepali":"नेपाली",
+    "nirvachan":"निर्वाचन",
+    "nurse":"नर्स",
+    "nyaya":"न्याय",
+    "paanch":"पाँच",
+    "paani":"पानी",
+    "padhnu":"पढ्नु",
+    "pahad":"पहाड",
+    "paisa":"पैसा",
+    "parivar":"परिवार",
+    "pariwar":"परिवार",
+    "patrika":"पत्रिका",
+    "pokhara":"पोखरा",
+    "prabidhi":"प्रविधि",
+    "pradhanmantri":"प्रधानमन्त्री",
+    "prahari":"प्रहरी",
+    "pulis":"प्रहरी",
+    "rajdhani":"राजधानी",
+    "rajniti":"राजनीति",
+    "ramailo":"रमाइलो",
+    "ramro":"राम्रो",
+    "rashtriya":"राष्ट्रिय",
+    "rastra":"राष्ट्र",
+    "rastriya":"राष्ट्रिय",
+    "rat":"रात",
+    "rupaiya":"रुपैयाँ",
+    "sadak":"सडक",
+    "sadhai":"सधैं",
+    "sahar":"शहर",
+    "sahitya":"साहित्य",
+    "samachar":"समाचार",
+    "samaj":"समाज",
+    "samajik":"सामाजिक",
+    "sambidhan":"संविधान",
+    "samvidhan":"संविधान",
+    "sanchar":"सञ्चार",
+    "sano":"सानो",
+    "sansad":"संसद",
+    "sanskriti":"संस्कृति",
+    "sanvidhan":"संविधान",
+    "sapana":"सपना",
+    "sarkar":"सरकार",
+    "sathi":"साथी",
+    "sayau":"सयौं",
+    "sena":"सेना",
+    "shiksha":"शिक्षा",
+    "shikshya":"शिक्षा",
+    "shubhakamana":"शुभकामना",
+    "sthaniya":"स्थानीय",
+    "subha":"शुभ",
+    "subhakamana":"शुभकामना",
+    "suchana":"सूचना",
+    "swagat":"स्वागत",
+    "swastha":"स्वास्थ्य",
+    "swasthya":"स्वास्थ्य",
+    "tapai":"तपाईं",
+    "tapaiko":"तपाईंको",
+    "tapailai":"तपाईंलाई",
+    "tarai":"तराई",
+    "tarkari":"तरकारी",
+    "tesaile":"त्यसैले",
+    "thik":"ठीक",
+    "thulo":"ठूलो",
+    "tihar":"तिहार",
+    "timi":"तिमी",
+    "timile":"तिमीले",
+    "tyaha":"त्यहाँ",
+    "uni":"उनी",
+    "vidyalaya":"विद्यालय",
+    "vidyarthi":"विद्यार्थी",
+    "vikas":"विकास",
+    "yaha":"यहाँ"
+  };
+
+  // A word typed with long vowels (sarkaar, maaf) also matches its short spelling in the list.
+  function commonLookup(w) {
+    if (!/^[A-Za-z]+$/.test(w)) return null;
+    var lw = w.toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(COMMON, lw)) return COMMON[lw];
+    var sh = lw.replace(/([aeiou])\1+/g, '$1');
+    return sh !== lw && Object.prototype.hasOwnProperty.call(COMMON, sh) ? COMMON[sh] : null;
+  }
+
   function starts(s, i, tok) { return s.substr(i, tok.length) === tok; }
   function findCons(s, i) { for (var k = 0; k < CONS.length; k++) if (starts(s, i, CONS[k][0])) return CONS[k]; return null; }
   function findVow(s, i) { for (var k = 0; k < VOW.length; k++) if (starts(s, i, VOW[k][0])) return VOW[k]; return null; }
 
   function digits(str) { return str.replace(/[0-9]/g, function (d) { return String.fromCharCode(0x966 + (+d)); }); }
 
-  function word(w) {
+  function word(w, useCommon) {
+    if (useCommon !== false) { var cw = commonLookup(w); if (cw) return cw; }
     // A capitalised name such as "Nepal" or "Ram" is read as lowercase.
     if (/^[A-Z][a-z]+$/.test(w)) w = w.charAt(0).toLowerCase() + w.slice(1);
     var out = '', i = 0, prevVowelOrStart = true;
@@ -46,7 +245,7 @@
   function convert(text, opts) {
     opts = opts || {};
     var useDigits = opts.digits !== false;
-    var res = '', i = 0, s = String(text == null ? '' : text);
+    var common = opts.common !== false, res = '', i = 0, s = String(text == null ? '' : text);
     while (i < s.length) {
       var ch = s.charAt(i);
       if (ch === '{') { // literal block
@@ -55,7 +254,7 @@
       }
       if (/[A-Za-z_~]/.test(ch)) {
         var j2 = i; while (j2 < s.length && /[A-Za-z_~]/.test(s.charAt(j2))) j2++;
-        res += word(s.slice(i, j2)); i = j2; continue;
+        res += word(s.slice(i, j2), common); i = j2; continue;
       }
       if (/[0-9]/.test(ch)) {
         var j3 = i; while (j3 < s.length && /[0-9.]/.test(s.charAt(j3)) && !(s.charAt(j3) === '.' && !/[0-9]/.test(s.charAt(j3 + 1) || ''))) j3++;

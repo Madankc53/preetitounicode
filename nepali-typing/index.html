@@ -165,6 +165,7 @@ table.map td:last-child,table.map th:last-child{text-align:left}
 <tr><td><code>.</code></td><td class="dev">। (danda); a dot between digits stays a dot</td></tr>
 <tr><td><code>{text}</code></td><td class="dev">text inside curly braces is left as typed</td></tr>
   </tbody></table>
+  <div class="note"><p><strong>Common words work as you spell them.</strong> About 180 everyday words, such as <code>nepal</code>, <code>sarkar</code>, <code>namaste</code>, <code>dhanyabad</code> and <code>kathmandu</code>, are recognised, including the long-vowel spellings <code>sarkaar</code> and <code>maaf</code>. Every other word follows the sound rules above.</p></div>
   <div class="note"><p><strong>Check your spelling.</strong> Phonetic typing cannot know which spelling you mean, for example short or long vowels and ङ/ं. Read the result before you use it in a form, letter or document.</p></div>
   <h2>Related tools</h2>
   <div class="pills">
@@ -190,7 +191,7 @@ table.map td:last-child,table.map th:last-child{text-align:left}
   var SP={"nepali":"nepaalI","nepal":"nepaal","nepalma":"nepaalamaa","nepalko":"nepaalako","pani":"paanI","ramro":"raamro","samjhana":"samjhanaa","sarkar":"sarakaar","sathi":"saathI","bahini":"bahinI","khusi":"khushI","jindagi":"jindagI","tapai":"tapaaIM","dai":"daaju","thik":"ThIk","subha":"shubha","subhakamana":"shubhakaamanaa","subhaprabhat":"shubhaprabhaat","subharatri":"shubharaatri","kitab":"kitaab","dhanyabad":"dhanyawaad","dhanyabaad":"dhanyawaad","kathmandu":"kaaThamaaDauM","swagat":"swaagat","parivar":"parivaar","pariwar":"parivaar","bishwas":"vishwaas","pyar":"pyaar","maya":"maayaa","bhat":"bhaat","nam":"naam","kam":"kaam","aja":"aaja","timi":"timI","uni":"unI","kasari":"kasarI","yaha":"yahaa~","tyaha":"tyahaa~","kaha":"kahaa~","gaun":"gaau~","shanti":"shaanti","shiksha":"shikShaa","bhasa":"bhaaShaa","bhasha":"bhaaShaa","mahina":"mahinaa","rat":"raat","paisa":"paisaa","varsha":"varSha","gharma":"gharamaa","rupaiya":"rupaiyaa~","vidyarthi":"vidyaarthI","school":"skul"},spell=document.getElementById('spell');
   function hints(){
     var seen={},out=[],m=src.value.match(/[a-z]+/g)||[];
-    m.forEach(function(w){var b=SP[w];if(b&&!seen[w]){seen[w]=1;out.push([w,b]);}});
+    m.forEach(function(w){var b=SP[w];if(b&&!seen[w]&&NepaliTyping.convert(w,{digits:false})!==NepaliTyping.convert(b,{common:false,digits:false})){seen[w]=1;out.push([w,b]);}});
     spell.textContent='';
     if(!out.length){spell.style.display='none';return;}
     spell.style.display='';
