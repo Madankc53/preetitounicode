@@ -17,7 +17,7 @@ html[data-theme="dark"] .nh{--bg:#0f172a;--bg2:#1e293b;--tx:#f1f5f9;--tx2:#cbd5e
 .nh-logo b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .nh-logo small{display:block;font-size:11.5px;color:var(--ac);font-weight:600}
 .nh-search{position:relative;flex:1;max-width:420px}
-.nh-search input{width:100%;height:40px;padding:0 64px 0 14px;border:1px solid var(--bd);border-radius:20px;background:var(--bg2);color:var(--tx);font-size:15px}
+.nh-search input{width:100%;height:40px;padding:0 76px 0 14px;border:1px solid var(--bd);border-radius:20px;background:var(--bg2);color:var(--tx);font-size:15px}
 .nh-search input::placeholder{color:var(--mu)}
 .nh-search input:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px var(--hl)}
 .nh-kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--mu);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;pointer-events:none;background:var(--bg)}
@@ -71,7 +71,7 @@ html[data-theme="dark"] .nh{--bg:#0f172a;--bg2:#1e293b;--tx:#f1f5f9;--tx2:#cbd5e
     <a class="nh-logo" href="/" aria-label="TheNepal.io home"><i aria-hidden="true">🛠️</i><span><b>TheNepal.io</b><small>Nepali Calendar &amp; Tools</small></span></a>
 
     <div class="nh-search" role="search">
-      <input id="nh-q" type="search" placeholder="Search tools, dates, festivals…" autocomplete="off" spellcheck="false" role="combobox" aria-label="Search this site" aria-expanded="false" aria-controls="nh-list" aria-autocomplete="list">
+      <input id="nh-q" type="search" placeholder="Search tools, dates…" autocomplete="off" spellcheck="false" role="combobox" aria-label="Search this site" aria-expanded="false" aria-controls="nh-list" aria-autocomplete="list">
       <span class="nh-kbd" id="nh-kbd">/</span>
       <ul class="nh-list" id="nh-list" role="listbox" hidden></ul>
       <span class="nh-sr" id="nh-status" aria-live="polite"></span>
@@ -380,7 +380,9 @@ html[data-theme="dark"] .nh{--bg:#0f172a;--bg2:#1e293b;--tx:#f1f5f9;--tx2:#cbd5e
   }
   var base=new URL(AUTO.sitemap,location.href);
   function fetchXml(u){
-    return fetch(u,{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+    window.__tnSitemapCache=window.__tnSitemapCache||{};
+    var p=window.__tnSitemapCache[u]||(window.__tnSitemapCache[u]=fetch(u,{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.text()}));
+    return p.then(function(t){
       var d=new DOMParser().parseFromString(t,'application/xml');
       if(d.getElementsByTagName('parsererror').length)throw 0;return d});
   }

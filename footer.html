@@ -254,7 +254,9 @@ html[data-theme="dark"] .nf{--bg:#0b1220;--bg2:#111c33;--tx:#f1f5f9;--tx2:#cbd5e
   /* ---------- load sitemap (handles sitemap index too) ---------- */
   var base=new URL(CFG.sitemap,location.href);
   function fetchXml(u){
-    return fetch(u,{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+    window.__tnSitemapCache=window.__tnSitemapCache||{};
+    var p=window.__tnSitemapCache[u]||(window.__tnSitemapCache[u]=fetch(u,{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.text()}));
+    return p.then(function(t){
       var d=new DOMParser().parseFromString(t,'application/xml');
       if(d.getElementsByTagName('parsererror').length)throw 0;return d});
   }
