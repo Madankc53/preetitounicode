@@ -146,7 +146,7 @@
 [data-theme="dark"] .feat:hover,
 [data-theme="dark"] .tool-card:hover{border-color:#7cb4ff}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;transition:background var(--tr),color var(--tr)}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;transition:background var(--tr),color var(--tr);overflow-x:clip}
 
 /* ── NAV ── */
 nav.topnav{
@@ -222,7 +222,8 @@ nav.topnav{
 .conv-body{display:grid;grid-template-columns:1fr 44px 1fr;min-height:260px}
 .conv-panel{padding:14px 16px}
 .conv-panel+.conv-panel{border-left:1px solid var(--border)}
-.panel-head{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.panel-head{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.panel-head>span:nth-child(2){white-space:nowrap}
 .panel-dot{width:7px;height:7px;border-radius:50%;background:var(--blue)}
 .panel-dot.r{background:var(--red)}
 
@@ -238,7 +239,8 @@ nav.topnav{
 .out-box{width:100%;min-height:200px;padding:12px 14px;border-radius:var(--radius-sm);font-size:var(--out-size);line-height:1.9;border:1.5px solid var(--blue-light);background:var(--blue-light);color:var(--ink);font-family:'Tiro Devanagari','Noto Sans Devanagari',serif;white-space:pre-wrap;word-break:break-word;cursor:text;user-select:all;overflow-y:auto;transition:font-size var(--tr)}
 .out-box.empty{color:#bbb;font-family:'Outfit',sans-serif;font-size:13px;user-select:none}
 .out-box.preeti-out{font-family:'DM Mono',monospace;background:var(--surface);border-color:var(--border)}
-.counts{font-size:10px;color:var(--muted);margin-top:6px;display:flex;gap:12px}
+.counts{font-size:10px;color:var(--muted);margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.counts>span{white-space:nowrap}
 .counts strong{color:var(--ink);font-weight:600}
 
 /* Divider */
@@ -519,8 +521,8 @@ button,.btn,.font-tab,.mode-pill,.key,.swap-btn,.nav-theme{
 .hero.hero-compact h1{font-size:clamp(28px,5vw,44px);margin-bottom:6px}
 .hero.hero-compact .hero-sub{margin-bottom:12px;font-size:14px}
 .hero.hero-compact .hero-badges{margin-bottom:0}
-.quick-row{display:flex;gap:6px;margin-left:auto}
-.quick-btn{font:600 11px 'Outfit',sans-serif;text-transform:none;letter-spacing:0;border:1px solid var(--border);background:transparent;color:inherit;border-radius:14px;padding:5px 11px;cursor:pointer;min-height:30px}
+.quick-row{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.quick-btn{font:600 11px 'Outfit',sans-serif;text-transform:none;letter-spacing:0;border:1px solid var(--border);background:transparent;color:inherit;border-radius:14px;padding:5px 11px;cursor:pointer;min-height:30px;white-space:nowrap}
 .quick-btn.pri{background:var(--red);border-color:var(--red);color:#fff}
 .uni-warn{display:none;margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#fff6dd;border:1px solid #e8c766;color:#5b4300;font-size:12px;line-height:1.5}
 .uni-warn button{font:inherit;font-weight:700;text-decoration:underline;background:none;border:0;color:inherit;cursor:pointer;padding:0}
@@ -639,9 +641,9 @@ button,.btn,.font-tab,.mode-pill,.key,.swap-btn,.nav-theme{
 
     <!-- Action row -->
     <div class="action-row">
-      <button class="btn pri" onclick="copyOut()" aria-label="Copy Unicode output">
+      <button class="btn pri" id="copy-main-btn" onclick="copyOut()" aria-label="Copy Unicode output">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-        Copy Unicode
+        <span id="copy-main-lbl">Copy Unicode</span>
         <span class="tip" id="copy-tip" aria-hidden="true">Copied ✓</span>
       </button>
       <button class="btn" onclick="pasteIn()" aria-label="Paste from clipboard">
@@ -1193,9 +1195,15 @@ function setMode(m){
   const fLabel=cFont.charAt(0).toUpperCase()+cFont.slice(1);
   document.getElementById('in-lbl').textContent=fwd?fLabel+' Input':'Unicode Input';
   document.getElementById('out-lbl').textContent=fwd?'Unicode Output':fLabel+' Output';
+  const copyLbl=document.getElementById('copy-main-lbl');
+  const copyBtn=document.getElementById('copy-main-btn');
+  if(copyLbl)copyLbl.textContent=fwd?'Copy Unicode':'Copy '+fLabel;
+  if(copyBtn)copyBtn.setAttribute('aria-label',fwd?'Copy Unicode output':'Copy '+fLabel+' output');
   const ta=inputTA();
   ta.placeholder=fwd?'यहाँ '+fLabel+' font को text paste गर्नुहोस् …':'Type Unicode Devanagari here…\nनेपाल, काठमाडौं…';
+  ta.setAttribute('aria-label',fwd?fLabel+' font input':'Unicode Devanagari input');
   const ob=outBox();
+  ob.setAttribute('aria-label',fwd?'Converted Unicode output':'Converted '+fLabel+' output');
   if(fwd){ob.style.fontFamily="'Tiro Devanagari','Noto Sans Devanagari',serif";ob.classList.remove('preeti-out');}
   else{ob.style.fontFamily="'DM Mono',monospace";ob.classList.add('preeti-out');}
   doConvert();
@@ -1245,7 +1253,7 @@ function clearAll(){
 
 function loadSample(){
   const samples={
-    preeti:"g]kfn xfd|f] b]z xf] . of] ;Gblz b]z xf] .\nlzIff g} ;Ifdtf xf] .",
+    preeti:"g]kfn xfd|f] b]z xf] . of] ;Gb]z b]z xf] .\nlzIff g} ;Ifdtf xf] .",
     kantipur:"gLklgdf s;/L hfg] ?",
     sagarmatha:"of] ;fUf/dfy cjsf; xf] ."
   };

@@ -186,7 +186,8 @@ html[data-theme="dark"] .nf{--bg:#0b1220;--bg2:#111c33;--tx:#f1f5f9;--tx2:#cbd5e
   var M='baishak|jestha|ashadh|shrawan|bhadra|ashoj|kartik|mangsir|poush|magh|falgun|chaitra';
   var MONTHS=M.split('|');
   var RULES=[
-    {id:'months',title:'Calendar 2083 · Months',re:new RegExp('^/nepali-calendar-\\d{4}/('+M+')-\\d{4}$'),sort:'month',wide:true,limit:12},
+    {id:'months',title:'Calendar 2083 · Months',re:new RegExp('^/nepali-calendar-2083/('+M+')-2083$'),sort:'month',wide:true,limit:12},
+    {id:'months2084',title:'Calendar 2084 · Months',re:new RegExp('^/nepali-calendar-2084/(?:baish?akh|'+M+')-2084$'),sort:'month',wide:true,limit:12},
     {id:'fest',title:'Festivals & Holidays',re:/(dashain|tihar|bhai-tika|public-holidays|subha-sait|mala-mass)/,
       prio:['/nepali-calendar-2083/dashain-2083','/2083/tihar','/2083/tihar/bhai-tika','/2083/nepal-public-holidays','/2083/subha-sait','/2083/mala-mass']},
     {id:'cal',title:'Calendar & Dates',re:/^\/(nepali-calendar-\d{4}|today-nepali-date|\d{4}\/calendar)$/,
@@ -201,7 +202,7 @@ html[data-theme="dark"] .nf{--bg:#0b1220;--bg2:#111c33;--tx:#f1f5f9;--tx2:#cbd5e
     {id:'guide',title:'Guides',re:/^\/guide\//,limit:10},
     {id:'site',title:'Site',re:/^\/(about|contact|privacy-policy)$/,prio:['/about','/contact','/privacy-policy']}
   ];
-  var ORDER=['conv','money','fonts','cal','fest','calc','guide','months','site'];
+  var ORDER=['conv','money','fonts','cal','fest','calc','guide','months','months2084','site'];
 
   /* Nicer names for specific pages. Everything else is made from the URL slug. */
   var NAMES={
